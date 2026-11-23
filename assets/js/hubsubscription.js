@@ -7,11 +7,13 @@ const INVOICE_CHECKOUT_URL = API_BASE_URL + '/billing/espocrm/checkout';
 const INVOICE_PRICE_URL = API_BASE_URL + '/billing/espocrm/checkout/price';
 const CHECKOUT_CONTEXT_URL = API_BASE_URL + '/billing/espocrm/checkout/context';
 const MANAGE_SUBSCRIPTION_BASE_URL = API_BASE_URL + '/billing/manage/subscription';
-const CUSTOM_BILLING_URL = LEGACY_STORE_URL + '/hub/custom-billing';
+const HUB_TERMS_URL = API_BASE_URL + '/billing/hub-terms';
 const GET_LICENSE_URL = API_BASE_URL + '/licenses/hub';
 
 // EspoCRM holds more than one account for these details, and only sales can merge them.
 const DUPLICATE_RECORD_ERROR = 'We already hold a record for these billing details. Please contact us so we can complete your purchase.';
+
+const MANUAL_PURCHASE_ERROR = 'We cannot complete this purchase automatically. Please contact us and we will finish it for you.';
 
 class HubSubscription {
 
@@ -74,7 +76,13 @@ class HubSubscription {
   }
 
   loadCheckoutPrerequisites() {
-    this.loadCustomBilling(() => {
+    this.loadTerms(() => {
+      if (this._subscriptionData.terms.self_service === false) {
+        this._subscriptionData.state = 'CONTRACT_BILLING';
+        this._subscriptionData.errorMessage = '';
+        this._subscriptionData.inProgress = false;
+        return;
+      }
       this.loadCheckoutContext(() => {
         this.loadPrice(() => {
           this._subscriptionData.state = 'NEW_CUSTOMER';
@@ -86,10 +94,18 @@ class HubSubscription {
   }
 
   loadManageSubscription() {
-    this.loadCustomBilling(() => {
-      // the change-seats stepper bounds itself by the same contractual range the checkout uses
-      this.loadCheckoutContext(() => this.loadManageSubscriptionDetails(), () => this.loadManageSubscriptionDetails());
-    });
+    // A reload keeps the loaded terms because the terms endpoint answers a dead session with 400. That failure would
+    // end the load before the subscription details, whose 401 sends the customer to request a new confirmation link.
+    if (this._subscriptionData.terms) {
+      this.loadManageContext();
+    } else {
+      this.loadTerms(() => this.loadManageContext());
+    }
+  }
+
+  loadManageContext() {
+    // the change-seats stepper bounds itself by the same seat range the checkout uses
+    this.loadCheckoutContext(() => this.loadManageSubscriptionDetails(), () => this.loadManageSubscriptionDetails());
   }
 
   loadManageSubscriptionDetails() {
@@ -261,30 +277,27 @@ class HubSubscription {
     this._subscriptionData.errorMessage = error;
   }
 
-  loadCustomBilling(continueHandler) {
+  loadTerms(continueHandler) {
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
     $.ajax({
-      url: CUSTOM_BILLING_URL,
+      url: HUB_TERMS_URL,
       type: 'GET',
       data: {
-        hub_id: this._subscriptionData.hubId
+        hub_id: this._subscriptionData.hubId,
+        session: this._subscriptionData.session
       }
     }).done(data => {
-      this.onLoadCustomBillingSucceeded(data);
+      this.onLoadTermsSucceeded(data);
       continueHandler();
     }).fail(() => {
-      this.onLoadFailed('Loading custom billing options failed.');
+      this.onLoadFailed('Loading billing terms failed.');
     });
   }
 
-  onLoadCustomBillingSucceeded(data) {
-    // custom_billing is null when the hub has no custom billing
-    this._subscriptionData.customBilling = data.custom_billing || null;
-    if (this._subscriptionData.customBilling) {
-      this._subscriptionData.quantity = this._subscriptionData.customBilling.quantity || this._subscriptionData.quantity;
-      this._subscriptionData.email = this._subscriptionData.customBilling.email || this._subscriptionData.email;
-    }
+  onLoadTermsSucceeded(data) {
+    this._subscriptionData.terms = data;
+    this._subscriptionData.quantity = data.seats ?? this._subscriptionData.quantity;
     this._subscriptionData.errorMessage = '';
     this._subscriptionData.inProgress = false;
   }
@@ -303,7 +316,7 @@ class HubSubscription {
   loadPrice(continueHandler) {
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
-    let isManaged = this._subscriptionData.customBilling?.managed;
+    let isManaged = this._subscriptionData.terms.managed;
     let yearlyPlanId = isManaged ? PADDLE_HUB_MANAGED_YEARLY_PLAN_ID : PADDLE_HUB_SELF_HOSTED_YEARLY_PLAN_ID;
     let monthlyPlanId = isManaged ? PADDLE_HUB_MANAGED_MONTHLY_PLAN_ID : PADDLE_HUB_SELF_HOSTED_MONTHLY_PLAN_ID;
     $.ajax({
@@ -330,9 +343,7 @@ class HubSubscription {
     this._subscriptionData.yearlyPlanPrice = this.calculateYearlyPlanPrice(yearlyPrice, currency);
     this._subscriptionData.monthlyPlanPrice = {
       netAmount: monthlyPrice.net,
-      recurringNetAmount: monthlyPrice.net,
       grossAmount: monthlyPrice.gross,
-      recurringGrossAmount: monthlyPrice.gross,
       currency: currency
     };
     this._subscriptionData.savingsPercent = Math.round((1 - yearlyPrice.net / (monthlyPrice.net * 12)) * 100);
@@ -342,32 +353,16 @@ class HubSubscription {
 
   calculateYearlyPlanPrice(yearlyPrice, currency) {
     let taxRate = yearlyPrice.gross / yearlyPrice.net;
-    let customBillingOverride = this._subscriptionData.customBilling?.override;
-    let customPriceAmount = customBillingOverride?.prices
-      ? this.getAmount(customBillingOverride.prices, currency)
-      : null;
-    let netAmount = (customPriceAmount ?? yearlyPrice.net) / 12;
-    let customRecurringAmount = customBillingOverride?.recurring_prices
-      ? this.getAmount(customBillingOverride.recurring_prices, currency)
-      : null;
-    let recurringNetAmount = customRecurringAmount ? customRecurringAmount / 12 : netAmount;
+    let netAmount = (this._subscriptionData.terms.unit_price ?? yearlyPrice.net) / 12;
     return {
       netAmount: netAmount,
-      recurringNetAmount: recurringNetAmount,
       grossAmount: netAmount * taxRate,
-      recurringGrossAmount: recurringNetAmount * taxRate,
       currency: currency
     };
   }
 
-  getAmount(prices, currency) {
-    let regex = new RegExp(`^${currency}:`);
-    let price = prices.find(price => regex.test(price));
-    return price ? parseFloat(price.split(':')[1]) : null;
-  }
-
   selectedPlanId() {
-    let isManaged = this._subscriptionData.customBilling?.managed;
+    let isManaged = this._subscriptionData.terms.managed;
     let isMonthly = this._subscriptionData.billingInterval === 'monthly';
     if (isManaged) {
       return isMonthly ? PADDLE_HUB_MANAGED_MONTHLY_PLAN_ID : PADDLE_HUB_MANAGED_YEARLY_PLAN_ID;
@@ -404,8 +399,15 @@ class HubSubscription {
     }).done(data => {
       this.openPaddleCheckout(data.pay_link, locale);
     }).fail(xhr => {
-      this.onPostFailed('Checkout failed.');
+      this.onPostFailed(this.cardCheckoutError(xhr.status));
     });
+  }
+
+  cardCheckoutError(status) {
+    if (status === 409) {
+      return MANUAL_PURCHASE_ERROR;
+    }
+    return 'Checkout failed.';
   }
 
   openPaddleCheckout(payLink, locale) {
@@ -438,7 +440,7 @@ class HubSubscription {
   }
 
   invoiceProductId() {
-    return this._subscriptionData.customBilling?.managed ? ESPOCRM_HUB_MANAGED_PRODUCT_ID : ESPOCRM_HUB_SELF_HOSTED_PRODUCT_ID;
+    return this._subscriptionData.terms.managed ? ESPOCRM_HUB_MANAGED_PRODUCT_ID : ESPOCRM_HUB_SELF_HOSTED_PRODUCT_ID;
   }
 
   loadInvoicePrice() {
@@ -625,12 +627,12 @@ class HubSubscription {
 
   invoiceCheckoutError(status) {
     if (status === 409) {
-      return DUPLICATE_RECORD_ERROR;
+      return MANUAL_PURCHASE_ERROR;
     }
     // The account on file supplies the billing details, and this form shows them read-only, so nothing the
     // customer can reach here explains the refusal.
     if (status === 400 && this._subscriptionData.checkoutContext?.billing_details) {
-      return 'We cannot complete this purchase automatically. Please contact us and we will finish it for you.';
+      return MANUAL_PURCHASE_ERROR;
     }
     return 'Creating subscription failed.';
   }
