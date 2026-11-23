@@ -94,7 +94,7 @@
                 <p class="font-p text-sm mb-2">
                   {{ i18n "hub_managed_step_2_subdomain_description" }}
                 </p>
-                <input type="text" id="subdomain" pattern="[a-z\d\-](?:[a-z\d\-]{0,61}[a-z\d])?" class="block input-box w-full mb-4" placeholder="{{ i18n "hub_managed_step_2_subdomain_placeholder" }}" maxlength="63" x-init="$el.focus()" x-model="submitData.subdomain" @blur="$el.classList.add('show-invalid')" required>
+                <input type="text" id="subdomain" pattern="[a-z\d](?:[a-z\d\-]{0,53}[a-z\d])?" class="block input-box w-full mb-4" placeholder="{{ i18n "hub_managed_step_2_subdomain_placeholder" }}" maxlength="55" x-init="$el.focus()" x-model="submitData.subdomain" @blur="$el.classList.add('show-invalid')" required>
                 <p class="font-p text-sm mb-2">
                   {{ i18n "hub_managed_step_2_url_description" }}
                 </p>
