@@ -7,7 +7,7 @@
 <nav class="w-full max-h-screen {{ $textColor }} fixed {{ $backgroundColor }} shadow-sm z-50">
   {{- if .Scratch.Get "saleBannerActive" -}}
   <div class="nav-promo-strip w-full bg-primary text-center text-sm text-white p-0.5">
-    <p>{{ i18n "nav_promotion" . | emojify }}</p>
+    <p>{{ i18n "nav_promotion" . | emojify | safeHTML }}</p>
   </div>
   {{- else if .Scratch.Get "webinarBannerActive" -}}
   {{- $webinarPath := printf "%s/webinar/" .Site.LanguagePrefix -}}
