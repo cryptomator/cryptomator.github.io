@@ -20,6 +20,8 @@ math: true
 
 Wenn du dies liest, hast du wahrscheinlich schon von Quantencomputern gehört und davon, dass sie eines Tages einige traditionelle Verschlüsselungsverfahren brechen könnten. In diesem Artikel erklären wir, wie sich dies auf Cryptomator auswirkt und was unser Plan ist, um vollständig quantensicher zu werden.
 
+> **Update, Dezember 2026:** Wir warten nicht länger auf die Finalisierung der Standards, bevor wir Cryptomator Hub umstellen. Den aktuellen Stand des Plans beschreibt unser [Update zum Post-Quanten-Fahrplan](/de/blog/2026/12/03/post-quantum-roadmap-update/).
+
 ## Derzeit verwendete Algorithmen
 
 Werfen wir zunächst einen Blick auf die in Cryptomator verwendeten Verschlüsselungsverfahren:
@@ -190,7 +192,7 @@ Cryptomator Hub muss hingegen auf andere Algorithmen umgestellt werden. Dies sin
 
 1. _(In Bearbeitung)_ Implementierung von X-Wing: Als auf Open Source fokussiertes Unternehmen haben wir schon immer zu anderen Projekten beigetragen. Wie bereits erwähnt, stehen wir in Kontakt mit den Autoren des [X-Wing RFC](https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/) und auch mit dem JDK Security Team, um [X-Wing-Unterstützung zum OpenJDK](https://github.com/openjdk/jdk/pull/26032) hinzuzufügen.
 2. _(In Bearbeitung)_ Implementierung von HPKE in JWE-Bibliotheken: Seit den Anfängen von Cryptomator haben wir zu einer der am weitesten verbreiteten [JOSE-Bibliotheken für Java](https://connect2id.com/products/nimbus-jose-jwt) beigetragen. Es liegt daher nahe, dass wir HPKE-Unterstützung (und anschließend X-Wing-basierte HPKE) gemäß dem [JOSE HPKE RFC](https://datatracker.ietf.org/doc/html/draft-reddy-cose-jose-pqc-hybrid-hpke-07) hinzuzufügen. Die Autoren des RFC (von denen wir einen persönlich kennen) sind bereits gespannt auf unser Feedback.
-3. Migration der in Cryptomator Hub verwendeten JWEs von traditioneller Kryptographie zu PQ/T-Hybriden. Wir möchten damit beginnen, sobald die Standards final veröffentlicht sind und die oben genannten Implementierungen in Upstream-Bibliotheken gemerged werden können.
+3. Migration der in Cryptomator Hub verwendeten JWEs von traditioneller Kryptographie zu PQ/T-Hybriden. Wir möchten damit beginnen, sobald die Standards final veröffentlicht sind und die oben genannten Implementierungen in Upstream-Bibliotheken gemerged werden können. _(Update, Dezember 2026: Wir setzen jetzt auf Basis der aktuellen Drafts um, statt zu warten. Siehe unser [Update zum Fahrplan](/de/blog/2026/12/03/post-quantum-roadmap-update/).)_
 4. Einführung eines neuen Tresorformats, das die Cipher Agility verbessert und weitere Vorteile für Cryptomator Hub-Benutzer bietet.
 
 Wie du siehst, handelt es sich hierbei um ein projektübergreifendes Unterfangen. All dies, um gemeinsam eine robuste Grundlage für die kommenden Jahre zu schaffen.
