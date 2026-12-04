@@ -2,7 +2,7 @@
 title: "AGB"
 ---
 
-_Stand: Juli 2025_
+_Stand: Dezember 2026_
 
 Durch den Erwerb von Lizenzen und die Nutzung von auf dieser Website angebotenen Softwarelizenzen und sonstigen digitalen Inhalten erklären Sie Ihr Einverständnis mit den folgenden Allgemeinen Geschäftsbedingungen (AGB) der Skymatic GmbH im Rahmen gegenwärtiger und zukünftiger Geschäftsbeziehungen.
 {.text-lg .leading-relaxed .text-gray-700}
@@ -39,7 +39,7 @@ Die nachfolgenden allgemeinen Geschäftsbedingungen gelten ausschließlich im Ra
 
 5.2 Sofern die lizenzierten Inhalte den Funktionsumfang eines unter anderer Lizenz erworbenen Produkts erweitern, so bleiben die ursprünglichen Lizenzbedingungen davon unberührt. Dies gilt insbesondere für von Skymatic bereitgestellte Open-Source-Produkte wie Cryptomator, für die die jeweiligen Open-Source-Lizenzen gelten.
 
-5.3 Die zur Verfügung gestellten Daten und/oder Codes berechtigen ausschließlich den Kunden zur Nutzung der damit freischaltbaren digitalen Inhalte. Die Codes sind von ihm vor dem Zugriff Dritter geheim zu halten. Eine unberechtigte Nutzung Dritter ist zu verhindern.
+5.3 Die zur Verfügung gestellten Daten und/oder Codes berechtigen ausschließlich den Kunden zur Nutzung der damit freischaltbaren digitalen Inhalte. Abweichend davon darf der Kunde einen Lizenzschlüssel für Cryptomator für Android mit bis zu fünf weiteren Familienmitgliedern teilen, die in seinem Haushalt leben; diese gelten insoweit nicht als Dritte. Im Übrigen sind die Codes von ihm vor dem Zugriff Dritter geheim zu halten. Eine unberechtigte Nutzung Dritter ist zu verhindern.
 
 ## §6 Haftung
 

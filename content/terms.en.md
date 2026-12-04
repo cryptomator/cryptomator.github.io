@@ -2,7 +2,7 @@
 title: "Terms & Conditions"
 ---
 
-_Effective date: July 2025_
+_Effective date: December 2026_
 
 By purchasing licenses and using software licenses and other digital content offered on this website, you declare your agreement with the following Terms & Conditions (T&C) of Skymatic GmbH in the context of current and future business relations.
 {.text-lg .leading-relaxed .text-gray-700}
@@ -42,7 +42,7 @@ The following General Terms and Conditions apply exclusively within the scope of
 
 5.2 If the licensed content extends the functional scope of a product purchased under another license, the original license terms remain unaffected. This applies in particular to open source products provided by Skymatic, such as Cryptomator, for which the respective open source licenses apply.
 
-5.3 The data and/or codes made available exclusively entitle the customer to use the digital contents that can be activated with them. The codes are to be kept secret from access by third parties. Unauthorized use by third parties must be prevented.
+5.3 The data and/or codes made available exclusively entitle the customer to use the digital contents that can be activated with them. By way of exception, the customer may share a license key for Cryptomator for Android with up to five other family members living in the same household; in this respect, they are not considered third parties. Otherwise, the codes are to be kept secret from access by third parties. Unauthorized use by third parties must be prevented.
 
 ## §6 Liability
 
