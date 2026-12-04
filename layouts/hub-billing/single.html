@@ -481,7 +481,7 @@
                           </label>
                           <select id="invoice-address-country" x-model="subscriptionData.invoice.address_country" :disabled="subscriptionData.checkoutContext?.billing_details" :required="subscriptionData.invoiceCheckoutModal.open" class="input-box w-full">
                             <option value="">{{ i18n "hub_billing_checkout_invoice_address_country_placeholder" . }}</option>
-                            {{ range (index $.Site.Data $.Site.Language.Lang).eu_countries }}
+                            {{ range (index hugo.Data $.Site.Language.Lang).eu_countries }}
                             <option value="{{ .code }}">{{ .name }}</option>
                             {{ end }}
                           </select>
