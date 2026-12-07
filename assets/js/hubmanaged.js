@@ -1,8 +1,7 @@
 "use strict";
 
-// requires newsletter.js
-const REQUEST_HUB_MANAGED_URL = LEGACY_STORE_URL + '/hub/request-managed';
-const VALIDATE_HUB_MANAGED_REQUEST_URL = LEGACY_STORE_URL + '/hub/validate-managed-request';
+const REQUEST_HUB_MANAGED_URL = API_BASE_URL + '/managed/request';
+const VALIDATE_HUB_MANAGED_REQUEST_URL = API_BASE_URL + '/managed/validate';
 
 class HubManaged {
 
@@ -35,7 +34,7 @@ class HubManaged {
       }
       this.onValidationSucceeded();
     }).fail(xhr => {
-      this.onValidationFailed(xhr.responseJSON?.message || 'Validating email failed.');
+      this.onValidationFailed(xhr.status == 400 ? 'Please enter a valid email address.' : 'Validating email failed.');
     });
   }
 
@@ -57,7 +56,7 @@ class HubManaged {
     }).done(_ => {
       this.onValidationSucceeded();
     }).fail(xhr => {
-      this.onValidationFailed(xhr.responseJSON?.message || 'Validating subdomain failed.');
+      this.onValidationFailed(xhr.status == 400 ? 'This subdomain is invalid or already taken.' : 'Validating subdomain failed.');
     });
   }
 
@@ -79,7 +78,7 @@ class HubManaged {
     }).done(_ => {
       this.onValidationSucceeded();
     }).fail(xhr => {
-      this.onValidationFailed(xhr.responseJSON?.message || 'Validating quantity failed.');
+      this.onValidationFailed(xhr.status == 400 ? 'Please choose a valid number of seats.' : 'Validating quantity failed.');
     });
   }
 
@@ -110,11 +109,8 @@ class HubManaged {
       data: this._submitData
     }).done(_ => {
       this.onRequestSucceeded();
-      if (this._submitData.acceptNewsletter) {
-        subscribeToNewsletter(this._submitData.email, 7); // FIXME move to backend
-      }
     }).fail(xhr => {
-      this.onRequestFailed(xhr.responseJSON?.message || 'Requesting Hub Managed failed.');
+      this.onRequestFailed(xhr.status == 400 ? 'Your request could not be processed. Please check your details and try again.' : 'Requesting Hub Managed failed.');
     });
   }
 
