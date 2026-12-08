@@ -1,0 +1,11 @@
+---
+import DownloadsThanks from '@/components/layouts/DownloadsThanks.astro';
+import { thanksPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return thanksPaths('en');
+}
+
+const { entry } = Astro.props;
+---
+<DownloadsThanks entry={entry} />

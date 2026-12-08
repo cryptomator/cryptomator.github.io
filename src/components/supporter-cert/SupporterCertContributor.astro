@@ -1,0 +1,44 @@
+---
+import Captcha from '@/components/altcha/Captcha.astro';
+import Checkbox from '@/components/Checkbox.astro';
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import { emojify } from '@/lib/markdown';
+import { params } from '@/lib/params';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+<div x-data="{feedbackData: {success: false, inProgress: false, errorMessage: ''}, submitData: {captcha: null, type: 'contributor', email: '', github_username: '', github_contribution_link: ''}, acceptTerms: false, captchaState: null}">
+  <form x-show="!feedbackData.success" x-ref="form" @submit.prevent="new SupporterCertificate($refs.form, feedbackData, submitData).request(); $refs.captcha.reset()">
+    <div class="mb-4">
+      <label class="label-uppercase mb-2">{t(lang, 'supporter_cert_contributor_github_username')}</label>
+      <input x-model="submitData.github_username" x-ref="github_username" @blur="$refs.github_username.classList.add('show-invalid')" type="text" class="input-box w-full" pattern="^[A-Za-z\d](?:[A-Za-z\d]|-(?=[A-Za-z\d])){0,38}$" maxlength="39" placeholder={t(lang, 'supporter_cert_contributor_github_username_placeholder')} required/>
+    </div>
+    <div class="mb-4">
+      <label class="label-uppercase mb-2">{t(lang, 'supporter_cert_contributor_github_contribution_link')}</label>
+      <input x-model="submitData.github_contribution_link" x-ref="github_contribution_link" @blur="$refs.github_contribution_link.classList.add('show-invalid')" type="url" class="input-box w-full" placeholder={t(lang, 'supporter_cert_contributor_github_contribution_link_placeholder')} required/>
+    </div>
+    <div class="mb-4">
+      <label class="label-uppercase mb-2">{t(lang, 'supporter_cert_common_email')}</label>
+      <input x-model="submitData.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="input-box w-full" placeholder={t(lang, 'supporter_cert_common_email_placeholder')} required/>
+    </div>
+    <div class="text-center mt-8">
+      <p class="font-p mb-4" set:html={t(lang, 'supporter_cert_contributor_instruction')}></p>
+      <p class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_terms_and_privacy')} /></p>
+      <button :disabled="feedbackData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="supporter-cert-contributor-form" x-cloak>
+        <i :class="{'fa-paper-plane': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'supporter_cert_common_submit')}
+      </button>
+      <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/connect/contact/challenge`} captchaPayload="submitData.captcha" captchaState="captchaState" />
+      <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mt-2" x-text="feedbackData.errorMessage"></p>
+    </div>
+  </form>
+
+  <div x-show="feedbackData.success" x-cloak>
+    <h3 class="font-h3 mb-4">{emojify(':+1:')} {t(lang, 'supporter_cert_common_success_title')}</h3>
+    <p class="font-p">{t(lang, 'supporter_cert_common_success_description')}</p>
+  </div>
+</div>

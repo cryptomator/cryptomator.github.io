@@ -11,7 +11,7 @@ aliases: ["/coop/cyberduck_en.html"]
 
 <figure class="text-center">
   <img class="inline-block rounded-sm" src="/img/coop/cyberduck-banner.jpg" srcset="/img/coop/cyberduck-banner.jpg 1x, /img/coop/cyberduck-banner@2x.jpg 2x" alt="Cyberduck meets Cryptomator"/>
-  <figcaption>Illustration by {{< extlink "https://ktoons.org" "Katharina Hagemann" >}}</figcaption>
+  <figcaption>Illustration by <a class="text-link" href="https://ktoons.org" target="_blank" rel="noopener">Katharina Hagemann</a></figcaption>
 </figure>
 
 Cyberduck allows access to your cloud storage without an additional sync client. FTP, SFTP, WebDAV, Amazon S3, OpenStack Swift, Backblaze B2, Microsoft Azure & OneDrive, Google Drive, and Dropbox are the supported protocols. As of version 6.0, Cyberduck is compatible with Cryptomator and uses the same client-side encryption. All vaults created with one of the applications can be opened with the other.
@@ -22,4 +22,4 @@ Thus, Cyberduck is the perfect addition to Cryptomator for those, who do not wan
 
 Cyberduck is open-source software, too. The same principles which apply to Cryptomator apply to Cyberduck as well. Everybody can view the source code, thus it is impossible to implement backdoors or to hide vulnerabilities.
 
-Cyberduck uses the same Java-based cryptographic library {{< extlink "https://github.com/cryptomator/cryptolib" "CryptoLib" >}} as the desktop version and Android app of Cryptomator.
+Cyberduck uses the same Java-based cryptographic library <a class="text-link" href="https://github.com/cryptomator/cryptolib" target="_blank" rel="noopener">CryptoLib</a> as the desktop version and Android app of Cryptomator.

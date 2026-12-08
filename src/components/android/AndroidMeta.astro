@@ -1,0 +1,12 @@
+---
+import { absoluteUrl } from '@/lib/i18n';
+import { params } from '@/lib/params';
+---
+{/* The schema.org SoftwareApplication meta block that opens each android-*.html partial. */}
+<meta itemprop="name" content="Cryptomator"/>
+<meta itemprop="description" content="A free software to encrypt your cloud files."/>
+<meta itemprop="applicationCategory" content="Productivity"/>
+<meta itemprop="softwareVersion" content={params.releases['android'].version}/>
+<meta itemprop="applicationSubCategory" content="Encryption"/>
+<meta itemprop="image" content={absoluteUrl('/img/logo.png', Astro.site!)}/>
+<meta itemprop="operatingSystem" content="Android"/>

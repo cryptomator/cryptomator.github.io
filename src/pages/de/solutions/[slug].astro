@@ -1,0 +1,11 @@
+---
+import SolutionsSingle from '@/components/layouts/SolutionsSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('solutions', 'de');
+}
+
+const { entry } = Astro.props;
+---
+<SolutionsSingle entry={entry} />

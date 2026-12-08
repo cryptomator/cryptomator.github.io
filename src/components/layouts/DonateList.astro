@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
+import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
+import DonateBanktransfer from '@/components/donate/DonateBanktransfer.astro';
+import DonateCreditcard from '@/components/donate/DonateCreditcard.astro';
+import DonateCrypto from '@/components/donate/DonateCrypto.astro';
+import DonatePaypal from '@/components/donate/DonatePaypal.astro';
+import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
+import { languagePrefix, t } from '@/lib/i18n';
+import { emojify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+import customerPortalUrl from '@/scripts/customerportal.js?url';
+import cardPaymentsUrl from '@/scripts/cardpayments.js?url';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Hugo's `partial .Params.Partial`: the tab's component by the child page's `partial` front matter. */
+const partials = {
+  'donate-paypal.html': DonatePaypal,
+  'donate-creditcard.html': DonateCreditcard,
+  'donate-banktransfer.html': DonateBanktransfer,
+  'donate-crypto.html': DonateCrypto,
+};
+
+const { lang } = Astro.props;
+const page = await pageOf(pageEntry(`donate/_index.${lang}`));
+const tabs = regularPages('donate', lang).filter(isListed).sort(byDefaultOrder).map((tab) => {
+  const Partial = partials[tab.data.partial as keyof typeof partials];
+  if (!Partial) {
+    throw new Error(`Donate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
+  }
+  return { tab, Partial };
+});
+---
+<BaseLayout page={page}>
+  <AltchaStylesheet slot="preloads" />
+  <div class="container py-12">
+    <header class="mb-6">
+      <h1 class="font-h1 mb-8">{page.title}</h1>
+      <p class="lead">{page.params.description}</p>
+    </header>
+
+    <div class="rounded-md bg-blue-100 p-4 mb-6">
+      <div class="flex items-center">
+        <div class="shrink-0">
+          <i class="fa-solid fa-info-circle text-blue-500"></i>
+        </div>
+        <div class="ml-3 text-sm text-dark">
+          <p set:html={page.params.hint}></p>
+        </div>
+      </div>
+    </div>
+
+    <div x-data="{showTab: location.hash}" x-init="location.hash = showTab || '#paypal'" @hashchange.window="showTab = location.hash" class="flex flex-col space-y-4 w-full relative lg:min-h-[402px]">
+      {tabs.map(({ tab, Partial }) => {
+        const tabHash = tab.data.tabHash;
+        return (
+          <div class="space-y-2 lg:space-y-0">
+            <div class="w-full lg:pr-3 lg:w-1/2">
+              <button @click.prevent={`location.hash = '${tabHash}'`} :class={`{'border-white': showTab != '${tabHash}', 'border-primary': showTab == '${tabHash}'}`} class="flex items-center justify-between bg-white border-l-4 rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`donate-${tabHash.slice(1)}-tab`}>
+                <div class="flex items-center">
+                  <i :class={`{'text-gray-600': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class={`shrink-0 ${tab.data.faIcon} text-2xl mr-4`} aria-hidden="true"></i>
+                  <h2 :class={`{'text-primary': showTab == '${tabHash}'}`} class="font-headline font-medium text-xl lg:text-2xl leading-snug">{tab.data.title}</h2>
+                </div>
+                <div class="ml-3">
+                  <i :class={`{'text-gray-500': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class="fa-solid fa-chevron-right hidden lg:block"></i>
+                  <i :class={`{'fa-chevron-right text-gray-500': showTab != '${tabHash}', 'fa-chevron-down text-primary': showTab == '${tabHash}'}`} class="fa-solid lg:hidden"></i>
+                </div>
+              </button>
+            </div>
+            <div x-show={`showTab == '${tabHash}'`} class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2" x-cloak>
+              <div class="white-box p-4" x-cloak>
+                <Partial lang={lang} pageParams={page.params} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <section x-data="{feedbackData: {errorMessage: '', success: false, inProgress: false}, submitData: {email: ''}, customerPortal: null}" x-init="customerPortal = new CustomerPortal($refs.form, feedbackData, submitData)" class="container text-center py-12">
+    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'donate_customer_portal_title')}</h3>
+
+    <form x-show="!feedbackData.success" x-ref="form" class="max-w-xl mx-auto">
+      <p class="font-p mb-4">{t(lang, 'donate_customer_portal_instruction')}</p>
+      <div class="flex justify-center items-center rounded-sm bg-gray-300">
+        <input x-model="submitData.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="grow input-box rounded-r-none focus:border-secondary" placeholder={t(lang, 'donate_customer_portal_email_placeholder')} required/>
+        <button :disabled="feedbackData.inProgress" @click.prevent="customerPortal.request()" type="submit" class="shrink-0 flex items-center gap-1 btn btn-primary rounded-l-none px-4" data-umami-event="donate-customer-portal-form">
+          <i :class="{'fa-envelope': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'donate_customer_portal_retrieve')}
+        </button>
+      </div>
+      <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mt-2" x-text="feedbackData.errorMessage"></p>
+    </form>
+
+    <div x-show="feedbackData.success" x-cloak>
+      <p class="font-p mb-4">{emojify(':+1:')} {t(lang, 'donate_customer_portal_success')}</p>
+      <p class="font-p" set:html={`${emojify(':question:')} ${t(lang, 'donate_customer_portal_contact_us')}`}></p>
+    </div>
+  </section>
+
+  <section class="container text-center pt-12 pb-24">
+    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'donate_become_sponsor_title')}</h3>
+    <a href={`${languagePrefix(lang)}/sponsors/`} role="button" class="btn btn-outline-primary px-8">
+      <i class="fa-solid fa-heart"></i> {t(lang, 'donate_become_sponsor_button')}
+    </a>
+  </section>
+  <Fragment slot="script">
+    <script is:inline type="text/javascript" src={customerPortalUrl} defer></script>
+    <AltchaScripts />
+    <script is:inline type="text/javascript" src={cardPaymentsUrl} defer></script>
+  </Fragment>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** The logo's classes; without them the wordmark renders alone. */
+  logoClass?: string;
+}
+
+const { logoClass } = Astro.props;
+---
+{/* The logo is decorative next to its own wordmark, hence the empty alt. */}
+{logoClass && <img src="/img/zero-knowledge-bot.svg" class={`${logoClass} aspect-988/877`} alt="" />}
+<span class="font-headline font-bold text-hub pb-px">CRYPTOMATOR HUB</span>

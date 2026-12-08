@@ -70,16 +70,16 @@ Wenn ein Quantencomputer gebaut werden kann, der Shors Algorithmus auf große Za
 
 Stell dir ein Zahlenschloss mit vier Ziffern vor. Um die richtige Kombination zu erraten, müsste ein herkömmlicher Computer jede Möglichkeit überprüfen, beginnend mit 0000 und endend mit 9999. Im Durchschnitt würde dies 5.000 Versuche erfordern. Was wenn ich dir sagen würde, dass ein Quantencomputer dies mit nur 100 Versuchen schaffen könnte? Klingt wie Zauberei? Genau das kann der Grover-Algorithmus leisten.
 
-Allgemeiner gesagt: Wenn ein herkömmlicher Algorithmus durchschnittlich \(n/2\) Schritte benötigt, braucht ein Quantencomputer nur \(\sqrt n\) Versuche – eine Beschleunigung, die laut dem BBBV-Theorem das absolute Optimum darstellt. Wenn du verstehen möchtest, wie das funktioniert, gibt es [ein großartiges Video von 3Blue1Brown über Grovers Algorithmus](https://www.youtube.com/watch?v=RQWpF2Gb-gU).
+Allgemeiner gesagt: Wenn ein herkömmlicher Algorithmus durchschnittlich \\(n/2\\) Schritte benötigt, braucht ein Quantencomputer nur \\(\sqrt n\\) Versuche – eine Beschleunigung, die laut dem BBBV-Theorem das absolute Optimum darstellt. Wenn du verstehen möchtest, wie das funktioniert, gibt es [ein großartiges Video von 3Blue1Brown über Grovers Algorithmus](https://www.youtube.com/watch?v=RQWpF2Gb-gU).
 
-Diese „Magie" gilt für jedes Problem, bei dem sich eine vermutete Lösung effizient überprüfen lässt. Das ist natürlich etwas ärgerlich, wenn du nicht möchtest, dass ein Angreifer deinen geheimen Schlüssel errät. Glücklicherweise ist die Abwehr einfach: Erhöhe \(n\) auf eine Größe, bei der selbst \(\sqrt n\) groß genug wird, um Grovers Algorithmus unpraktikabel zu machen.
+Diese „Magie“ gilt für jedes Problem, bei dem sich eine vermutete Lösung effizient überprüfen lässt. Das ist natürlich etwas ärgerlich, wenn du nicht möchtest, dass ein Angreifer deinen geheimen Schlüssel errät. Glücklicherweise ist die Abwehr einfach: Erhöhe \\(n\\) auf eine Größe, bei der selbst \\(\sqrt n\\) groß genug wird, um Grovers Algorithmus unpraktikabel zu machen.
 
 > [!QUESTION] Warum ist AES-256 quantensicher?
 > Hast du dich jemals gefragt, warum wir AES-256 anstelle von AES-128 verwenden?
 > 
-> Die „256” bezieht sich auf die Anzahl der Schlüsselbits, was zu \(2^{256}\) möglichen Schlüsseln führt. Das Erraten des richtigen Schlüssels würde daher \(2^{256} / 2 = 2^{255}\) Versuche auf einem herkömmlichen Computer und \(\sqrt{2^{256}} = 2^{128}\) Versuche mit Grovers Algorithmus erfordern.
+> Die „256” bezieht sich auf die Anzahl der Schlüsselbits, was zu \\(2^{256}\\) möglichen Schlüsseln führt. Das Erraten des richtigen Schlüssels würde daher \\(2^{256} / 2 = 2^{255}\\) Versuche auf einem herkömmlichen Computer und \\(\sqrt{2^{256}} = 2^{128}\\) Versuche mit Grovers Algorithmus erfordern.
 > 
-> \(2^{128}\) Versuche sind schlichtweg zu viele. Daher reicht AES-128 bei Angriffen mit herkömmlichen Computern, während die Post-Quanten-Welt AES-256 erforderlich macht.
+> \\(2^{128}\\) Versuche sind schlichtweg zu viele. Daher reicht AES-128 bei Angriffen mit herkömmlichen Computern, während die Post-Quanten-Welt AES-256 erforderlich macht.
 
 ## Eine neue Ära der Verschlüsselung
 
@@ -104,7 +104,7 @@ Perfekt! Integrieren wir also ML-KEM und ML-DSA in Cryptomator Hub:
   <figcaption>Cryptomator Hub mit Post-Quanten-Kryptografie</figcaption>
 </figure>
 
-Jetzt sagst du sicher: „Aber Moment mal, da ist doch noch ECDH drin!?". Und du hast recht. Obwohl die neuen Verschlüsselungsalgorithmen sehr vielversprechend sind, müssen wir uns der Tatsache stellen, dass es sie einfach noch nicht lange gibt. Wir wissen aufgrund der Neuargikeit einfach noch nicht, welche Arten von Angriffen in Zukunft entdeckt werden könnten – und ob diese Algorithmen sich wirklich bewähren.
+Jetzt sagst du sicher: „Aber Moment mal, da ist doch noch ECDH drin!?“. Und du hast recht. Obwohl die neuen Verschlüsselungsalgorithmen sehr vielversprechend sind, müssen wir uns der Tatsache stellen, dass es sie einfach noch nicht lange gibt. Wir wissen aufgrund der Neuargikeit einfach noch nicht, welche Arten von Angriffen in Zukunft entdeckt werden könnten – und ob diese Algorithmen sich wirklich bewähren.
 
 Um besonders vorsichtig zu sein, kombinieren wir daher eine traditionelle Verschlüsselung mit einer post-quantenbasierten. Stell dir das wie eine Tür mit zwei Schlössern vor: Wenn eines aufgebrochen wird, schützt das andere weiterhin den Inhalt. Es ist ein einfaches Design, das sicherstellt, dass das System nicht schwächer ist als seine einzelnen Komponenten. Diese Post-Quanten-/Traditionelle (PQ/T)-Hybridverschlüsselung wird *X-Wing* genannt.
 

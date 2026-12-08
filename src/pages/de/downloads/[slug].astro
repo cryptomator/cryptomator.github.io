@@ -1,0 +1,11 @@
+---
+import DownloadsSingle from '@/components/layouts/DownloadsSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('downloads', 'de');
+}
+
+const { entry } = Astro.props;
+---
+<DownloadsSingle entry={entry} />

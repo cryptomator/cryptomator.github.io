@@ -18,7 +18,7 @@ cardtext: "Verschlüsselte Daten mit Cryptomator dürfen auch außerhalb der EU 
 # DSGVO-Konformität
 
 ## Ermöglicht Cryptomator DSGVO-konforme Datenspeicherung?
-Ja. Das hat {{< extlink "https://gdprhub.eu/index.php?title=Council_of_State_-_251.378" "der Belgische Staatsrat am 19. August 2021 entschieden" >}}: Wenn personenbezogene Daten in nicht-EU-Ländern gespeichert werden, welche keinen zur DSGVO äquivalenten Datenschutz sicherstellen, müssen Unternehmen zusätzliche Maßnahmen ergreifen. Laut dem Urteil gilt die Verschlüsselung der Daten als eine angemessene Maßnahme.
+Ja. Das hat <a class="text-link" href="https://gdprhub.eu/index.php?title=Council_of_State_-_251.378" target="_blank" rel="noopener">der Belgische Staatsrat am 19. August 2021 entschieden</a>: Wenn personenbezogene Daten in nicht-EU-Ländern gespeichert werden, welche keinen zur DSGVO äquivalenten Datenschutz sicherstellen, müssen Unternehmen zusätzliche Maßnahmen ergreifen. Laut dem Urteil gilt die Verschlüsselung der Daten als eine angemessene Maßnahme.
 
 Mit anderen Worten: Wenn personenbezogene Daten mit Cryptomator verschlüsselt werden, können diese DSGVO-konform auch außerhalb der EU gespeichert werden.
 

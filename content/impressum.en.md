@@ -40,7 +40,7 @@ Skymatic ist zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbrauc
 ## Soziale Medien
 Dieses Impressum gilt auch für die folgenden Auftritte in den sozialen Medien:
 
-Mastodon: {{< extlink "https://mastodon.online/@cryptomator" "https://mastodon.online/@cryptomator" >}}<br/>
-LinkedIn: {{< extlink "https://linkedin.com/company/skymatic" "https://linkedin.com/company/skymatic" >}}<br/>
-Facebook: {{< extlink "https://facebook.com/Cryptomator" "https://facebook.com/Cryptomator" >}}<br/>
-X: {{< extlink "https://x.com/Cryptomator" "https://x.com/Cryptomator" >}}
+Mastodon: <a class="text-link" href="https://mastodon.online/@cryptomator" target="_blank" rel="noopener">https://mastodon.online/@cryptomator</a><br/>
+LinkedIn: <a class="text-link" href="https://linkedin.com/company/skymatic" target="_blank" rel="noopener">https://linkedin.com/company/skymatic</a><br/>
+Facebook: <a class="text-link" href="https://facebook.com/Cryptomator" target="_blank" rel="noopener">https://facebook.com/Cryptomator</a><br/>
+X: <a class="text-link" href="https://x.com/Cryptomator" target="_blank" rel="noopener">https://x.com/Cryptomator</a>

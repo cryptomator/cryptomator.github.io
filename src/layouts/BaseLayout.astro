@@ -1,0 +1,137 @@
+---
+import alpineFocusUrl from '@alpinejs/focus/dist/cdn.min.js?url';
+import faBrandsUrl from '@awesome.me/kit-628503cc21/icons/webfonts/fa-brands-400.woff2?url';
+import faSolidUrl from '@awesome.me/kit-628503cc21/icons/webfonts/fa-solid-900.woff2?url';
+import alpineUrl from 'alpinejs/dist/cdn.min.js?url';
+import jqueryUrl from 'jquery/dist/jquery.min.js?url';
+import lazysizesUrl from 'lazysizes/lazysizes.min.js?url';
+import mathjaxUrl from 'mathjax/es5/tex-chtml.js?url';
+import AnniversaryBanner from '@/components/AnniversaryBanner.astro';
+import Footer from '@/components/Footer.astro';
+import Nav from '@/components/Nav.astro';
+import { activeBanners, bannerPadding } from '@/lib/banners';
+import { constScriptPath } from '@/lib/const-script';
+import { isoDay } from '@/lib/dates';
+import { absoluteUrl, byLanguage, languagePrefix, locales, paginatedPath, t } from '@/lib/i18n';
+import { isBlogPost, isHubNav, summaryText, type Page } from '@/lib/page';
+import { isStaging, params } from '@/lib/params';
+import baseUrl from '@/scripts/base.js?url';
+import mathjaxConfigUrl from '@/scripts/mathjax-config.js?url';
+import mainCssUrl from '@/styles/main.css?url';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const { lang } = page;
+const site = Astro.site!;
+const canonicalUrl = absoluteUrl(paginatedPath(page.path, page.pageNumber), site);
+const alternates = [{ lang, path: page.path }, ...page.translations]
+  .sort((a, b) => byLanguage(a.lang, b.lang))
+  .map((translation) => ({ ...translation, url: absoluteUrl(paginatedPath(translation.path, page.pageNumber), site) }));
+const description = page.params.description || t(lang, 'site_meta_description');
+const fediverseCreator = page.params.fediversecreator || '@cryptomator@mastodon.online';
+const ogLocale = (locale: string) => locale.replace('-', '_');
+const banners = activeBanners(page.path);
+const flushHero = page.isHome || page.params.flushHero;
+const wrapperAttributes = flushHero
+  ? { class: 'bg-gray-100 min-h-[80vh]' }
+  : bannerPadding(banners, { classes: 'bg-gray-100 min-h-[80vh]', base: 'pt-12', thinStrip: 'pt-24 md:pt-18', anniversary: 'pt-28 md:pt-24', both: 'pt-40 md:pt-32' });
+const webinarInit = banners.webinar
+  ? `; determineWebinarBanner('${params.webinar.webinarId}', '${lang}', { upcoming: ${JSON.stringify(t(lang, 'webinar_banner_upcoming'))}, live: ${JSON.stringify(t(lang, 'webinar_banner_live'))} }, webinar)`
+  : '';
+const math = page.params.math ?? params.math;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{page.title}</title>
+    <slot name="preloads" />
+    <link rel="preload" fetchpriority="low" as="image" href={isHubNav(page) ? '/img/zero-knowledge-bot.svg' : '/img/logo.svg'} type="image/svg+xml">
+    <link rel="preload" fetchpriority="low" href={faBrandsUrl} as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="low" href={faSolidUrl} as="font" type="font/woff2" crossorigin="anonymous">
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:site_name" content="Cryptomator">
+    {isBlogPost(page) ? (
+      <Fragment>
+        <meta name="description" content={summaryText(page)}>
+        <meta name="fediverse:creator" content={fediverseCreator}>
+        <meta property="og:title" content={page.title}>
+        <meta property="og:type" content="article" />
+        <meta property="og:description" content={summaryText(page)}>
+        <meta property="article:author" content={page.params.author || 'Cryptobot'} />
+        <meta property="article:published_time" content={isoDay(page.entry!)} />
+        {(page.params.tags ?? []).map((tag: string) => <meta property="article:tag" content={tag} />)}
+      </Fragment>
+    ) : page.type === 'article' ? (
+      <Fragment>
+        <meta name="description" content={page.params.description}>
+        <meta name="fediverse:creator" content={fediverseCreator}>
+        <meta property="og:title" content={page.title}>
+        <meta property="og:type" content="article" />
+        <meta property="og:description" content={page.params.description}>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={page.isHome ? page.title : `Cryptomator - ${page.title}`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content={description} />
+      </Fragment>
+    )}
+    {page.params.ogimage ? (
+      <Fragment>
+        <meta property="og:image" content={absoluteUrl(page.params.ogimage.relsrc, site)}>
+        <meta property="og:image:width" content={page.params.ogimage.width} />
+        <meta property="og:image:height" content={page.params.ogimage.height} />
+      </Fragment>
+    ) : (
+      <Fragment>
+        <meta property="og:image" content={absoluteUrl('/img/og-image.png', site)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </Fragment>
+    )}
+    <meta property="og:locale" content={ogLocale(locales[lang])} />
+    {page.translations.map((translation) => <meta property="og:locale:alternate" content={ogLocale(locales[translation.lang])} />)}
+    <meta name="apple-itunes-app" content="app-id=1560822163">
+    <link rel="stylesheet" href={mainCssUrl} media="screen" />
+    <slot name="styles" />
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href={`${languagePrefix(lang)}/feed.xml`} />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alternate) => (
+      <Fragment>
+        <link rel="alternate" hreflang={locales[alternate.lang]} href={alternate.url} />
+        {alternate.lang === 'en' && <link rel="alternate" hreflang="x-default" href={alternate.url} />}
+      </Fragment>
+    ))}
+    {isStaging && <meta name="robots" content="noindex">}
+  </head>
+  <body x-data="{ isNavOpen: false, globalData: { githubStargazers: null, mastodonFollowers: null }, webinar: { state: 'loading', name: '', dateStart: null, label: '' } }" x-init={`determineGlobalData('${lang}', globalData)${webinarInit}`} :class="isNavOpen && 'overflow-hidden'" class="bg-dark font-body text-gray-900">
+    <Nav page={page} banners={banners} />
+    {banners.anniversary && <AnniversaryBanner lang={lang} />}
+    <div {...wrapperAttributes}>
+      <slot />
+    </div>
+    <Footer lang={lang} />
+    <script is:inline src="https://umami.skymatic.de/script.js" data-website-id={params.umamiWebsiteId} integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg" crossorigin="anonymous" defer data-auto-track={page.path.includes('/hub/billing/') ? 'false' : undefined}></script>
+    <script is:inline src="https://umami.skymatic.de/recorder.js" data-website-id={params.umamiWebsiteId} integrity="sha384-ZMYh11D3vombFceQuGRgemQEPEb6juB0gU4GhjYAoRbpZVWQzA2weQ6Ztb5nLavb" crossorigin="anonymous" defer></script>
+    <script is:inline type="text/javascript" src={constScriptPath} defer></script>
+    <script is:inline type="text/javascript" src={baseUrl} defer></script>
+    <slot name="script" />
+    <script is:inline type="text/javascript" src={jqueryUrl}></script>
+    {/* plugins must load before the Alpine core so they register on alpine:init */}
+    <script is:inline type="text/javascript" src={alpineFocusUrl} defer></script>
+    <script is:inline type="text/javascript" src={alpineUrl} defer></script>
+    <script is:inline type="text/javascript" src={lazysizesUrl} async></script>
+    {math && (
+      <Fragment>
+        <script is:inline type="text/javascript" src={mathjaxConfigUrl}></script>
+        <script is:inline type="text/javascript" src={mathjaxUrl}></script>
+      </Fragment>
+    )}
+  </body>
+</html>

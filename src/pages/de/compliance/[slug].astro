@@ -1,0 +1,11 @@
+---
+import ArticleSingle from '@/components/layouts/ArticleSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('compliance', 'de');
+}
+
+const { entry } = Astro.props;
+---
+<ArticleSingle entry={entry} />

@@ -11,4 +11,6 @@ Unsere Online-Community hat endlich ein Zuhause gefunden. Hier erreichen Sie uns
 
 Wir freuen uns über jeden Besucher und sind jetzt schon gespannt auf Ihre Beiträge!
 
-{{< extlink "https://community.cryptomator.org/" "https://community.cryptomator.org/" >}}
+<a class="text-link" href="https://community.cryptomator.org/" target="_blank" rel="noopener">
+https://community.cryptomator.org/
+</a>

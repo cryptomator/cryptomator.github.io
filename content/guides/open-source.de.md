@@ -86,11 +86,11 @@ Vielleicht hast du Open Source auch schon mal unter dem Begriff „quelloffen“
 
 Bevor wir weitergehen, lass uns nun noch kurz die Maxime der Datenverschlüsselung (der Kryptographie) anschauen. Denn diese lautet:
 
-Die Sicherheit eines Verschlüsselungsverfahrens muss allein vom Schlüssel abhängen und darf nicht auf der Geheimhaltung der Verschlüsselungsalgorithmen beruhen. (Das sogenannte {{< extlink "https://de.wikipedia.org/wiki/Kerckhoffs%E2%80%99_Prinzip" "Kerckhoffs’sche Prinzip" >}}.)
+Die Sicherheit eines Verschlüsselungsverfahrens muss allein vom Schlüssel abhängen und darf nicht auf der Geheimhaltung der Verschlüsselungsalgorithmen beruhen. (Das sogenannte <a class="text-link" href="https://de.wikipedia.org/wiki/Kerckhoffs%E2%80%99_Prinzip" target="_blank" rel="noopener">Kerckhoffs’sche Prinzip</a>.)
 
 <figure class="text-center">
   <img class="inline-block rounded-sm" src="/img/open-source/auguste-kerckhoffs.jpg" alt="Auguste Kerckhoffs" />
-  <figcaption>Benannt nach {{< extlink "https://de.wikipedia.org/wiki/Auguste_Kerckhoffs" "Auguste Kerckhoffs" >}} (1835 – 1903)</figcaption>
+  <figcaption>Benannt nach <a class="text-link" href="https://de.wikipedia.org/wiki/Auguste_Kerckhoffs" target="_blank" rel="noopener">Auguste Kerckhoffs</a> (1835 – 1903)</figcaption>
 </figure>
 
 Da also die Sicherheit lediglich vom Schlüssel abhängt, ergibt sich durch die Veröffentlichung des Algorithmus kein Nachteil.
@@ -172,7 +172,7 @@ All dies führt zu einer herausragenden Widerstandsfähigkeit der kryptografisch
 >
 > _Die kryptografische Implementierung wies ein ganz außergewöhnliches Maß an Robustheit auf._
 
-– {{< extlink "/audits/2017-11-27%20crypto%20cure53.pdf" "Audit von Cure53" >}}
+– <a class="text-link" href="/audits/2017-11-27%20crypto%20cure53.pdf" target="_blank" rel="noopener">Audit von Cure53</a>
 
 **In anderen Worten: Diese Robustheit erhöht deine Datensicherheit um ein Vielfaches, wenn du deine Dateien im Cloud-Speicher mit Open-Source-Software verschlüsselst.**
 

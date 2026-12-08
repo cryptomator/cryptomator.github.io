@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Entry } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import { emojify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+import paddleCheckoutUrl from '@/scripts/paddlecheckout.js?url';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang } = page;
+---
+<BaseLayout page={page}>
+  <div class="container py-12">
+    <div x-data="{checkoutData: {transactionId: null, errorMessage: '', success: false, inProgress: false}, paddleCheckout: null}" x-init={`paddleCheckout = new PaddleCheckout(checkoutData); paddleCheckout.checkout('${lang}')`} class="rounded shadow bg-white">
+      <div class="prose prose-sm max-w-none md:max-w-none px-4 py-2 border-b border-primary text-center">
+        <h3>{page.title}</h3>
+      </div>
+
+      <div x-show="!checkoutData.success" class="px-4 py-8">
+        <div class="text-center">
+          <button :disabled="checkoutData.inProgress" @click.prevent={`paddleCheckout.checkout('${lang}')`} type="submit" class="btn btn-primary w-full md:w-64">
+            <i x-show="!checkoutData.inProgress" class="fas fa-shopping-cart fa-fw" aria-hidden="true"></i><i x-show="checkoutData.inProgress" class="fas fa-spinner fa-spin fa-fw" aria-hidden="true"></i> {t(lang, 'paddle_checkout')}
+          </button>
+          <p :class="{'hidden': !checkoutData.errorMessage}" class="text-sm text-red-600 mt-2" x-text="checkoutData.errorMessage"></p>
+        </div>
+      </div>
+
+      <div x-show="checkoutData.success" x-cloak class="px-4 py-8">
+        <h3 class="font-headline text-lg md:text-xl leading-relaxed mb-4"><Fragment set:html={emojify(':+1:')} /> {t(lang, 'paddle_checkout_success')}</h3>
+      </div>
+    </div>
+  </div>
+  <script slot="script" is:inline type="text/javascript" src={paddleCheckoutUrl} defer></script>
+</BaseLayout>

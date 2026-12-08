@@ -86,11 +86,11 @@ At first glance, you don't "see" the aspects of open source in the software itse
 
 Before we go any further, let's now briefly look at the following axiom of data encryption (cryptography):
 
-The security of an encryption process must depend solely on the key and must not be based on the secrecy of the encryption algorithms. (The so-called {{< extlink "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle" "Kerckhoff's principle" >}}.)
+The security of an encryption process must depend solely on the key and must not be based on the secrecy of the encryption algorithms. (The so-called <a class="text-link" href="https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle" target="_blank" rel="noopener">Kerckhoff's principle</a>.)
 
 <figure class="text-center">
   <img class="inline-block rounded-sm" src="/img/open-source/auguste-kerckhoffs.jpg" alt="Auguste Kerckhoffs" />
-  <figcaption>Named after {{< extlink "https://en.wikipedia.org/wiki/Auguste_Kerckhoffs" "Auguste Kerckhoffs" >}} (1835 – 1903)</figcaption>
+  <figcaption>Named after <a class="text-link" href="https://en.wikipedia.org/wiki/Auguste_Kerckhoffs" target="_blank" rel="noopener">Auguste Kerckhoffs</a> (1835 – 1903)</figcaption>
 </figure>
 
 Thus, since security depends only on the key, there is no disadvantage in publishing the algorithm.
@@ -170,7 +170,7 @@ All this leads to an outstanding robustness of the cryptographic implementation,
 
 > The cryptographic implementation exhibited a quite exceptional level of robustness.
 
-– {{< extlink "/audits/2017-11-27%20crypto%20cure53.pdf" "Audit by Cure53" >}}
+– <a class="text-link" href="/audits/2017-11-27%20crypto%20cure53.pdf" target="_blank" rel="noopener">Audit by Cure53</a>
 
 **In other words: This robustness increases your data security many times over when you encrypt your files in the cloud with open-source software.**
 

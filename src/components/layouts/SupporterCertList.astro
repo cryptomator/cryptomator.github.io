@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
+import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
+import SupporterCertContributor from '@/components/supporter-cert/SupporterCertContributor.astro';
+import SupporterCertFunder from '@/components/supporter-cert/SupporterCertFunder.astro';
+import SupporterCertInfluencer from '@/components/supporter-cert/SupporterCertInfluencer.astro';
+import SupporterCertOther from '@/components/supporter-cert/SupporterCertOther.astro';
+import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
+import { langData } from '@/lib/data';
+import { t } from '@/lib/i18n';
+import { markdownify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+import newsletterUrl from '@/scripts/newsletter.js?url';
+import desktopKeyUrl from '@/scripts/desktopkey.js?url';
+import supporterCertUrl from '@/scripts/supportercert.js?url';
+
+interface Props {
+  lang: Lang;
+}
+
+/** Hugo's `partial .Params.Partial`: the tab's component by the child page's `partial` front matter. */
+const partials = {
+  'supporter-cert-funder.html': SupporterCertFunder,
+  'supporter-cert-contributor.html': SupporterCertContributor,
+  'supporter-cert-influencer.html': SupporterCertInfluencer,
+  'supporter-cert-other.html': SupporterCertOther,
+};
+
+const { lang } = Astro.props;
+const entry = pageEntry(`supporter-cert/_index.${lang}`);
+const page = await pageOf(entry);
+const tabs = regularPages('supporter-cert', lang).filter(isListed).sort(byDefaultOrder).map((tab) => {
+  const Partial = partials[tab.data.partial as keyof typeof partials];
+  if (!Partial) {
+    throw new Error(`Supporter certificate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
+  }
+  return { tab, Partial };
+});
+const faq: { Question: string; Answer: string }[] = langData(lang, 'pricing_individuals_faq');
+const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, entry)));
+---
+<BaseLayout page={page}>
+  <AltchaStylesheet slot="preloads" />
+  <div class="container py-12">
+    <header class="mb-6">
+      <h1 class="font-h1 mb-8">{page.title}</h1>
+      <p class="lead">{page.params.description}</p>
+    </header>
+
+    <div class="rounded-md bg-blue-100 p-4 mb-6">
+      <div class="flex items-center">
+        <div class="shrink-0">
+          <i class="fa-solid fa-info-circle text-blue-500"></i>
+        </div>
+        <div class="ml-3 text-sm text-dark">
+          <p>{page.params.hint}</p>
+        </div>
+      </div>
+    </div>
+
+    <div x-data="{showTab: location.hash}" x-init="location.hash = showTab || '#funder'" @hashchange.window="showTab = location.hash" class="flex flex-col space-y-4 w-full relative lg:min-h-[530px]">
+      {tabs.map(({ tab, Partial }) => {
+        const tabHash = tab.data.tabHash;
+        return (
+          <div class="space-y-2 lg:space-y-0">
+            <div class="w-full lg:pr-3 lg:w-1/2">
+              <button @click.prevent={`location.hash = '${tabHash}'`} :class={`{'border-white': showTab != '${tabHash}', 'border-primary': showTab == '${tabHash}'}`} class="flex items-center justify-between bg-white border-l-4 rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`supporter-cert-${tabHash.slice(1)}-tab`}>
+                <div class="flex items-center">
+                  <i :class={`{'text-gray-600': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class={`shrink-0 ${tab.data.faIcon} text-2xl mr-4`} aria-hidden="true"></i>
+                  <div>
+                    <h2 :class={`{'text-primary': showTab == '${tabHash}'}`} class="font-headline font-medium text-xl lg:text-2xl leading-snug mb-1">{tab.data.title}</h2>
+                    <p class="text-gray-600">{tab.data.description}</p>
+                  </div>
+                </div>
+                <div class="ml-3">
+                  <i :class={`{'text-gray-500': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class="fa-solid fa-chevron-right hidden lg:block"></i>
+                  <i :class={`{'fa-chevron-right text-gray-500': showTab != '${tabHash}', 'fa-chevron-down text-primary': showTab == '${tabHash}'}`} class="fa-solid lg:hidden"></i>
+                </div>
+              </button>
+            </div>
+            <div x-show={`showTab == '${tabHash}'`} x-ref={tab.data.tabRef ?? ''} class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2" x-cloak>
+              <div class="white-box p-4" x-cloak>
+                <Partial lang={lang} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <section class="container pt-12 pb-24">
+    <header class="text-center">
+      <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
+    </header>
+
+    <dl x-data={`{isOpen: [${faq.map(() => 'false').join(', ')}]}`} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
+      {faq.map((item, index) => (
+        <Fragment>
+          <dt class="font-p p-4">
+            <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
+              <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+              <span>{item.Question}</span>
+            </a>
+          </dt>
+          <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answers[index]}></dd>
+        </Fragment>
+      ))}
+    </dl>
+  </section>
+  <Fragment slot="script">
+    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
+    <script is:inline type="text/javascript" src={desktopKeyUrl} defer></script>
+    <AltchaScripts />
+    <script is:inline type="text/javascript" src={supporterCertUrl} defer></script>
+  </Fragment>
+</BaseLayout>

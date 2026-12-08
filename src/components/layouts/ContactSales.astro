@@ -1,0 +1,207 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
+import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
+import Captcha from '@/components/altcha/Captcha.astro';
+import Checkbox from '@/components/Checkbox.astro';
+import type { Entry } from '@/lib/content';
+import { languagePrefix, t } from '@/lib/i18n';
+import { pageOf } from '@/lib/page';
+import { params } from '@/lib/params';
+import newsletterUrl from '@/scripts/newsletter.js?url';
+import apiFormUrl from '@/scripts/apiform.js?url';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang } = page;
+---
+<BaseLayout page={page}>
+  <AltchaStylesheet slot="preloads" />
+  <section x-data="{feedbackData: {success: false, inProgress: false, errorMessage: ''}, submitData: {firstName: '', lastName: '', email: '', phone: '', website: '', topic: '', message: '', captcha: null, acceptNewsletter: false, formType: 'contact-sales'}, acceptTerms: false, apiForm: null, captchaState: null}" x-init="apiForm = new ApiForm($refs.form, feedbackData, submitData, API_BASE_URL + '/connect/contact/request-contact')" class="container py-12">
+    <header class="mb-6">
+      <h1 class="font-h1 mb-8">{page.title}</h1>
+      <p class="lead">{page.params.description}</p>
+    </header>
+
+    <form x-ref="form" @submit.prevent="apiForm.request(); $refs.captcha.reset()">
+      <div x-show="!feedbackData.success" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        {/* Left Side - Contact Form */}
+        <section class="white-box md:col-span-2">
+          <div class="px-4 py-5 md:p-6">
+            <div class="grid grid-cols-2 gap-6">
+              {/* First Name */}
+              <div class="col-span-2 md:col-span-1">
+                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_first_name')} <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input type="text" id="firstName" name="firstName" x-model="submitData.firstName" class="block input-box w-full" maxlength="100" required aria-required="true" @blur="$el.classList.add('show-invalid')">
+              </div>
+
+              {/* Last Name */}
+              <div class="col-span-2 md:col-span-1">
+                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_last_name')} <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input type="text" id="lastName" name="lastName" x-model="submitData.lastName" class="block input-box w-full" maxlength="100" required aria-required="true" @blur="$el.classList.add('show-invalid')">
+              </div>
+
+              {/* Email */}
+              <div class="col-span-2">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_email')} <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input type="email" id="email" name="email" x-model="submitData.email" class="block input-box w-full" required aria-required="true" @blur="$el.classList.add('show-invalid')">
+              </div>
+
+              {/* Phone (Optional) */}
+              <div class="col-span-2">
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_phone')}
+                </label>
+                <input type="tel" id="phone" name="phone" x-model="submitData.phone" class="block input-box w-full" maxlength="30" pattern="\+?[\d\s]{6,}" placeholder={t(lang, 'contact_sales_phone_placeholder')}>
+              </div>
+
+              {/* Company Website (Optional) */}
+              <div class="col-span-2">
+                <label for="website" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_website')}
+                </label>
+                <input type="url" id="website" name="website" x-model="submitData.website" class="block input-box w-full" maxlength="200" placeholder="https://">
+              </div>
+
+              {/* Topic Dropdown */}
+              <div class="col-span-2">
+                <label for="topic" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_topic')}
+                </label>
+                <select id="topic" name="topic" x-model="submitData.topic" class="block input-box w-full">
+                  <option value="">{t(lang, 'contact_sales_topic_placeholder')}</option>
+                  <option value="pricing">{t(lang, 'contact_sales_topic_pricing')}</option>
+                  <option value="technical-integration">{t(lang, 'contact_sales_topic_technical')}</option>
+                  <option value="compliance-security">{t(lang, 'contact_sales_topic_compliance')}</option>
+                  <option value="other">{t(lang, 'contact_sales_topic_other')}</option>
+                </select>
+              </div>
+
+              {/* Message */}
+              <div class="col-span-2">
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                  {t(lang, 'contact_sales_message')}
+                </label>
+                <textarea id="message" name="message" x-model="submitData.message" rows="4" class="block input-box w-full" maxlength="2000" placeholder={t(lang, 'contact_sales_message_placeholder')}></textarea>
+              </div>
+
+              <div class="col-span-2">
+                {/* Privacy Acceptance */}
+                <p class="font-p text-sm mb-2">
+                  <Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_privacy')} />
+                </p>
+
+                {/* Optional Newsletter */}
+                <p class="font-p text-sm mb-2">
+                  <Checkbox alpineVariable="submitData.acceptNewsletter" label={t(lang, 'accept_hub_newsletter_optional')} />
+                </p>
+              </div>
+
+              <div class="col-span-2">
+                <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
+                <button :disabled="feedbackData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="contact-sales-form" x-cloak>
+                  <i :class="{'fa-paper-plane': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
+                  {t(lang, 'contact_sales_submit')}
+                </button>
+                <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/connect/contact/challenge`} captchaPayload="submitData.captcha" captchaState="captchaState" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Right Side - Sidebar */}
+        <aside class="white-box md:col-span-1">
+          <div class="px-4 py-5 md:p-6">
+            <div class="space-y-8">
+              {/* What happens next section */}
+              <div>
+                <h3 class="font-h3 mb-6">{t(lang, 'contact_sales_what_happens_title')}</h3>
+
+                <ul class="space-y-4">
+                  {/* TODO: Uncomment when email confirmation system implemented
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-0.5">
+                      <i class="fa-solid fa-check text-white text-xs"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-1">{t(lang, 'contact_sales_step_1_title')}</h4>
+                      <p class="text-sm text-gray-600">{t(lang, 'contact_sales_step_1_description')}</p>
+                    </div>
+                  </li>
+                  */}
+
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-0.5">
+                      <i class="fa-solid fa-check text-white text-xs"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-1">{t(lang, 'contact_sales_step_2_title')}</h4>
+                      <p class="text-sm text-gray-600">{t(lang, 'contact_sales_step_2_description')}</p>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-0.5">
+                      <i class="fa-solid fa-check text-white text-xs"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-1">{t(lang, 'contact_sales_step_3_title')}</h4>
+                      <p class="text-sm text-gray-600">{t(lang, 'contact_sales_step_3_description')}</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Divider */}
+              <hr class="border-gray-200">
+
+              {/* Looking for something else section */}
+              <div>
+                <h3 class="font-h3 mb-6">{t(lang, 'other_contact_looking_for_title')}</h3>
+
+                <ul class="space-y-6">
+                  <li>
+                    <a href={`${languagePrefix(lang)}/contact/`} class="flex items-start group">
+                      <i class="fa-solid fa-arrow-right text-primary group-hover:translate-x-1 transition-transform duration-200 mr-3 mt-1"></i>
+                      <div>
+                        <div class="font-medium text-link group-hover:underline">{t(lang, 'other_contact_link_contact')}</div>
+                        <p class="text-sm text-gray-600 mt-1">{t(lang, 'other_contact_link_contact_description')}</p>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section x-show="feedbackData.success" class="white-box" x-cloak>
+        <div class="flex flex-col items-center justify-center gap-4 text-center md:min-h-110 px-4 py-5 md:p-6">
+          <i class="fa-solid fa-check-circle text-7xl text-secondary"></i>
+          <h3 class="font-h3">
+            {t(lang, 'contact_sales_success_title')}
+          </h3>
+          <p class="font-p">
+            {t(lang, 'contact_sales_success_message')}
+          </p>
+        </div>
+      </section>
+    </form>
+  </section>
+  <Fragment slot="script">
+    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
+    <script is:inline type="text/javascript" src={apiFormUrl} defer></script>
+    <AltchaScripts />
+  </Fragment>
+</BaseLayout>

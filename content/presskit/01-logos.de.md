@@ -42,4 +42,4 @@ weight: 1
   </div>
 </div>
 
-Das Cryptomator-Logo ist unter der CC BY-SA 4.0 lizenziert und die Urheberin ist {{< extlink "https://ktoons.org" "Katharina Hagemann">}}. Die verwendete Schriftart ist {{<extlink "https://fonts.google.com/specimen/Quicksand" "Quicksand" >}} (Bold) unter der Open Font License.
+Das Cryptomator-Logo ist unter der CC BY-SA 4.0 lizenziert und die Urheberin ist <a class="text-link" href="https://ktoons.org" target="_blank" rel="noopener">Katharina Hagemann</a>. Die verwendete Schriftart ist <a class="text-link" href="https://fonts.google.com/specimen/Quicksand" target="_blank" rel="noopener">Quicksand</a> (Bold) unter der Open Font License.
