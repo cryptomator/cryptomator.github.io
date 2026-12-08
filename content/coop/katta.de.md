@@ -20,6 +20,6 @@ Cryptomator Hub verwaltet die Schlüssel zu deinen Tresoren, überlässt es aber
 
 Katta ist also die perfekte Wahl für Teams, die ihre Daten in eigenen S3-Buckets behalten und mit minimaler Konfiguration loslegen wollen.
 
-Auch Katta Server und die Client-Bibliothek von Katta sind Open-Source-Software. Tresore werden im {{< extlink "https://github.com/encryption-alliance/unified-vault-format" "Unified Vault Format" >}} angelegt, einem offenen und herstellerunabhängigen Standard für verschlüsselte Verzeichnisse. Er basiert auf dem bewährten Tresorformat von Cryptomator und wird von uns gemeinsam mit den Entwicklern von Cyberduck, gocryptfs und rclone entwickelt.
+Auch Katta Server und die Client-Bibliothek von Katta sind Open-Source-Software. Tresore werden im <a class="text-link" href="https://github.com/encryption-alliance/unified-vault-format" target="_blank" rel="noopener">Unified Vault Format</a> angelegt, einem offenen und herstellerunabhängigen Standard für verschlüsselte Verzeichnisse. Er basiert auf dem bewährten Tresorformat von Cryptomator und wird von uns gemeinsam mit den Entwicklern von Cyberduck, gocryptfs und rclone entwickelt.
 
-Katta befindet sich derzeit im Soft Launch. Du kannst {{< extlink "https://katta.cloud/demo/" "die Demo" >}} ohne Anmeldung auf einer laufenden Katta-Instanz ausprobieren oder dich auf die Warteliste setzen lassen, um zu den Ersten zu gehören, wenn Katta öffentlich startet.
+Katta befindet sich derzeit im Soft Launch. Du kannst <a class="text-link" href="https://katta.cloud/demo/" target="_blank" rel="noopener">die Demo</a> ohne Anmeldung auf einer laufenden Katta-Instanz ausprobieren oder dich auf die Warteliste setzen lassen, um zu den Ersten zu gehören, wenn Katta öffentlich startet.

@@ -1,0 +1,20 @@
+---
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import type { Plan } from './plans';
+
+interface Props {
+  lang: Lang;
+  plan: Plan;
+}
+
+const { lang, plan } = Astro.props;
+// The space after the prefix sits inside its span so it takes the label size, not the price size.
+---
+{plan.dataKey === 'Standard' ? (
+  <p x-text="formattedPrice" class="font-semibold text-2xl @min-[72rem]:text-lg tabular-nums"></p>
+) : (
+  <p class="font-semibold text-2xl @min-[72rem]:text-lg">{plan.pricePrefixKey && <span class="text-base font-normal text-gray-700">{`${t(lang, plan.pricePrefixKey)} `}</span>}{t(lang, plan.priceKey!)}{plan.pricePeriodKey && <span class="text-base font-normal text-gray-700">{t(lang, plan.pricePeriodKey)}</span>}</p>
+)}
+{plan.vatExcluded && <p class="text-gray-700">{t(lang, 'pricing_vat_excluded')}</p>}
+<p class="text-gray-700">{t(lang, plan.priceDescriptionKey)}</p>

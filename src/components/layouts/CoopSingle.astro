@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Entry } from '@/lib/content';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { params } = page;
+const { Content } = await render(entry);
+---
+<BaseLayout page={page}>
+  <div class="container-prose py-12">
+    <article>
+      <header class="mb-6">
+        <h1 class="font-h1 mb-8">{page.title}</h1>
+        <p class="lead">{params.description}</p>
+      </header>
+      <div class="prose prose-sm md:prose max-w-none md:max-w-none">
+        <Content />
+      </div>
+    </article>
+    {params.ctalink && params.ctatext && (
+      <p class="text-center mt-8">
+        <a class="btn btn-primary" href={params.ctalink} target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> {params.ctatext}</a>
+      </p>
+    )}
+  </div>
+</BaseLayout>

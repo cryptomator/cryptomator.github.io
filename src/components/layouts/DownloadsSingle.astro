@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlatformSection from '@/components/downloads/PlatformSection.astro';
+import type { Entry } from '@/lib/content';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+---
+<BaseLayout page={page}>
+  <link slot="preloads" rel="dns-prefetch" href="https://github.com">
+  <PlatformSection entry={entry} />
+</BaseLayout>

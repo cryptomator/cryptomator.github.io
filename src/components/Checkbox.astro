@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** The Alpine variable the checkbox binds to. */
+  alpineVariable: string;
+  /** The label as HTML. */
+  label: string;
+}
+
+const { alpineVariable, label } = Astro.props;
+const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - 0.5).join('');
+const id = `id-${digits}`;
+---
+{/* pl-6 + -indent-6: wrapped lines align with text, not checkbox. [&_*]:indent-0: reset for child elements (e.g. pills). */}
+<label class="inline-block pl-6 -indent-6 [&_*]:indent-0" for={id}>
+  <input class="mr-2 rounded-sm text-primary focus:ring-0 focus:ring-offset-0 focus:border-secondary" type="checkbox" id={id} x-model={alpineVariable} /><Fragment set:html={label} />
+</label>

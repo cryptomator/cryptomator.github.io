@@ -12,4 +12,6 @@ Our online community has finally found a new home. From now on, you can reach us
 
 We welcome all visitors and are excited about your posts!
 
-{{< extlink "https://community.cryptomator.org/" "https://community.cryptomator.org/" >}}
+<a class="text-link" href="https://community.cryptomator.org/" target="_blank" rel="noopener">
+https://community.cryptomator.org/
+</a>

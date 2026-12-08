@@ -1,0 +1,73 @@
+---
+import { getPage, permalink, type Lang } from '@/lib/content';
+import { languagePrefix, t } from '@/lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const link = (path: string) => {
+  const entry = getPage(path, lang);
+  return entry && { href: permalink(entry), title: entry.data.title };
+};
+const links = {
+  downloads: link('/downloads'),
+  presskit: link('/presskit'),
+  donate: link('/donate'),
+  contact: link('/contact'),
+  withdrawal: link('/withdrawal'),
+  impressum: link('/impressum'),
+  privacy: link('/privacy'),
+  terms: link('/terms'),
+};
+---
+<footer class="border-t-2 border-secondary pt-8 pb-16">
+  <section class="container text-white font-light leading-loose grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
+    <div>
+      <h4 class="block uppercase tracking-wide text-gray-400 text-xs font-bold mb-2">Cryptomator</h4>
+      <ul class="list-none m-0">
+        {links.downloads && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.downloads.href} data-umami-event="footer-downloads">{links.downloads.title}</a></li>}
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://cryptomator.redbubble.com/" target="_blank" rel="noopener" data-umami-event="footer-merchandise">Merchandise</a></li>
+        {links.presskit && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.presskit.href} data-umami-event="footer-presskit">{links.presskit.title}</a></li>}
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="block uppercase tracking-wide text-gray-400 text-xs font-bold mb-2">{t(lang, 'footer_contribute_title')}</h4>
+      <ul class="list-none m-0">
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="footer-github">GitHub</a></li>
+        {links.donate && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.donate.href} data-umami-event="footer-donate">{links.donate.title}</a></li>}
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://translate.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-translate">{t(lang, 'footer_contribute_translate')}</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="block uppercase tracking-wide text-gray-400 text-xs font-bold mb-2">Support</h4>
+      <ul class="list-none m-0">
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://docs.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-docs">Docs</a></li>
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://community.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-community">Community</a></li>
+        {links.contact && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.contact.href} data-umami-event="footer-contact">{links.contact.title}</a></li>}
+        {links.withdrawal && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.withdrawal.href} data-umami-event="footer-withdrawal">{links.withdrawal.title}</a></li>}
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="block uppercase tracking-wide text-gray-400 text-xs font-bold mb-2">{t(lang, 'footer_follow_us_title')}</h4>
+      <ul class="list-none m-0">
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://mastodon.online/@cryptomator" target="_blank" rel="noopener me" data-umami-event="footer-mastodon">Mastodon</a></li>
+        <li><a class="text-white hover:text-secondary hover:no-underline" href="https://linkedin.com/company/skymatic" target="_blank" rel="noopener" data-umami-event="footer-linkedin">LinkedIn</a></li>
+        <li><a class="text-white hover:text-secondary hover:no-underline" href={`${languagePrefix(lang)}/feed.xml`} rel="alternate" type="application/rss+xml" data-umami-event="footer-rss-feed">{t(lang, 'footer_follow_us_rss_feed')}</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="block uppercase tracking-wide text-gray-400 text-xs font-bold mb-2">{t(lang, 'footer_legal_title')}</h4>
+      <ul class="list-none m-0">
+        {links.impressum && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.impressum.href} data-umami-event="footer-impressum">{links.impressum.title}</a></li>}
+        {links.privacy && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.privacy.href} data-umami-event="footer-privacy">{links.privacy.title}</a></li>}
+        {links.terms && <li><a class="text-white hover:text-secondary hover:no-underline" href={links.terms.href} data-umami-event="footer-terms">{links.terms.title}</a></li>}
+      </ul>
+    </div>
+  </section>
+</footer>

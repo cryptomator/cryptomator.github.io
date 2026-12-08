@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Pagination from '@/components/Pagination.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import { byDateDescending, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
+import { languagePrefix } from '@/lib/i18n';
+import { pageOf } from '@/lib/page';
+import { pageSlice, paginator } from '@/lib/pagination';
+
+interface Props {
+  lang: Lang;
+  pageNumber: number;
+}
+
+const { lang, pageNumber } = Astro.props;
+const page = await pageOf(pageEntry(`blog/_index.${lang}`), pageNumber);
+const posts = regularPages('blog', lang).filter(isListed).sort(byDateDescending);
+const pagePosts = pageSlice(posts, pageNumber);
+---
+<BaseLayout page={page}>
+  <div class="container py-12">
+    <header class="mb-6">
+      <h1 class="font-h1 mb-8">{page.title} <a class="text-link" href={`${languagePrefix(lang)}/feed.xml`}><i class="fa-solid fa-rss-square"></i></a></h1>
+    </header>
+
+    {pageNumber === 1 ? (
+      <Fragment>
+        {/* Section 1: Featured Post (only on Page 1) */}
+        {pagePosts.slice(0, 1).map((post) => (
+          <div class="py-0 md:py-12 lg:py-24">
+            <PostCard post={post} variant="featured" />
+          </div>
+        ))}
+
+        {/* Section 2: Next 3 Posts (3-column cards) (only on Page 1) */}
+        {pagePosts.length > 1 && (
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 py-0 md:py-6 lg:py-12">
+            {pagePosts.slice(1, 4).map((post) => <PostCard post={post} variant="card" />)}
+          </div>
+        )}
+
+        {/* Section 3: Remaining 6 Posts (on Page 1) */}
+        {pagePosts.length > 4 && (
+          <div class="space-y-6 mb-12">
+            {pagePosts.slice(4).map((post) => <PostCard post={post} variant="row" />)}
+          </div>
+        )}
+      </Fragment>
+    ) : (
+      <Fragment>
+        {/* Section 3: All 10 Posts (on Subsequent Pages) */}
+        {pagePosts.length > 0 && (
+          <div class="space-y-6 mb-12">
+            {pagePosts.map((post) => <PostCard post={post} variant="row" />)}
+          </div>
+        )}
+      </Fragment>
+    )}
+
+    {/* Pagination Controls */}
+    <Pagination paginator={paginator(page.path, pageNumber, posts.length)} lang={lang} />
+  </div>
+</BaseLayout>

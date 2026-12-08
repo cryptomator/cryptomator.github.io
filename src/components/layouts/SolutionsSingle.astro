@@ -1,0 +1,208 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HubWordmark from '@/components/HubWordmark.astro';
+import FaqSchema from '@/components/solutions/FaqSchema.astro';
+import type { Entry } from '@/lib/content';
+import { langData } from '@/lib/data';
+import { languagePrefix, t } from '@/lib/i18n';
+import { markdownify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang, params } = page;
+const faq: { Question: string; Answer: string }[] | undefined = params.faq_key ? langData(lang, params.faq_key) : undefined;
+const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answer, entry))) : [];
+type Item = Record<string, any>;
+---
+<BaseLayout page={page}>
+  <section class="flex items-center min-h-[66vh]">
+    <header class="container text-center py-12 md:py-16 lg:py-20">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
+          <div class="flex items-center">
+            <HubWordmark logoClass="h-8 mr-2" />
+          </div>
+          <span class="bg-hub text-white px-3 py-1 rounded-full text-sm font-medium">{page.title}</span>
+        </div>
+        <h1 class="font-h1 mb-6">{params.hero_title || page.title}</h1>
+        <p class="lead mb-8 max-w-4xl mx-auto" set:html={params.hero_description || params.description} />
+        <div class="flex flex-col md:flex-row gap-6 mb-6 justify-center">
+          <a href={`${languagePrefix(lang)}/for-teams/`} role="button" class="btn btn-hub text-lg w-full md:w-64" data-umami-event="solutions-get-started">{t(lang, 'solutions_hero_get_started')}</a>
+          <a href={`${languagePrefix(lang)}/contact-sales/`} role="button" class="btn btn-outline-hub text-lg w-full md:w-64" data-umami-event="solutions-contact-sales">{t(lang, 'solutions_hero_contact_sales')}</a>
+        </div>
+      </div>
+    </header>
+  </section>
+
+  <section class="bg-gray-50 py-16">
+    <div class="container">
+      <header class="text-center mb-12">
+        <h2 class="font-h2 mb-4">{params.use_cases_title || 'Use Cases'}</h2>
+        <p class="font-p text-gray-600 max-w-3xl mx-auto" set:html={params.use_cases_subtitle || 'See how organizations like yours benefit from our solution'} />
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {(params.use_cases ?? []).map((useCase: Item) => (
+          <div class="white-box">
+            <div class="px-6 py-4 border-b border-hub">
+              <h3 class="font-h3">
+                <i class={`${useCase.icon || 'fa-solid fa-building'} text-hub mr-2`}></i>
+                {useCase.title}
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="font-p mb-4" set:html={useCase.description} />
+              <ul class="space-y-2">
+                {(useCase.features ?? []).map((feature: string) => (
+                  <li class="flex items-start">
+                    <i class="fa-solid fa-check text-hub mt-1 mr-2 flex-shrink-0"></i>
+                    <span class="font-p text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container py-16">
+    {params.key_features ? (
+      <Fragment>
+        <header class="text-center mb-12">
+          <h2 class="font-h2 mb-4">{params.key_features_title}</h2>
+          <p class="font-p text-gray-600 max-w-3xl mx-auto" set:html={params.key_features_subtitle} />
+        </header>
+
+        {params.key_features.map((feature: Item, index: number) => (
+          <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
+            <figure class={`w-full mb-12 md:w-1/2 md:mb-0 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
+              <img data-src={feature.image || '/img/hub/screenshot-1.png'} class="lazyload w-full h-auto" alt={feature.image_alt || feature.title} />
+            </figure>
+            <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
+              <h3 class="font-h2 mb-6">{feature.title}</h3>
+              <p class="lead mb-6" set:html={feature.description} />
+              {feature.details && (
+                <ul class="space-y-3">
+                  {feature.details.map((detail: string) => (
+                    <li class="flex items-start">
+                      <i class="fa-solid fa-check text-hub mt-1 mr-3 flex-shrink-0"></i>
+                      <span class="font-p">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))}
+      </Fragment>
+    ) : params.features && (
+      <Fragment>
+        <header class="text-center mb-12">
+          <h2 class="font-h2 mb-4">{params.features_title}</h2>
+          <p class="font-p text-gray-600 max-w-3xl mx-auto" set:html={params.features_subtitle} />
+        </header>
+
+        {params.features.map((feature: Item, index: number) => (
+          <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
+            <figure class={`w-full mb-12 md:w-1/2 md:mb-0 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
+              <img data-src={feature.image || '/img/hub/screenshot-1.png'} class="lazyload w-full h-auto rounded-lg shadow-lg" alt={feature.image_alt || feature.title} />
+            </figure>
+            <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
+              <h3 class="font-h2 mb-6">{feature.title}</h3>
+              <p class="lead mb-4" set:html={feature.description} />
+              <ul class="space-y-3">
+                {(feature.details ?? []).map((detail: string) => (
+                  <li class="flex items-start">
+                    <i class="fa-solid fa-arrow-right text-hub mt-1 mr-3 flex-shrink-0"></i>
+                    <span class="font-p">{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </Fragment>
+    )}
+  </section>
+
+  {params.success_stories_show && (
+    <section class="container py-16">
+      <header class="text-center mb-12">
+        <h2 class="font-h2 mb-4">{params.success_stories_title}</h2>
+        <p class="font-p text-gray-600 max-w-3xl mx-auto" set:html={params.success_stories_subtitle} />
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {(params.success_stories ?? []).map((story: Item) => (
+          <article class={`white-box overflow-hidden relative ${story.comingsoon ? '' : 'group cursor-pointer'}`}>
+            <figure class="aspect-video relative">
+              {story.comingsoon ? (
+                <Fragment>
+                  <div class="absolute top-4 left-4 z-20">
+                    <div class="inline-flex items-center gap-x-1.5 px-4 py-1 rounded-full text-xs font-medium tracking-wide uppercase border border-hub text-hub bg-transparent">
+                      <i class="fa-solid fa-hourglass-half"></i>
+                      <span>{t(lang, 'coming_soon')}</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-full bg-hub/10 opacity-50 flex items-center justify-center">
+                    <i class="fa-solid fa-image text-hub text-4xl opacity-60"></i>
+                  </div>
+                </Fragment>
+              ) : (
+                <div class="w-full h-full bg-hub/10 flex items-center justify-center">
+                  <i class="fa-solid fa-image text-hub text-4xl opacity-80"></i>
+                </div>
+              )}
+            </figure>
+            <div class={`p-6 ${story.comingsoon ? 'opacity-70' : ''}`}>
+              <h3 class={`font-h2 mb-4 ${story.comingsoon ? '' : 'group-hover:text-hub transition-colors duration-200'}`}>
+                {story.comingsoon ? <span class="text-gray-600">{story.title}</span> : <span class="text-link-hub">{story.title}</span>}
+              </h3>
+              <p class={`font-p leading-relaxed ${story.comingsoon ? 'text-gray-500' : 'text-gray-700'}`} set:html={story.description} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {faq && (
+    <Fragment>
+      <section class="container py-12">
+        <header class="text-center">
+          <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
+        </header>
+
+        <dl x-data={`{isOpen: [${faq.map(() => 'false').join(', ')}]}`} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
+          {faq.map((item, index) => (
+            <Fragment>
+              <dt class="font-p p-4">
+                <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
+                  <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+                  <span>{item.Question}</span>
+                </a>
+              </dt>
+              <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answers[index]} />
+            </Fragment>
+          ))}
+        </dl>
+      </section>
+      <FaqSchema faq={faq} entry={entry} />
+    </Fragment>
+  )}
+
+  <section class="container text-center py-12">
+    <h2 id="contact" class="font-h2 mb-4">{t(lang, 'solutions_single_contact_title')}</h2>
+    <p class="font-p text-gray-700 mb-6 max-w-3xl mx-auto" set:html={t(lang, 'solutions_single_contact_description')} />
+    <a href={`${languagePrefix(lang)}/contact-sales/`} role="button" class="btn btn-outline-hub px-8" data-umami-event="solutions-implementation-contact">
+      <i class="fa-solid fa-envelope"></i> {t(lang, 'solutions_single_contact_button')}
+    </a>
+  </section>
+</BaseLayout>

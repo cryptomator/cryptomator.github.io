@@ -1,0 +1,24 @@
+---
+import Checkbox from '@/components/Checkbox.astro';
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import type { Params } from '@/lib/page';
+
+interface Props {
+  lang: Lang;
+  /** The donate page's front matter, which carries the PayPal button id. */
+  pageParams: Params;
+}
+
+const { lang, pageParams } = Astro.props;
+---
+<div class="text-center">
+  <p class="font-p mb-4">{t(lang, 'donate_paypal_instruction')}</p>
+  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" x-data="{acceptTerms: false}">
+    <input type="hidden" name="cmd" value="_s-xclick" />
+    <input type="hidden" name="hosted_button_id" value={pageParams.paypalHostedButtonId} />
+    <input type="hidden" name="amount" value="15" />
+    <p class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_privacy')} /></p>
+    <button type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="donate-paypal-link" :disabled="!acceptTerms"><i class="fa-solid fa-external-link" aria-hidden="true"></i> {t(lang, 'donate_paypal_calltoaction')}</button>
+  </form>
+</div>

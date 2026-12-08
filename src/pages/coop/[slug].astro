@@ -1,0 +1,11 @@
+---
+import CoopSingle from '@/components/layouts/CoopSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('coop', 'en');
+}
+
+const { entry } = Astro.props;
+---
+<CoopSingle entry={entry} />

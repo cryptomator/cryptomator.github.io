@@ -64,7 +64,7 @@ jobs:
               .releases.${key}.downloadUrl = env(RELEASE_URL) |
               .releases.${key}.signatureUrl = (env(RELEASE_URL) + \".asc\") |
               .releases.${key}.checksum = env(RELEASE_DIGEST)
-            " config/_default/params.yaml
+            " data/params/default.yaml
           }
 
           update_release "exe" "$EXE_URL" "$EXE_DIGEST"
@@ -86,7 +86,7 @@ jobs:
           git config user.name "cryptobot"
           git config user.email "cryptobot@users.noreply.github.com"
           git config push.autoSetupRemote true
-          git stage config/_default/params.yaml
+          git stage data/params/default.yaml
           if git diff --cached --quiet; then
             echo "No changes to commit"
             echo "changed=false" >> "$GITHUB_OUTPUT"

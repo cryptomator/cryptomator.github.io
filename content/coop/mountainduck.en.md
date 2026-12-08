@@ -11,7 +11,7 @@ aliases: ["/coop/mountainduck_en.html"]
 
 <figure class="text-center">
   <img class="inline-block rounded-sm" src="/img/coop/cyberduck-banner.jpg" srcset="/img/coop/cyberduck-banner.jpg 1x, /img/coop/cyberduck-banner@2x.jpg 2x" alt="Cyberduck meets Cryptomator"/>
-  <figcaption>Illustration by {{< extlink "https://ktoons.org" "Katharina Hagemann" >}}</figcaption>
+  <figcaption>Illustration by <a class="text-link" href="https://ktoons.org" target="_blank" rel="noopener">Katharina Hagemann</a></figcaption>
 </figure>
 
 Mountain Duck lets you open remote files with any application and work like on a local volume. FTP, SFTP, WebDAV, Amazon S3, OpenStack Swift, Backblaze B2, Microsoft Azure & OneDrive, Google Drive, and Dropbox are the supported protocols. As of version 2.0, Mountain Duck is compatible with Cryptomator and uses the same client-side encryption. All vaults created with one of the applications can be opened with the other.
@@ -20,4 +20,4 @@ We are excited about this cooperation because it allows you to access your vault
 
 Thus, Mountain Duck is the perfect addition to Cryptomator for those, who do not want a local copy of their files, but only want to load files on demand.
 
-Mountain Duck is based on the solid open-source foundation of Cyberduck. It uses the same Java-based cryptographic library {{< extlink "https://github.com/cryptomator/cryptolib" "CryptoLib" >}} as the desktop version and Android app of Cryptomator.
+Mountain Duck is based on the solid open-source foundation of Cyberduck. It uses the same Java-based cryptographic library <a class="text-link" href="https://github.com/cryptomator/cryptolib" target="_blank" rel="noopener">CryptoLib</a> as the desktop version and Android app of Cryptomator.

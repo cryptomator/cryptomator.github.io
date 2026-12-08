@@ -6,10 +6,12 @@
   "packageManager": "pnpm@10.33.4",
   "scripts": {
     "preinstall": "node scripts/check-pm.js",
-    "clean": "rm -r public",
-    "build": "node scripts/check-pm.js && hugo",
-    "dev": "node scripts/check-pm.js && hugo server --environment=development",
-    "serve": "node scripts/check-pm.js && hugo server --environment=staging --minify",
+    "dev": "node scripts/check-pm.js && node -e \"require('node:fs').rmSync('.astro/data-store.json', { force: true })\" && astro dev",
+    "build": "node scripts/check-pm.js && astro build --force --outDir dist/prod",
+    "build:staging": "node scripts/check-pm.js && astro build --force --mode staging --site https://staging.cryptomator.org --outDir dist/staging",
+    "build:development": "node scripts/check-pm.js && astro build --force --mode development --outDir dist/development",
+    "preview": "astro preview",
+    "astro": "astro",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Sebastian Stenzel",
@@ -19,10 +21,17 @@
     "url": "https://github.com/cryptomator/cryptomator.github.io.git"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.11",
+    "@astrojs/markdown-remark": "^7.3.10",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.16",
-    "tailwindcss": "^4.1.11"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "gemoji": "^8.1.0",
+    "remark-gemoji": "^8.0.0",
+    "remark-smartypants": "^3.1.0",
+    "tailwindcss": "^4.3.5",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@alpinejs/focus": "^3.15.12",

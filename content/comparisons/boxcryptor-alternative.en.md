@@ -375,7 +375,7 @@ Let's now take a look at these features. For this we compare the features again 
         <p class="label-uppercase mb-2">What does that mean?</p>
         <p class="mb-4">Since encryption does not immediately protect against manipulation of the data, unauthorized modification of the data must be detected.</p>
         <p class="label-uppercase mb-2">Why is this important for data security?</p>
-        <p>To protect yourself from a variety of sophisticated attacks, the integrity of your encrypted data must be verified before you decrypt it. If this does not happen, it is conceivable that manipulated data could be injected, which you could then open unnoticed. ({{< extlink "https://en.wikipedia.org/wiki/Chosen-ciphertext_attack" "In the worst case, this can even be used by attackers to crack the encryption." >}})</p>
+        <p>To protect yourself from a variety of sophisticated attacks, the integrity of your encrypted data must be verified before you decrypt it. If this does not happen, it is conceivable that manipulated data could be injected, which you could then open unnoticed. (<a class="text-link" href="https://en.wikipedia.org/wiki/Chosen-ciphertext_attack" target="_blank" rel="noopener">In the worst case, this can even be used by attackers to crack the encryption.</a>)</p>
       </td>
     </tr>
     <tr>

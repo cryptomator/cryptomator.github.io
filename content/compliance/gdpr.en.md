@@ -18,7 +18,7 @@ cardtext: "Encrypted data using Cryptomator can be stored outside the EU in a GD
 # GDPR Compliance
 
 ## Does Cryptomator allow GDPR-compliant file storage?
-Yes. This has been {{< extlink "https://gdprhub.eu/index.php?title=Council_of_State_-_251.378" "confirmed by the Belgian Council of State on August 19, 2021" >}}: When storing data in countries that don't have data protection laws equivalent to the GDPR, organizations must implement supplementary measures. According to the judgement, encryption of said data is considered as an adequate supplementary measure.
+Yes. This has been <a class="text-link" href="https://gdprhub.eu/index.php?title=Council_of_State_-_251.378" target="_blank" rel="noopener">confirmed by the Belgian Council of State on August 19, 2021</a>: When storing data in countries that don't have data protection laws equivalent to the GDPR, organizations must implement supplementary measures. According to the judgement, encryption of said data is considered as an adequate supplementary measure.
 
 In other words: If you use Cryptomator to encrypt personal data, the encrypted data can be stored GDPR-compliantly even outside the EU.
 

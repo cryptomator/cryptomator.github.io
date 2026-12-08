@@ -1,0 +1,375 @@
+---
+import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
+import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
+import Captcha from '@/components/altcha/Captcha.astro';
+import Checkbox from '@/components/Checkbox.astro';
+import HubWordmark from '@/components/HubWordmark.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { activeBanners, bannerPadding } from '@/lib/banners';
+import type { Entry } from '@/lib/content';
+import { langData, sharedData } from '@/lib/data';
+import { languagePrefix, t } from '@/lib/i18n';
+import { emojify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+import { params } from '@/lib/params';
+import indexUrl from '@/scripts/index.js?url';
+import newsletterUrl from '@/scripts/newsletter.js?url';
+import heroCssUrl from '@/styles/hero.css?url';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang } = page;
+const prefix = languagePrefix(lang);
+const challengeUrl = `${params.apiBaseUrl}/connect/newsletter/challenge`;
+const testimonials = sharedData('testimonials');
+const reception = langData(lang, 'reception');
+const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
+---
+<BaseLayout page={page}>
+  <Fragment slot="preloads">
+    <link rel="prefetch" href={`${prefix}/for-individuals/`}>
+    <link rel="prefetch" href={`${prefix}/for-teams/`}>
+    <link rel="prefetch" href={`${prefix}/downloads/`}>
+    <link rel="prefetch" href={`${prefix}/hub/managed/`}>
+    <link rel="preload" fetchpriority="high" as="image" href="/img/for-individuals/screenshot-1.png" type="image/png">
+    <link rel="preload" fetchpriority="auto" href="/fonts/opensans-regular.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="auto" href="/fonts/opensans-medium.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="auto" href="/fonts/opensans-bold.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="auto" href="/fonts/quicksand-regular.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="auto" href="/fonts/quicksand-medium.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="high" href="/fonts/quicksand-bold.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <AltchaStylesheet />
+  </Fragment>
+  <link slot="styles" rel="stylesheet" href={heroCssUrl} media="screen" />
+
+  {/* BaseLayout emits no padding for flush heroes, so the hero self-clears the fixed nav + banners. */}
+  <header {...bannerPadding(activeBanners(page.path), { classes: 'hero-split-contrast relative overflow-hidden', base: 'pt-16 md:pt-24' })}>
+    <div class="hero-aura-wrap absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="hero-aura hero-aura-primary"></div>
+      <div class="hero-aura hero-aura-secondary"></div>
+    </div>
+    <div class="hero-split-header relative z-10">
+      <h1 class="font-headline font-medium text-4xl md:text-5xl leading-tight tracking-tight text-balance text-gray-800">{t(lang, 'home_header_title')}</h1>
+      <div class="mt-6 flex flex-col items-center gap-3">
+        <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-2xl text-gray-400">
+          <li><i class="fa-brands fa-google-drive" role="img" aria-label="Google Drive" title="Google Drive"></i></li>
+          <li><i class="fa-kit fa-icloud" role="img" aria-label="iCloud Drive" title="iCloud Drive"></i></li>
+          <li><i class="fa-kit fa-onedrive" role="img" aria-label="OneDrive" title="OneDrive"></i></li>
+          <li class="has-tooltip"><i class="fa-kit fa-sharepoint" role="img" aria-label="SharePoint" tabindex="0" aria-describedby="tooltip-sharepoint"></i><div id="tooltip-sharepoint" role="tooltip" class="tooltip tooltip-center rounded-sm shadow-md bg-white text-xs whitespace-nowrap p-2 text-gray-600">{t(lang, 'home_clouds_sharepoint_tooltip')}</div></li>
+          <li><i class="fa-brands fa-dropbox" role="img" aria-label="Dropbox" title="Dropbox"></i></li>
+          <li class="hidden md:block"><i class="fa-kit fa-pcloud" role="img" aria-label="pCloud" title="pCloud"></i></li>
+          <li><i class="fa-kit fa-nextcloud" role="img" aria-label="Nextcloud" title="Nextcloud"></i></li>
+        </ul>
+        <a href="https://docs.cryptomator.org/misc/supported-cloud-services/" target="_blank" rel="noopener" class="group inline-flex items-center gap-1.5 text-sm text-gray-500 no-underline hover:text-gray-700" data-umami-event="home-hero-supported-clouds">
+          {t(lang, 'home_header_supported_clouds')}
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-split-panels relative z-10">
+      {/* CRYPTOMATOR */}
+      <section class="hero-panel hero-panel-primary">
+        <span class="inline-flex whitespace-nowrap px-4 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary/10 text-primary">{t(lang, 'home_hero_card_just_me')}</span>
+        <div class="hero-scene hero-cryp-scene">
+          <svg class="hero-scene-links" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="hero-cryp-link" d="M40 90 H280"/>
+            <circle cx="40" cy="90" r="25" class="anchor-backdrop"/>
+            <circle cx="50%" cy="90" r="30" class="anchor-backdrop"/>
+            <circle cx="280" cy="90" r="25" class="anchor-backdrop"/>
+          </svg>
+
+          <div class="hero-scene-anchor hero-cryp-anchor-you">
+            <i class="fa-solid fa-user hero-scene-icon" aria-hidden="true"></i>
+            <span class="hero-scene-label">{t(lang, 'home_hero_cryp_label_you')}</span>
+          </div>
+
+          <div class="hero-scene-logo">
+            <img src="/img/logo.svg" alt="" class="hero-scene-logo-img"/>
+          </div>
+
+          <div class="hero-scene-anchor hero-cryp-anchor-cloud">
+            <i class="fa-solid fa-cloud hero-scene-icon" aria-hidden="true"></i>
+            <span class="hero-scene-label">{t(lang, 'home_hero_cryp_label_cloud')}</span>
+          </div>
+
+          <div class="hero-cryp-traveler" aria-hidden="true">
+            <i class="fa-solid fa-file-lines hero-cryp-traveler-file"></i>
+            <i class="fa-solid fa-lock hero-cryp-traveler-vault"></i>
+          </div>
+        </div>
+        <div class="hero-panel-content">
+          <h2 class="text-primary">CRYPTOMATOR</h2>
+          <p class="hero-panel-description text-base text-gray-600 leading-relaxed mb-6">{t(lang, 'home_hero_cryptomator_description')}</p>
+          <a href={`${prefix}/downloads/`} class="btn btn-primary min-w-[16rem] py-3" data-umami-event="home-hero-individuals-cta">
+            {t(lang, 'home_hero_cryptomator_cta')}
+          </a>
+          <a href={`${prefix}/for-individuals/`} class="group inline-flex items-center gap-1.5 mt-4 text-sm text-gray-600 no-underline hover:text-primary" data-umami-event="home-hero-individuals-link">
+            {t(lang, 'home_hero_cryptomator_link')}<span class="sr-only"> – Cryptomator</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      {/* CRYPTOMATOR HUB */}
+      <section class="hero-panel hero-panel-secondary">
+        <span class="inline-flex whitespace-nowrap px-4 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-hub/10 text-hub">{t(lang, 'home_hero_card_our_team')}</span>
+        <div class="hero-scene hero-hub-scene">
+          <svg class="hero-scene-links" viewBox="0 0 320 180" aria-hidden="true">
+            <path class="hero-hub-link" d="M40 90 L160 30 L280 90 L160 150 Z"/>
+            <path class="hero-hub-link" d="M160 30 L160 150"/>
+            <circle cx="40" cy="90" r="25" class="anchor-backdrop"/>
+            <circle cx="280" cy="90" r="25" class="anchor-backdrop"/>
+            <circle cx="160" cy="30" r="30" class="anchor-backdrop"/>
+            <circle cx="160" cy="150" r="25" class="anchor-backdrop"/>
+          </svg>
+
+          <div class="hero-scene-anchor hero-hub-anchor-cryp">
+            <img src="/img/logo.svg" alt="" class="hero-hub-anchor-img"/>
+          </div>
+
+          <div class="hero-scene-anchor hero-hub-anchor-team">
+            <i class="fa-solid fa-users hero-scene-icon" aria-hidden="true"></i>
+            <span class="hero-scene-label">{t(lang, 'home_hero_hub_node_team')}</span>
+          </div>
+
+          <div class="hero-scene-anchor hero-hub-anchor-cloud">
+            <i class="fa-solid fa-cloud hero-scene-icon" aria-hidden="true"></i>
+            <span class="hero-scene-label">{t(lang, 'home_hero_cryp_label_cloud')}</span>
+          </div>
+
+          <div class="hero-scene-logo">
+            <img src="/img/zero-knowledge-bot.svg" alt="" class="hero-scene-logo-img"/>
+          </div>
+
+          <div class="hero-hub-traveler" aria-hidden="true">
+            <i class="fa-solid fa-file-lines hero-hub-traveler-file"></i>
+            <i class="fa-solid fa-lock hero-hub-traveler-vault"></i>
+          </div>
+
+          <div class="hero-hub-key" aria-hidden="true">
+            <i class="fa-solid fa-key"></i>
+          </div>
+
+          <div class="hero-hub-auth" aria-hidden="true">
+            <i class="fa-solid fa-fingerprint"></i>
+          </div>
+        </div>
+        <div class="hero-panel-content">
+          <h2 class="text-hub">CRYPTOMATOR HUB</h2>
+          <p class="hero-panel-description text-base text-gray-600 leading-relaxed mb-6">{t(lang, 'home_hero_hub_description')}</p>
+          <a href={`${prefix}/hub/managed/`} class="btn btn-hub min-w-[16rem] py-3" data-umami-event="home-hero-teams-cta">
+            {t(lang, 'home_hero_hub_cta')}
+          </a>
+          <a href={`${prefix}/for-teams/`} class="group inline-flex items-center gap-1.5 mt-4 text-sm text-gray-600 no-underline hover:text-hub" data-umami-event="home-hero-teams-link">
+            {t(lang, 'home_hero_hub_link')}
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    {params.paddleDesktopSalePriceId && (
+      <p class="relative z-10 text-center text-sm text-gray-500 mt-6">
+        * {t(lang, 'pricing_discount_note')}
+      </p>
+    )}
+
+  </header>
+
+  <div>
+    <slot />
+  </div>
+
+  <section class="container pt-12 pb-24">
+    <h2 id="get-started" class="text-center font-h2 mb-4">{t(lang, 'home_get_started_title')}</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex flex-col white-box">
+        <div class="flex justify-between items-center p-4 border-b border-primary">
+          <h3>
+            <div class="flex items-center">
+              <img src="/img/logo.svg" class="hidden md:block h-8 mr-2 aspect-1110/942" alt=""/>
+              <span class="font-headline font-bold text-primary pb-px">CRYPTOMATOR</span>
+            </div>
+          </h3>
+          <div class="inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-primary/10 text-primary">
+            {t(lang, 'home_get_started_for_individuals_title')}
+          </div>
+        </div>
+        <div class="flex flex-col justify-between h-full gap-8 px-4 py-8">
+          <div class="flex flex-col gap-4">
+            <h4 class="font-medium lg:text-lg leading-relaxed">
+              {t(lang, 'home_get_started_for_individuals_subtitle')}
+            </h4>
+            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
+                <span>{t(lang, 'home_get_started_for_individuals_benefit_1')}</span>
+              </li>
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
+                <span>{t(lang, 'home_get_started_for_individuals_benefit_2')}</span>
+              </li>
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
+                <span>{t(lang, 'home_get_started_for_individuals_benefit_3')}</span>
+              </li>
+            </ul>
+          </div>
+          <a href={`${prefix}/for-individuals/`} role="button" class="btn btn-primary w-full lg:w-96" data-umami-event="home-get-started-individuals-cta">
+            {t(lang, 'home_get_started_for_individuals_cta')}
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col white-box">
+        <div class="flex justify-between items-center p-4 border-b border-hub">
+          <h3>
+            <div class="flex items-center">
+              <HubWordmark logoClass="hidden md:block h-8 mr-2" />
+            </div>
+          </h3>
+          <div class="inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub">
+            {t(lang, 'home_get_started_for_teams_title')}
+          </div>
+        </div>
+        <div class="flex flex-col justify-between h-full gap-8 px-4 py-8">
+          <div class="flex flex-col gap-4">
+            <h4 class="font-medium lg:text-lg leading-relaxed">
+              {t(lang, 'home_get_started_for_teams_subtitle')}
+            </h4>
+            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
+                <span>{t(lang, 'home_get_started_for_teams_benefit_1')}</span>
+              </li>
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
+                <span>{t(lang, 'home_get_started_for_teams_benefit_2')}</span>
+              </li>
+              <li>
+                <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
+                <span>{t(lang, 'home_get_started_for_teams_benefit_3')}</span>
+              </li>
+            </ul>
+          </div>
+          <a href={`${prefix}/for-teams/`} role="button" class="btn btn-hub w-full lg:w-96" data-umami-event="home-get-started-teams-cta">
+            {t(lang, 'home_get_started_for_teams_cta')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section x-data="{data: {email: '', listId: 'cryptomator', captcha: null, acceptTerms: false, errorMessage: '', success: false, inProgress: false}, captchaState: null}" class="container text-center pt-12 pb-24">
+    <h2 id="newsletter" class="font-h2 mb-4">{t(lang, 'home_newsletter_title')}</h2>
+
+    <form x-show="!data.success" x-ref="form" class="max-w-xl mx-auto mb-4" @submit.prevent="new Newsletter($refs.form, data).subscribe(); $refs.captcha.reset()">
+      <p class="font-p mb-4" set:html={t(lang, 'home_newsletter_instruction')} />
+      <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
+        <input x-model="data.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary" placeholder={t(lang, 'home_newsletter_email_placeholder')} required/>
+        <button :disabled="data.inProgress || !data.acceptTerms || captchaState == 'verifying'" type="submit" class="shrink-0 flex items-center gap-1 btn btn-primary rounded-l-none px-4" data-umami-event="home-newsletter-form">
+          <i :class="{'fa-envelope': !data.inProgress, 'fa-spinner fa-spin': data.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'home_newsletter_subscribe')}
+        </button>
+
+        <Captcha lang={lang} challengeUrl={challengeUrl} captchaPayload="data.captcha" captchaState="captchaState" />
+      </div>
+      <p class="font-p"><Checkbox alpineVariable="data.acceptTerms" label={t(lang, 'accept_newsletter_privacy')} /></p>
+      <p :class="{'hidden': !data.errorMessage}" class="text-sm text-red-600 mt-2" x-text="data.errorMessage"></p>
+    </form>
+
+    <div x-show="data.success" class="mb-4" x-cloak>
+      <p class="font-p mb-4"><Fragment set:html={emojify(':love_letter:')} /> {t(lang, 'home_newsletter_success')}</p>
+    </div>
+
+    <div class="flex justify-center gap-2">
+      <a class="text-gray-600 hover:text-primary" href="https://mastodon.online/@cryptomator" aria-label="Cryptomator on Mastodon" target="_blank" rel="noopener" data-umami-event="home-mastodon"><i class="fa-brands fa-mastodon text-2xl"></i></a>
+      <a class="text-gray-600 hover:text-primary" href="https://www.linkedin.com/company/skymatic/" aria-label="Skymatic on LinkedIn" target="_blank" rel="noopener" data-umami-event="home-linkedin"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+    </div>
+  </section>
+
+  <div class="bg-dark text-white leading-relaxed">
+    <section class="container text-center py-12 md:py-16 lg:py-20">
+      <h2 class="font-h2 mb-8 md:mb-12 lg:mb-16">{t(lang, 'home_sponsors_title')}</h2>
+      <a href={`${prefix}/sponsors/`} role="button" class="btn btn-outline-secondary px-8" data-umami-event="home-become-sponsor">
+        <i class="fa-solid fa-heart"></i> {t(lang, 'donate_become_sponsor_button')}
+      </a>
+    </section>
+
+    <section class="container py-12 md:py-16 lg:py-20">
+      <h2 class="font-h2 text-center mb-8 md:mb-12 lg:mb-16">{t(lang, 'home_testimonials_title')}</h2>
+      <div class="flex justify-center items-center" id="testimonial-carousel">
+        <button class="prev-button" aria-hidden="true">
+          <svg width="40" height="80" class="stroke-current text-white hover:text-secondary" fill="none" stroke-width="3">
+            <path d="M35,0 L5,40 L35,80" />
+          </svg>
+        </button>
+        <ul class="list-none w-full m-0 flex flex-nowrap overflow-hidden">
+          {testimonials.map((testimonial: any) => (
+            <li class="flex-none w-full md:w-1/2 lg:w-1/3 px-4">
+              <div class="rounded-lg border border-secondary p-4">
+                <div class="flex justify-between mb-4">
+                  <div class="flex items-start">
+                    <a class="shrink-0 w-12 lg:w-16" href={testimonial.ProfileURL} target="_blank" rel="noopener">
+                      <img data-src={testimonial.Image} class="lazyload aspect-square w-full object-contain rounded-lg border border-secondary" alt={`${t(lang, 'home_testimonials_image_alt')} ${testimonial.TwitterHandle}`}/>
+                    </a>
+                    <a class="text-white px-3 hover:text-secondary hover:no-underline" href={testimonial.ProfileURL} target="_blank" rel="noopener">
+                      <p class="font-headline lg:text-xl">{testimonial.Name}</p>
+                      <p class="text-sm text-gray-500">{testimonial.TwitterHandle}</p>
+                    </a>
+                  </div>
+                  <a class="text-white hover:text-secondary hover:no-underline" href={testimonial.URL} target="_blank" rel="noopener" aria-label={testimonial.TwitterHandle}>
+                    <i class="fa-brands fa-twitter text-xl mt-1"></i>
+                  </a>
+                </div>
+                <p><i class="fa-solid fa-quote-left text-secondary text-xl"></i> <Fragment set:html={withLineBreaks(testimonial.Quote)} /></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <button class="next-button" aria-hidden="true">
+          <svg width="40" height="80" class="stroke-current text-white hover:text-secondary" fill="none" stroke-width="3">
+            <path d="M5,0 L35,40 L5,80" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="container text-center py-12 md:py-16 lg:py-20">
+      <h2 class="font-h2 mb-8 md:mb-12 lg:mb-16">{t(lang, 'home_reception_title')}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        {reception.map((item: any) => (
+          <div>
+            <a href={item.URL} target="_blank" rel="noopener">
+              <img data-src={item.LogoURL} class="lazyload object-contain h-10 w-full mb-6" alt={item.LogoAlt}/>
+            </a>
+            <p set:html={withLineBreaks(item.Quote)} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="container text-center pt-12 md:pt-16 lg:pt-20 pb-24 md:pb-32 lg:pb-40">
+      <figure>
+        <a href="https://web.archive.org/web/20190525164100id_/https://www.cebitaward.de/de/sonderpreis-cryptomator-1759.html" target="_blank" rel="noopener">
+          <img class="lazyload aspect-512/340 h-[170px] inline-block mb-6" data-src="/img/home/3rdparty/cebit-award.png" data-srcset="/img/home/3rdparty/cebit-award.png 1x, /img/home/3rdparty/cebit-award@2x.png 2x" alt="CeBIT Innovation Award 2016">
+        </a>
+        <figcaption>
+          <h2 class="font-h2 mb-1">{t(lang, 'home_cebit_title')}</h2>
+          <p class="text-sm md:text-base">{t(lang, 'home_cebit_subtitle')}</p>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <Fragment slot="script">
+    <script is:inline type="text/javascript" src={indexUrl} defer></script>
+    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
+    <AltchaScripts />
+  </Fragment>
+</BaseLayout>

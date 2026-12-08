@@ -70,16 +70,16 @@ If a quantum computer can be built that is capable of running Shor's algorithm o
 
 Imagine a number lock with four digits. To guess the correct combination, a traditional computer would have to check every possibility, starting with 0000 and ending with 9999. On average, it would take 5,000 guesses. Now, what if I told you that a quantum computer could do it in just 100 guesses? Sounds like magic? That is exactly what Grover's algorithm can achieve. 
 
-More generally, when a traditional algorithm takes \(n/2\) steps on average, a quantum computer only needs \(\sqrt n\) attempts—a speed-up that the BBBV theorem proves to be the best possible solution. If you want to understand how this works, there's [a great video by 3Blue1Brown about Grover's Algorithm](https://www.youtube.com/watch?v=RQWpF2Gb-gU).
+More generally, when a traditional algorithm takes \\(n/2\\) steps on average, a quantum computer only needs \\(\sqrt n\\) attempts—a speed-up that the BBBV theorem proves to be the best possible solution. If you want to understand how this works, there's [a great video by 3Blue1Brown about Grover's Algorithm](https://www.youtube.com/watch?v=RQWpF2Gb-gU).
 
-This "magic" applies to any problem where it's efficient to check if a guessed solution is correct. That's obviously a problem if you don't want an attacker to guess your secret key. Fortunately, the defense is simple: increase \(n\) to a size where even \(\sqrt n\) becomes large enough to make Grover's algorithm impractical.
+This "magic" applies to any problem where it's efficient to check if a guessed solution is correct. That's obviously a problem if you don't want an attacker to guess your secret key. Fortunately, the defense is simple: increase \\(n\\) to a size where even \\(\sqrt n\\) becomes large enough to make Grover's algorithm impractical.
 
 > [!QUESTION] Why is AES-256 quantum-secure?
 > Ever wondered why we use AES-256 instead of AES-128?
 > 
-> The "256" refers to the number of key bits, resulting in \(2^{256}\) possible keys. Guessing the correct key would therefore take \(2^{256} / 2 = 2^{255}\) attempts on a traditional computer and \(\sqrt{2^{256}} = 2^{128}\) attempts using Grover's algorithm.
+> The "256" refers to the number of key bits, resulting in \\(2^{256}\\) possible keys. Guessing the correct key would therefore take \\(2^{256} / 2 = 2^{255}\\) attempts on a traditional computer and \\(\sqrt{2^{256}} = 2^{128}\\) attempts using Grover's algorithm.
 >
-> Making \(2^{128}\) guesses is simply unfeasible. So, while AES-128 suffices on traditional computers, the post-quantum world demands for AES-256.
+> Making \\(2^{128}\\) guesses is simply unfeasible. So, while AES-128 suffices on traditional computers, the post-quantum world demands for AES-256.
 
 ## A New Era of Ciphers
 

@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage, permalink, type Entry } from '@/lib/content';
+import { isoDay } from '@/lib/dates';
+import { absoluteUrl, t } from '@/lib/i18n';
+import { pageOf } from '@/lib/page';
+import discourseUrl from '@/scripts/discourse.js?url';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang, params } = page;
+const blog = getPage('/blog', lang)!;
+const { Content } = await render(entry);
+const englishPath = lang === 'en' ? page.path : page.translations.find((translation) => translation.lang === 'en')?.path;
+const discourseEmbedUrl = params.discourseEmbedUrl || (englishPath ? absoluteUrl(englishPath, Astro.site!) : '');
+---
+<BaseLayout page={page}>
+  <div class="container-prose py-12">
+    <article class="mb-12">
+      <header class="mb-6">
+        <h1 class="font-h1 mb-4"><a class="text-link" href={permalink(blog)}>{blog.data.title}</a> / {page.title}</h1>
+        <div class="flex items-center mb-4">
+          {params.author && (
+            <Fragment>
+              {params.authorimg && (params.authorlink ? (
+                <a class="text-link" href={params.authorlink} target="_blank" rel="noopener">
+                  <img src={params.authorimg} class="w-12 rounded-full mr-2" />
+                </a>
+              ) : (
+                <img src={params.authorimg} class="w-12 rounded-full mr-2" />
+              ))}
+              <span class="mr-1">
+                {t(lang, 'blob_post_author_prefix')}{' '}
+                {params.authorlink ? <a class="text-link" href={params.authorlink} target="_blank" rel="noopener">{params.author}</a> : params.author}
+              </span>
+              <span class="mr-1">•</span>
+            </Fragment>
+          )}
+          <span><a class="text-link" href={page.path}>{isoDay(entry)}</a></span>
+        </div>
+        {params.notice && <p class="italic">{params.notice}</p>}
+      </header>
+
+      <hr class="my-8" />
+
+      <div class="prose prose-sm md:prose max-w-none md:max-w-none">
+        <Content />
+      </div>
+    </article>
+
+    {!params.disableComments && <div id="discourse-comments"></div>}
+  </div>
+  {!params.disableComments && discourseEmbedUrl && <script slot="script" is:inline type="text/javascript" src={discourseUrl} x-url={discourseEmbedUrl} defer></script>}
+</BaseLayout>
