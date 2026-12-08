@@ -1,0 +1,87 @@
+---
+import Captcha from '@/components/altcha/Captcha.astro';
+import Checkbox from '@/components/Checkbox.astro';
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import { emojify } from '@/lib/markdown';
+import { params } from '@/lib/params';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+<div x-data="{amount: 30, currency: 'EUR', frequency: 'once', oneTimePayment: null, oneTimePaymentStatus: {validCardNum: false, captcha: null, errorMessage: '', inProgress: false, success: false}, recurringPayment: null, recurringPaymentStatus: {captcha: null, errorMessage: '', inProgress: false}, acceptTerms: false, oneTimeCaptchaState: null, recurringCaptchaState: null}" x-init="oneTimePayment = new OneTimePayment(oneTimePaymentStatus); recurringPayment = new RecurringPayment(recurringPaymentStatus)">
+  <div x-show="!oneTimePaymentStatus.success">
+    <div class="flex flex-wrap md:flex-nowrap">
+      <div class="w-full mb-4 md:w-1/2 md:pr-3">
+        <label class="label-uppercase mb-2">{t(lang, 'donate_creditcard_amount')}</label>
+        <div class="flex items-center rounded-sm bg-gray-300">
+          <div class="shrink-0 relative text-gray-700 w-16">
+            <select x-model="currency" class="w-full rounded-l border-gray-300 bg-gray-300 focus:ring-0 focus:border-secondary">
+              <option value="EUR">€</option>
+              <option value="USD">$</option>
+            </select>
+          </div>
+          <input type="number" min="1" step="1" x-model="amount" class="grow min-w-0 text-right input-box rounded-none" placeholder={t(lang, 'donate_creditcard_amount_placeholder')} required/>
+          <div class="shrink-0 text-gray-700 px-3">{t(lang, 'donate_creditcard_amount_suffix')}</div>
+        </div>
+      </div>
+
+      <div class="w-full mb-4 md:w-1/2 md:pl-3">
+        <label class="label-uppercase mb-2">{t(lang, 'donate_creditcard_frequency')}</label>
+        <div class="flex">
+          <button class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{'border-gray-400 bg-gray-400 text-gray-800 font-medium': frequency === 'once'}" @click="frequency = 'once'">
+            <i class="fa-solid fa-check" x-show="frequency === 'once'"></i>
+            {t(lang, 'donate_creditcard_frequency_once')}
+          </button>
+          <button class="w-1/2 py-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{'border-gray-400 bg-gray-400 text-gray-800 font-medium': frequency === 'recurring'}" @click="frequency = 'recurring'">
+            <i class="fa-solid fa-check" x-show="frequency === 'recurring'"></i>
+            {t(lang, 'donate_creditcard_frequency_recurring')}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <form x-show="frequency === 'once'" @submit.prevent="oneTimePayment.charge(amount, currency); $refs.oneTimeCaptcha.reset()">
+      <div class="mb-4">
+        <label class="label-uppercase mb-2">{t(lang, 'donate_creditcard_number')}</label>
+        <div> {/* wrapper needed for stripe text field */}
+          <input type="text" x-ref="stripePlaceholder" class="input-box w-full" @focus.once={`oneTimePayment.initStripeField($refs.stripePlaceholder, '${t(lang, 'donate_creditcard_once_loading')}', '${lang}')`}/>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <p class="font-p mb-4" set:html={t(lang, 'donate_creditcard_once_instruction')}></p>
+
+        <p class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_privacy')} /></p>
+
+        <button :disabled="oneTimePaymentStatus.inProgress || !oneTimePaymentStatus.validCardNum || !acceptTerms || oneTimeCaptchaState == 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="donate-creditcard-onetime-checkout">
+          <i :class="{'fa-credit-card': !oneTimePaymentStatus.inProgress, 'fa-spinner fa-spin': oneTimePaymentStatus.inProgress}" class="fa-solid" aria-hidden="true"></i>
+          {t(lang, 'donate_creditcard_once_paynow')}
+        </button>
+
+        <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/donations/stripe/payments/challenge`} captchaPayload="oneTimePaymentStatus.captcha" captchaState="oneTimeCaptchaState" ref="oneTimeCaptcha" />
+
+        <p class="text-sm text-red-600 mt-2" x-text="oneTimePaymentStatus.errorMessage"></p>
+      </div>
+    </form>
+
+    <form x-show="frequency === 'recurring'" @submit.prevent={`recurringPayment.checkout(amount, currency, '${lang}'); $refs.recurringCaptcha.reset()`} class="text-center">
+      <p class="font-p mb-4" set:html={t(lang, 'donate_creditcard_recurring_instruction')}></p>
+      <p class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_privacy')} /></p>
+      <button type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="donate-creditcard-recurring-checkout" :disabled="!acceptTerms || recurringPaymentStatus.inProgress || recurringCaptchaState == 'verifying'">
+        <i :class="{'fa-external-link': !recurringPaymentStatus.inProgress, 'fa-spinner fa-spin': recurringPaymentStatus.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'donate_creditcard_recurring_calltoaction')}
+      </button>
+
+      <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/donations/stripe/subscriptions/challenge`} captchaPayload="recurringPaymentStatus.captcha" captchaState="recurringCaptchaState" ref="recurringCaptcha" />
+
+      <p class="text-sm text-red-600 mt-2" x-text="recurringPaymentStatus.errorMessage"></p>
+    </form>
+  </div>
+
+  <div x-show="oneTimePaymentStatus.success" x-cloak>
+    <p class="text-lg text-center">{emojify(':+1:')} {t(lang, 'donate_creditcard_once_success')}</p>
+  </div>
+</div>

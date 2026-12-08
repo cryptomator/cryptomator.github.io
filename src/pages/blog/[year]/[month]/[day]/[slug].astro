@@ -1,0 +1,11 @@
+---
+import BlogPost from '@/components/layouts/BlogPost.astro';
+import { blogPostPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return blogPostPaths('en');
+}
+
+const { entry } = Astro.props;
+---
+<BlogPost entry={entry} />

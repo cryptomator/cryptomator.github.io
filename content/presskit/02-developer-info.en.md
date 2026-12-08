@@ -5,7 +5,7 @@ weight: 2
 ---
 Skymatic GmbH, a company based in Bonn, Germany, is engaged with the topic "digital self-defense for everyone". It has developed Cryptomator, a software that empowers users to protect their files in any cloud storage.
 
-Further information can be found {{< extlink "https://skymatic.de/en/" "on the Skymatic website" >}}.
+Further information can be found <a class="text-link" href="https://skymatic.de/en/" target="_blank" rel="noopener">on the Skymatic website</a>.
 
 <div class="flex flex-wrap -mx-3">
   <div class="w-full px-3 lg:w-1/2">

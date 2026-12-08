@@ -1,0 +1,27 @@
+---
+import type { Lang } from '@/lib/content';
+import { languagePrefix, t } from '@/lib/i18n';
+import type { Plan } from './plans';
+
+interface Props {
+  lang: Lang;
+  plan: Plan;
+}
+
+const { lang, plan } = Astro.props;
+const prefix = languagePrefix(lang);
+---
+{plan.dataKey === 'Standard' ? (
+  <Fragment>
+    <a x-show="hosting === 'managed'" href={`${prefix}/hub/managed/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto" data-umami-event="pricing-compare-hub-standard-managed-cta">
+      {t(lang, 'pricing_compare_hub_managed_cta')}
+    </a>
+    <a x-show="hosting === 'self-hosted'" x-cloak href={`${prefix}/hub/self-hosted/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto" data-umami-event="pricing-compare-hub-standard-self-hosted-cta">
+      {t(lang, 'pricing_compare_hub_self_hosted_cta')}
+    </a>
+  </Fragment>
+) : (
+  <a href={`${prefix}${plan.href}`} class={`btn ${plan.dataKey === 'Cryptomator' ? 'btn-outline-primary' : 'btn-outline-hub'} min-h-12 w-full content-center whitespace-normal break-words hyphens-auto`} data-umami-event={plan.event}>
+    {t(lang, plan.ctaKey!)}
+  </a>
+)}

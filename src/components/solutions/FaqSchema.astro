@@ -1,0 +1,42 @@
+---
+import type { Entry } from '@/lib/content';
+import { markdownify, plainify } from '@/lib/markdown';
+
+interface Props {
+  /** The page's FAQ entries (`{ Question, Answer }`), as the `faq_key` data file lists them. */
+  faq: { Question: string; Answer: string }[];
+  /** The page the FAQ belongs to. */
+  entry: Entry;
+}
+
+const { faq, entry } = Astro.props;
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+// Goldmark writes these characters as entities, which plainify keeps.
+const HUGO_ENTITIES: Record<string, string> = {
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+  '‘': '&lsquo;', '’': '&rsquo;', '“': '&ldquo;', '”': '&rdquo;', '–': '&ndash;', '—': '&mdash;', '…': '&hellip;',
+};
+
+/** Hugo's `markdownify | plainify | chomp`: the text with Goldmark's entities. */
+async function plainText(source: string): Promise<string> {
+  const text = plainify(await markdownify(source, entry))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, decimal: string) => String.fromCodePoint(Number(decimal)))
+    .replace(/&(amp|lt|gt|quot|apos);/g, (_, name: string) => ENTITIES[name]);
+  return text.replace(/[&\u003c\u003e"‘’“”–—…]/g, (character) => HUGO_ENTITIES[character]).replace(/\r?\n$/, '');
+}
+
+// Keys in Go's sorted map order, escaped as Go's `json.Marshal` does.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: await Promise.all(faq.map(async ({ Question, Answer }) => ({
+    '@type': 'Question',
+    acceptedAnswer: { '@type': 'Answer', text: await plainText(Answer) },
+    name: await plainText(Question),
+  }))),
+};
+const json = JSON.stringify(schema, null, 2).replace(/[\u003c\u003e&\u2028\u2029]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
+---
+<script is:inline type="application/ld+json" set:html={json} />

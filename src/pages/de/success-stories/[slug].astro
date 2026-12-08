@@ -1,0 +1,11 @@
+---
+import SuccessStoriesSingle from '@/components/layouts/SuccessStoriesSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('success-stories', 'de');
+}
+
+const { entry } = Astro.props;
+---
+<SuccessStoriesSingle entry={entry} />

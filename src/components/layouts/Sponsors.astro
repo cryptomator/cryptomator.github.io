@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Entry } from '@/lib/content';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+---
+<BaseLayout page={page}>
+  <div class="container py-12">
+    <header class="mb-6">
+      <h1 class="font-h1 mb-8">{page.title}</h1>
+      <p class="lead">{page.params.description}</p>
+    </header>
+    <slot />
+  </div>
+</BaseLayout>

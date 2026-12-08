@@ -1,0 +1,32 @@
+---
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import { params } from '@/lib/params';
+import AndroidMeta from './AndroidMeta.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const release = params.releases['android'];
+---
+<div class="text-center" itemscope itemtype="http://schema.org/SoftwareApplication">
+  <AndroidMeta />
+
+  <div class="white-box">
+    <div class="px-4 py-2 border-b border-primary">
+      <h3 class="font-h3 text-lg">{t(lang, 'android_download_title')}</h3>
+    </div>
+    <div class="px-4 py-8" x-data="{showShaSignature: false}">
+      <p class="font-p text-sm mb-4">Version {release.version} • Minimum: Android 8.0</p>
+      <a class="btn btn-primary w-full md:w-56 mb-2" href={release.downloadUrl} role="button" data-umami-event="android-download">
+        <span class="fa-solid fa-download" aria-hidden="true"></span> {t(lang, 'android_download_button')}
+      </a>
+      <a class="block text-link text-xs" href="#" data-umami-event="android-download-sha256-signature" @click.prevent="showShaSignature = !showShaSignature"><i :class="{ 'fa-eye': !showShaSignature, 'fa-eye-slash': showShaSignature }" class="fa-solid"></i> {t(lang, 'android_download_sha256_signature')}</a>
+      <div x-show="showShaSignature" x-cloak class="mt-4">
+        <p class="font-p text-xs"><code class="font-code break-all">{release.checksum}</code></p>
+      </div>
+    </div>
+  </div>
+</div>

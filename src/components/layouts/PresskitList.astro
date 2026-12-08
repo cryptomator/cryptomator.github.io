@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await pageOf(pageEntry(`presskit/_index.${lang}`));
+const articles = await Promise.all(regularPages('presskit', lang).filter(isListed).sort(byDefaultOrder).map(async (article) => ({ article, Content: (await render(article)).Content })));
+---
+<BaseLayout page={page}>
+  <div class="container py-12">
+    <nav class="fixed hidden md:block">
+      <h1 class="font-h1 text-3xl mb-8">{page.title}</h1>
+      {articles.map(({ article }) => (
+        <a class="block text-link my-4" href={`#${article.data.anchor}`}>{article.data.title}</a>
+      ))}
+    </nav>
+
+    <div class="prose prose-sm md:prose max-w-none md:max-w-none md:w-2/3 md:ml-auto lg:w-3/4">
+      <h1 class="md:hidden">{page.title}</h1>
+      {articles.map(({ article, Content }) => (
+        <article id={article.data.anchor}>
+          <h2>{article.data.title}</h2>
+          <Content />
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

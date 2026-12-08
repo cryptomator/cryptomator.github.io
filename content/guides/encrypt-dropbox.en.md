@@ -108,4 +108,6 @@ If you want, you can unlock it immediately and reveal the virtual drive.
 
 Here you can store your sensitive files to encrypt them in Dropbox.
 
-{{< extlink "https://docs.cryptomator.org/desktop/adding-vaults/" "Detailed instructions are available here." >}}
+<a class="text-link" href="https://docs.cryptomator.org/desktop/adding-vaults/" target="_blank" rel="noopener">
+Detailed instructions are available here.
+</a>

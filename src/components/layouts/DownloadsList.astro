@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PlatformSection from '@/components/downloads/PlatformSection.astro';
+import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
+import { langData } from '@/lib/data';
+import { languagePrefix, t } from '@/lib/i18n';
+import { markdownify } from '@/lib/markdown';
+import { pageOf } from '@/lib/page';
+import downloadUrl from '@/scripts/download.js?url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const entry = pageEntry(`downloads/_index.${lang}`);
+const page = await pageOf(entry);
+const platforms = regularPages('downloads', lang).filter(isListed).sort(byDefaultOrder);
+const faq: { Question: string; Answer: string }[] = langData(lang, 'pricing_individuals_faq');
+const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, entry)));
+---
+<BaseLayout page={page}>
+  <link slot="preloads" rel="dns-prefetch" href="https://github.com">
+  <div x-data="{ tab: guessDownloadTab(location.hash) }" x-init="location.hash = tab || '#win'" @hashchange.window="tab = guessDownloadTab(location.hash)">
+    {platforms.map((platform) => <PlatformSection entry={platform} xShow={`tab === '#${platform.data.slug}'`} />)}
+
+    <section class="bg-white shadow-sm">
+      <div class="container flex flex-wrap justify-center text-white p-2">
+        {platforms.map((platform) => (
+          <div class="w-1/3 md:w-1/5 p-2">
+            <button :class={`{ 'text-gray-800 border-gray-400 bg-gray-400': tab === '#${platform.data.slug}' }`} @click={`location.hash = '#${platform.data.slug}'`} class="btn btn-outline-gray-500 px-2 w-full whitespace-nowrap" set:html={platform.data.buttonLabel}></button>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="bg-dark text-white py-12 md:py-16 lg:py-20">
+    <div class="container flex items-center">
+      <div class="hidden pr-6 md:block md:w-1/3 lg:w-2/5">
+        <img data-src="/img/hub/group-magic.png" class="lazyload object-scale-down mx-auto lg:w-3/4" alt={t(lang, 'hub_header_group_magic_alt')}/>
+      </div>
+      <div class="w-full md:w-2/3 lg:w-3/5">
+        <div class="flex items-center mb-4">
+          <img src="/img/zero-knowledge-bot.svg" class="h-7 aspect-988/877" alt=""/>
+          <span class="font-headline font-bold text-primary ml-2 pb-px">CRYPTOMATOR HUB</span>
+        </div>
+        <h2 class="font-h2 text-white mb-4" set:html={t(lang, 'hub_header_title')}></h2>
+        <p class="font-p text-gray-300 mb-6" set:html={t(lang, 'hub_header_description')}></p>
+        <div class="flex flex-col lg:flex-row gap-3 mb-3">
+          <a href={`${languagePrefix(lang)}/hub/managed/`} role="button" class="btn btn-primary px-8" data-umami-event="downloads-hub-managed-cta">
+            <i class="fa-solid fa-cloud"></i> {t(lang, 'pricing_hub_managed_cta')}
+          </a>
+          <a href={`${languagePrefix(lang)}/hub/self-hosted/`} role="button" class="btn btn-outline-primary px-8" data-umami-event="downloads-hub-self-hosted-cta">
+            <i class="fa-solid fa-server"></i> {t(lang, 'pricing_hub_self_hosted_cta')}
+          </a>
+        </div>
+        <p class="font-p text-sm text-gray-400" set:html={t(lang, 'hub_header_managed_cta_description')}></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container text-center py-12">
+    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'downloads_all_versions_title')}</h3>
+    <a href="https://github.com/cryptomator/cryptomator/releases" target="_blank" rel="noopener" role="button" class="btn btn-outline-primary px-8" data-umami-event="downloads-all-versions">
+      <i class="fa-brands fa-github"></i> {t(lang, 'downloads_all_versions_button')}
+    </a>
+  </section>
+
+  <section class="container pt-12 pb-24">
+    <header class="text-center">
+      <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
+    </header>
+
+    <dl x-data={`{isOpen: [${faq.map(() => 'false').join(', ')}]}`} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
+      {faq.map((item, index) => (
+        <Fragment>
+          <dt class="font-p p-4">
+            <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
+              <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+              <span>{item.Question}</span>
+            </a>
+          </dt>
+          <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answers[index]}></dd>
+        </Fragment>
+      ))}
+    </dl>
+  </section>
+  <script slot="script" is:inline type="text/javascript" src={downloadUrl} defer></script>
+</BaseLayout>

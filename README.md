@@ -2,22 +2,24 @@
 
 # Usage
 ## Requirements
+* Node.js (the version in `.nvmrc`)
 * pnpm
-* Hugo
 * Font Awesome Pro auth token, stored in the `FONTAWESOME_AUTH_TOKEN` environment
   variable
 
 ## Building
 
-The `packageManager` field in `package.json` pins the pnpm version;
-enable Corepack (`corepack enable`) once on your machine and it will
-auto-provision the right pnpm release on first use.
+The site is built with [Astro](https://astro.build/). The `packageManager` field in
+`package.json` pins the pnpm version; enable Corepack (`corepack enable`) once on your
+machine and it will auto-provision the right pnpm release on first use.
 
 1. `pnpm install`
-1. run hugo
-  * for production builds simply run `pnpm build`
-  * for local development run `pnpm dev`
-  * for local production tests `pnpm serve`
+1. run Astro
+  * for local development run `pnpm dev` (http://localhost:1313/)
+  * for a production build run `pnpm build` (output in `dist/prod`)
+  * for a staging build run `pnpm build:staging` (output in `dist/staging`)
+  * to test a build against a local api, run `pnpm build:development` and serve it with `pnpm preview --outDir dist/development`. The api's CORS allows only `http://localhost:1313`, so stop `pnpm dev` first, or preview falls back to another port
+  * to serve a build locally run `pnpm preview --outDir dist/prod`
 
 ### Update policy
 

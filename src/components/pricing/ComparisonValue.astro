@@ -1,0 +1,28 @@
+---
+import type { Lang } from '@/lib/content';
+import { t } from '@/lib/i18n';
+import type { Plan } from './plans';
+
+interface Props {
+  lang: Lang;
+  row: Record<string, any>;
+  plan: Plan;
+}
+
+const { lang, row, plan } = Astro.props;
+const cell = row[plan.dataKey];
+if (cell !== true && cell !== false && typeof cell !== 'string' && !cell) {
+  throw new Error(`pricing_comparison: row "${row.LabelKey}" is missing a value for plan "${plan.dataKey}"`);
+}
+---
+{cell === true ? (
+  <Fragment>
+    <i class={`fa-solid fa-check ${plan.dataKey === 'Cryptomator' ? 'text-green-700' : 'text-hub'}`} aria-hidden="true"></i>
+    <span class="sr-only">{t(lang, 'pricing_compare_included')}</span>
+  </Fragment>
+) : cell === false ? (
+  <Fragment>
+    <span class="text-gray-600" aria-hidden="true">&mdash;</span>
+    <span class="sr-only">{t(lang, 'pricing_compare_not_included')}</span>
+  </Fragment>
+) : typeof cell === 'string' ? t(lang, cell) : String(cell)}

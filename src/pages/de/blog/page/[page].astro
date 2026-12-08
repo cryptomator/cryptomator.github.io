@@ -1,0 +1,9 @@
+---
+import BlogList from '@/components/layouts/BlogList.astro';
+import { blogPagerPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return blogPagerPaths('de');
+}
+---
+<BlogList lang="de" pageNumber={Number(Astro.params.page)} />
