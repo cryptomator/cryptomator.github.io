@@ -4,16 +4,17 @@ import { downloadBody } from './bodies';
 
 interface Props {
   entry: Entry;
-  /** The hash tab the tabbed list shows the section under. */
+  /** The hash tab the tabbed list shows the section under. The script picks the shown tab, so a tab's screenshot loads lazily and a hidden one never loads. */
   tab?: string;
 }
 
 const { entry, tab } = Astro.props;
 const Body = downloadBody(entry);
+const lazy = tab ? { loading: 'lazy', decoding: 'async' } as const : {};
 ---
 <section data-tab={tab} class="container flex flex-wrap items-center py-12 min-h-[66vh]">
   <figure class="w-full md:w-1/2 lg:w-auto mx-auto pr-0 md:pr-8">
-    <img src={entry.data.screenshot} srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`}/>
+    <img src={entry.data.screenshot} srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`} {...lazy}/>
   </figure>
   <Body />
 </section>
