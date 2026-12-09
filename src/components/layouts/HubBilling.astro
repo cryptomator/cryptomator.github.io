@@ -34,7 +34,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container pt-12 pb-24">
-    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, oldLicense: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, quoted: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
+    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, oldLicense: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, quoted: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: '', invoice_email: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
       <template x-if="subscriptionData.state == 'MISSING_PARAMS'">
         <div class="text-center max-w-xl mx-auto">
           <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">
@@ -499,6 +499,16 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                             {t(lang, 'hub_billing_checkout_invoice_email_hint')}
                           </p>
                         </div>
+                        {/* Disabled while the modal is closed, so a hidden invalid value cannot block reopening it. The pattern asks for the dotted domain the CRM requires and type="email" does not. */}
+                        <div class="mb-4">
+                          <label class="label-uppercase mb-2" for="invoice-recipient-email">
+                            {t(lang, 'hub_billing_checkout_invoice_recipient_email')}
+                          </label>
+                          <input x-model="subscriptionData.invoice.invoice_email" id="invoice-recipient-email" :disabled="!subscriptionData.invoiceCheckoutModal.open" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" class="input-box w-full"/>
+                          <p class="text-xs text-gray-600 mt-1">
+                            {t(lang, 'hub_billing_checkout_invoice_recipient_email_hint')}
+                          </p>
+                        </div>
                         <p x-show="subscriptionData.checkoutContext?.billing_details" class="text-xs text-gray-600 mb-4">
                           {t(lang, 'hub_billing_checkout_invoice_details_on_file')}
                         </p>
@@ -546,7 +556,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                           <label class="label-uppercase mb-2" for="invoice-vat-id">
                             {t(lang, 'hub_billing_checkout_invoice_vat_id')}
                           </label>
-                          <input x-model="subscriptionData.invoice.vat_id" id="invoice-vat-id" maxlength="14" :readonly="subscriptionData.checkoutContext?.billing_details" @input="subscriptionData.invoice.vat_id = subscriptionData.invoice.vat_id.toUpperCase()" type="text" class="input-box w-full" pattern="[A-Z]{2}[A-Z0-9]{2,12}" :required="subscriptionData.invoiceCheckoutModal.open && subscriptionData.invoice.address_country != '' && subscriptionData.invoice.address_country != 'DE'"/>
+                          <input x-model="subscriptionData.invoice.vat_id" id="invoice-vat-id" maxlength="14" :readonly="subscriptionData.checkoutContext?.billing_details" :disabled="!subscriptionData.invoiceCheckoutModal.open" @input="subscriptionData.invoice.vat_id = subscriptionData.invoice.vat_id.toUpperCase()" type="text" class="input-box w-full" pattern="[A-Z]{2}[A-Z0-9]{2,12}" :required="subscriptionData.invoiceCheckoutModal.open && subscriptionData.invoice.address_country != '' && subscriptionData.invoice.address_country != 'DE'"/>
                           <p class="text-xs text-gray-600 mt-1">
                             {t(lang, 'hub_billing_checkout_invoice_vat_id_hint')}
                           </p>

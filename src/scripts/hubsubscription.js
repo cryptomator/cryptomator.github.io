@@ -563,7 +563,8 @@ class HubSubscription {
         address_street: details.address_street ?? '',
         address_postal_code: details.address_postal_code ?? '',
         address_city: details.address_city ?? '',
-        address_country: details.address_country ?? ''
+        address_country: details.address_country ?? '',
+        invoice_email: this._subscriptionData.invoice.invoice_email
       };
     }
     this._subscriptionData.errorMessage = '';
@@ -636,7 +637,8 @@ class HubSubscription {
         address_street: invoice.address_street,
         address_postal_code: invoice.address_postal_code,
         address_city: invoice.address_city,
-        address_country: invoice.address_country
+        address_country: invoice.address_country,
+        invoice_email: invoice.invoice_email
       }
     }).done(_ => {
       this.onCheckoutSucceeded();

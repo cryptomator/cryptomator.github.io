@@ -769,6 +769,10 @@
   translation: "E-Mail"
 - id: hub_billing_checkout_invoice_email_hint
   translation: "Mit dieser E-Mail-Adresse verwaltest du später dein Abonnement."
+- id: hub_billing_checkout_invoice_recipient_email
+  translation: "Rechnungen senden an (optional)"
+- id: hub_billing_checkout_invoice_recipient_email_hint
+  translation: "Zum Beispiel an deine Buchhaltung. Bleibt das Feld leer, gehen Rechnungen an den Empfänger, den wir für dein Unternehmen hinterlegt haben."
 - id: hub_billing_checkout_invoice_account_name
   translation: "Firmenname"
 - id: hub_billing_checkout_invoice_address_street
@@ -790,7 +794,7 @@
 - id: hub_billing_checkout_invoice_vat_id_hint
   translation: "Erforderlich für EU-Länder außerhalb Deutschlands."
 - id: hub_billing_checkout_invoice_instruction
-  translation: "Eine Rechnung wird ausgestellt und an deine E-Mail-Adresse gesendet."
+  translation: "Eine Rechnung wird ausgestellt und per E-Mail gesendet."
 - id: hub_billing_checkout_invoice_submit
   translation: "Auf Rechnung kaufen"
 - id: hub_billing_checkout_invoice_total_suffix
@@ -817,7 +821,7 @@
 - id: hub_billing_checkout_success_description
   translation: "Vielen Dank für deinen Kauf! Dein Abonnement ist jetzt aktiv."
 - id: hub_billing_checkout_success_invoice_description
-  translation: "Eine Rechnung wird ausgestellt und an deine E-Mail-Adresse gesendet."
+  translation: "Eine Rechnung wird ausgestellt und per E-Mail gesendet."
 - id: hub_billing_checkout_success_license_delayed_description
   translation: "Deine Zahlung ist eingegangen, aber dein Lizenzschlüssel ist noch nicht bereit. Bitte drück in einer Minute auf „Erneut versuchen“. Falls es weiterhin nicht klappt, kontaktiere uns."
 

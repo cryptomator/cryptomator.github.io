@@ -769,6 +769,10 @@
   translation: "Email"
 - id: hub_billing_checkout_invoice_email_hint
   translation: "You'll use this email address to manage your subscription later."
+- id: hub_billing_checkout_invoice_recipient_email
+  translation: "Send invoices to (optional)"
+- id: hub_billing_checkout_invoice_recipient_email_hint
+  translation: "For example, your accounting team. If you leave it empty, invoices go to the recipient we have on file for your company."
 - id: hub_billing_checkout_invoice_account_name
   translation: "Company Name"
 - id: hub_billing_checkout_invoice_address_street
@@ -790,7 +794,7 @@
 - id: hub_billing_checkout_invoice_vat_id_hint
   translation: "Required for EU countries outside Germany."
 - id: hub_billing_checkout_invoice_instruction
-  translation: "An invoice will be issued and sent to your email address."
+  translation: "An invoice will be issued and sent by email."
 - id: hub_billing_checkout_invoice_submit
   translation: "Buy on Invoice"
 - id: hub_billing_checkout_invoice_total_suffix
@@ -817,7 +821,7 @@
 - id: hub_billing_checkout_success_description
   translation: "Thank you for your purchase! Your subscription is now active."
 - id: hub_billing_checkout_success_invoice_description
-  translation: "An invoice will be issued and sent to your email address."
+  translation: "An invoice will be issued and sent by email."
 - id: hub_billing_checkout_success_license_delayed_description
   translation: "Your payment went through, but your license key isn't ready yet. Please press Retry in a minute. If it still fails, contact us."
 
