@@ -13,7 +13,7 @@ import { activeBanners, bannerPadding } from '@/lib/banners';
 import { constScriptPath } from '@/lib/const-script';
 import { isoDay } from '@/lib/dates';
 import { absoluteUrl, byLanguage, languagePrefix, locales, paginatedPath, t } from '@/lib/i18n';
-import { isBlogPost, isHubNav, summaryText, type Page } from '@/lib/page';
+import { carriesHubSession, isBlogPost, isHubNav, summaryText, type Page } from '@/lib/page';
 import { isStaging, params } from '@/lib/params';
 import baseUrl from '@/scripts/base.js?url';
 import mathjaxConfigUrl from '@/scripts/mathjax-config.js?url';
@@ -42,6 +42,7 @@ const webinarInit = banners.webinar
   ? `; determineWebinarBanner('${params.webinar.webinarId}', '${lang}', { upcoming: ${JSON.stringify(t(lang, 'webinar_banner_upcoming'))}, live: ${JSON.stringify(t(lang, 'webinar_banner_live'))} }, webinar)`
   : '';
 const math = page.params.math ?? params.math;
+const carriesSession = carriesHubSession(page);
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -117,8 +118,8 @@ const math = page.params.math ?? params.math;
       <slot />
     </div>
     <Footer lang={lang} />
-    <script is:inline src="https://umami.skymatic.de/script.js" data-website-id={params.umamiWebsiteId} integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg" crossorigin="anonymous" defer data-auto-track={page.path.includes('/hub/billing/') ? 'false' : undefined}></script>
-    <script is:inline src="https://umami.skymatic.de/recorder.js" data-website-id={params.umamiWebsiteId} integrity="sha384-ZMYh11D3vombFceQuGRgemQEPEb6juB0gU4GhjYAoRbpZVWQzA2weQ6Ztb5nLavb" crossorigin="anonymous" defer></script>
+    <script is:inline src="https://umami.skymatic.de/script.js" data-website-id={params.umamiWebsiteId} integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg" crossorigin="anonymous" defer data-auto-track={page.type === 'hub-billing' ? 'false' : undefined} data-exclude-search={carriesSession ? 'true' : undefined}></script>
+    {!carriesSession && <script is:inline src="https://umami.skymatic.de/recorder.js" data-website-id={params.umamiWebsiteId} integrity="sha384-ZMYh11D3vombFceQuGRgemQEPEb6juB0gU4GhjYAoRbpZVWQzA2weQ6Ztb5nLavb" crossorigin="anonymous" defer></script>}
     <script is:inline type="text/javascript" src={constScriptPath} defer></script>
     <script is:inline type="text/javascript" src={baseUrl} defer></script>
     <slot name="script" />

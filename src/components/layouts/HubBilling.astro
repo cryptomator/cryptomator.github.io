@@ -34,7 +34,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container pt-12 pb-24">
-    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, oldLicense: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, quoted: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: '', invoice_email: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
+    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, quoted: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: '', invoice_email: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
       <template x-if="subscriptionData.state == 'MISSING_PARAMS'">
         <div class="text-center max-w-xl mx-auto">
           <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">
@@ -267,7 +267,6 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
               </dd>
             </div>
           </dl>
-          <p class="text-sm text-gray-700">{t(lang, 'hub_billing_pricing_vat_included')}</p>
           <p :class="{'hidden': !subscriptionData.errorMessage}" class="text-sm text-red-600 mb-4" x-text="subscriptionData.errorMessage"></p>
           <HubLicenseBlock lang={lang} />
 
@@ -597,8 +596,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
             <h1 class="font-h1 mb-8">{page.title}</h1>
             <p class="lead">{t(lang, 'hub_billing_checkout_description')}</p>
           </header>
-          <div class="grid grid-cols-1 gap-4 mb-12" :class="subscriptionData.oldLicense && !subscriptionData.terms?.managed ? 'md:grid-cols-3' : 'md:grid-cols-2'">
-            <div x-show="subscriptionData.oldLicense && !subscriptionData.terms?.managed" class="hidden md:block"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
             <div class="flex justify-center">
               <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{'border-gray-400 bg-gray-400 text-gray-800 font-medium': audience === 'business'}" @click.prevent="audience = 'business'">
                 <i class="fa-building" :class="{'fas': audience === 'business', 'far': audience !== 'business'}"></i>
@@ -610,40 +608,6 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
               </button>
             </div>
             <div class="hidden md:block"></div>
-            <div x-show="subscriptionData.oldLicense && !subscriptionData.terms?.managed" class="flex flex-col white-box">
-              <div class="p-4 border-b border-hub">
-                <h2 class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub mb-4">
-                  {t(lang, 'hub_billing_checkout_community_title')}
-                </h2>
-                <div x-show="subscriptionData.terms?.unit_price == null" class="lg:h-[22px]"></div>
-                <p class="text-5xl font-bold">
-                  {t(lang, 'hub_billing_checkout_community_statement')}
-                </p>
-                <p class="text-lg text-gray-500 mb-4">
-                  {t(lang, 'hub_billing_checkout_community_description')}
-                </p>
-              </div>
-              <div class="grow">
-                <div class="flex flex-col items-center text-center h-full px-4 py-8">
-                  <h3 class="font-h3 mb-4 md:mb-0">
-                    {t(lang, 'hub_billing_checkout_community_subtitle')}
-                  </h3>
-                  <div class="mb-4 md:my-auto lg:max-w-sm">
-                    <div class="fa-stack text-5xl text-hub/15 mb-4">
-                      <i class="fa-solid fa-circle fa-stack-2x"></i>
-                      <i class="fa-solid fa-people-group fa-stack-1x text-hub"></i>
-                    </div>
-                    <p class="font-p">
-                      {t(lang, 'hub_billing_checkout_community_cta')}
-                    </p>
-                  </div>
-                  <a :href={`\`${languagePrefix(lang)}/hub/register#oldLicense=\${encodeURIComponent(subscriptionData.oldLicense)}&returnUrl=\${encodeURIComponent(subscriptionData.returnUrl)}\``} role="button" class="btn btn-hub w-full">
-                    <i class="fa-solid fa-user-plus"></i>
-                    {t(lang, 'hub_billing_checkout_community_action')}
-                  </a>
-                </div>
-              </div>
-            </div>
             <div class="white-box">
               <div class="p-4 border-b border-hub">
                 <h2 class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub mb-4">
@@ -736,7 +700,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                       <p x-show="subscriptionData.terms?.managed" class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_hub_managed_terms_and_privacy')} /></p>
                       <p x-show="!subscriptionData.terms?.managed" class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_hub_self_hosted_terms_and_privacy')} /></p>
                       <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/billing/paddle/checkout/challenge`} captchaPayload="subscriptionData.cardCaptcha" captchaState="captchaState" ref="cardCaptcha" />
-                      <button :disabled="subscriptionData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-hub w-full" :class="!(subscriptionData.oldLicense && !subscriptionData.terms?.managed) && 'lg:w-1/2'">
+                      <button :disabled="subscriptionData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-hub w-full lg:w-1/2">
                         <i :class="{'fa-shopping-cart': !subscriptionData.inProgress, 'fa-check': !subscriptionData.inProgress, 'fa-spinner fa-spin': subscriptionData.inProgress}" class="fa-solid" aria-hidden="true"></i>
                         {t(lang, 'hub_billing_checkout_standard_submit')}
                       </button>
@@ -752,7 +716,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                     <p class="text-xs text-gray-600 mb-4">
                       {t(lang, 'hub_billing_checkout_invoice_non_eu_hint')}
                     </p>
-                    <button type="button" @click.prevent="hubSubscription.openInvoiceCheckoutModal()" class="btn btn-hub w-full" :class="!(subscriptionData.oldLicense && !subscriptionData.terms?.managed) && 'lg:w-1/2'">
+                    <button type="button" @click.prevent="hubSubscription.openInvoiceCheckoutModal()" class="btn btn-hub w-full lg:w-1/2">
                       <i class="fa-solid fa-shopping-cart" aria-hidden="true"></i>
                       {t(lang, 'hub_billing_checkout_standard_submit')}
                     </button>
@@ -788,7 +752,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                       {t(lang, 'hub_billing_checkout_enterprise_cta')}
                     </p>
                   </div>
-                  <a href="mailto:hub@cryptomator.org" role="button" class="btn btn-hub w-full" :class="!(subscriptionData.oldLicense && !subscriptionData.terms?.managed) && 'lg:w-1/2'">
+                  <a href="mailto:hub@cryptomator.org" role="button" class="btn btn-hub w-full lg:w-1/2">
                     <i class="fa-solid fa-envelope"></i>
                     {t(lang, 'hub_billing_checkout_enterprise_action')}
                   </a>

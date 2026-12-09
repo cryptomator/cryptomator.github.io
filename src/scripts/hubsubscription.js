@@ -25,12 +25,9 @@ class HubSubscription {
   constructor(form, subscriptionData, searchParams) {
     this._form = form;
     this._subscriptionData = subscriptionData;
-    this._subscriptionData.oldLicense = searchParams.get('oldLicense');
-    if (this._subscriptionData.oldLicense) {
-      this._subscriptionData.hubId = this.extractHubId(this._subscriptionData.oldLicense);
-      if (!this._subscriptionData.hubId) {
-        this._subscriptionData.oldLicense = null;
-      }
+    const oldLicense = searchParams.get('oldLicense');
+    if (oldLicense) {
+      this._subscriptionData.hubId = this.extractHubId(oldLicense);
     }
     this._subscriptionData.hubId = this._subscriptionData.hubId ?? searchParams.get('hub_id');
     let returnUrl = searchParams.get('return_url');
