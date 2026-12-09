@@ -1,13 +1,13 @@
 # Shared across languages: a plan capability is a product fact, not a
-# translation. Booleans render as a check or a dash, numbers render as they are,
-# and every other cell is an i18n key.
+# translation. Booleans render as a check or a dash, numbers and `{ Text: … }`
+# cells render as they are, and every other cell is an i18n key.
 - SectionKey: "pricing_compare_section_basics"
   Rows:
     - LabelKey: "pricing_compare_seats"
       Cryptomator: 1
       Community: 5
-      Standard: "pricing_compare_seats_standard"
-      Enterprise: "pricing_compare_seats_enterprise"
+      Standard: { Text: "3+" }
+      Enterprise: { Text: "50+" }
     - LabelKey: "pricing_compare_unlimited_vaults"
       Cryptomator: true
       Community: true

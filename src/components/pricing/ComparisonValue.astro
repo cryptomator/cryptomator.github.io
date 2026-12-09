@@ -3,6 +3,8 @@ import type { Lang } from '@/lib/content';
 import { t } from '@/lib/i18n';
 import type { Plan } from './plans';
 
+type ComparisonCell = boolean | number | string | { Text: string };
+
 interface Props {
   lang: Lang;
   row: Record<string, any>;
@@ -10,9 +12,20 @@ interface Props {
 }
 
 const { lang, row, plan } = Astro.props;
-const cell = row[plan.dataKey];
+const cell: ComparisonCell = row[plan.dataKey];
 if (cell !== true && cell !== false && typeof cell !== 'string' && !cell) {
   throw new Error(`pricing_comparison: row "${row.LabelKey}" is missing a value for plan "${plan.dataKey}"`);
+}
+if (typeof cell === 'object' && typeof cell.Text !== 'string') {
+  throw new Error(`pricing_comparison: row "${row.LabelKey}" has a cell for plan "${plan.dataKey}" without a Text string`);
+}
+let text = '';
+if (typeof cell === 'string') {
+  text = t(lang, cell);
+} else if (typeof cell === 'object') {
+  text = cell.Text;
+} else if (typeof cell === 'number') {
+  text = String(cell);
 }
 ---
 {cell === true ? (
@@ -25,4 +38,4 @@ if (cell !== true && cell !== false && typeof cell !== 'string' && !cell) {
     <span class="text-gray-600" aria-hidden="true">&mdash;</span>
     <span class="sr-only">{t(lang, 'pricing_compare_not_included')}</span>
   </Fragment>
-) : typeof cell === 'string' ? t(lang, cell) : String(cell)}
+) : text}
