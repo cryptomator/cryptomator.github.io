@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/components/Faq.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
 import FaqSchema from '@/components/solutions/FaqSchema.astro';
 import type { Entry } from '@/lib/content';
@@ -83,7 +84,7 @@ type Item = Record<string, any>;
         {params.key_features.map((feature: Item, index: number) => (
           <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
             <figure class={`w-full mb-12 md:w-1/2 md:mb-0 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
-              <img data-src={feature.image || '/img/hub/screenshot-1.png'} class="lazyload w-full h-auto" alt={feature.image_alt || feature.title} />
+              <img src={feature.image || '/img/hub/screenshot-1.png'} class="w-full h-auto" alt={feature.image_alt || feature.title} loading="lazy" decoding="async" />
             </figure>
             <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
               <h3 class="font-h2 mb-6">{feature.title}</h3>
@@ -112,7 +113,7 @@ type Item = Record<string, any>;
         {params.features.map((feature: Item, index: number) => (
           <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
             <figure class={`w-full mb-12 md:w-1/2 md:mb-0 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
-              <img data-src={feature.image || '/img/hub/screenshot-1.png'} class="lazyload w-full h-auto rounded-lg shadow-lg" alt={feature.image_alt || feature.title} />
+              <img src={feature.image || '/img/hub/screenshot-1.png'} class="w-full h-auto rounded-lg shadow-lg" alt={feature.image_alt || feature.title} loading="lazy" decoding="async" />
             </figure>
             <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
               <h3 class="font-h2 mb-6">{feature.title}</h3>
@@ -180,19 +181,7 @@ type Item = Record<string, any>;
           <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
         </header>
 
-        <dl x-data={`{isOpen: [${faq.map(() => 'false').join(', ')}]}`} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
-          {faq.map((item, index) => (
-            <Fragment>
-              <dt class="font-p p-4">
-                <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
-                  <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
-                  <span>{item.Question}</span>
-                </a>
-              </dt>
-              <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answers[index]} />
-            </Fragment>
-          ))}
-        </dl>
+        <Faq items={faq.map((item, index) => ({ question: item.Question, answer: answers[index] }))} class="max-w-3xl mx-auto" />
       </section>
       <FaqSchema faq={faq} entry={entry} />
     </Fragment>

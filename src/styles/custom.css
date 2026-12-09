@@ -321,10 +321,10 @@ textarea:read-only {
   left: 50%;
 }
 
-/* offsetting anchor targets to adjust for fixed navbar; the offset grows with the
-   nav banner strip, see the :has() rule below; tooltips carry an id only for
-   aria-describedby, not as scroll anchors */
-[id]:not([role="tooltip"])::before {
+/* Offsets anchor targets for the fixed navbar; the :has() rule below grows the offset
+   with the nav banner strip. Tooltips and table rows are left out: their ids serve only
+   ARIA references, and a pseudo-element in a row would become a table cell. */
+[id]:not([role="tooltip"], tr)::before {
   content: '';
   display: block;
   height: var(--anchor-offset, 96px);
@@ -332,8 +332,8 @@ textarea:read-only {
   visibility: hidden;
 }
 
-/* The webinar strip stays in the DOM when Alpine hides it, so the marker class —
-   not its presence — decides whether the nav is one strip taller. */
+/* The webinar strip stays in the DOM when the site script hides it, so the marker
+   class decides whether the nav is one strip taller, not the strip's presence. */
 body:has(.nav-promo-strip:not(.nav-promo-strip-collapsed)) {
   --anchor-offset: 138px;
   --nav-height: 72px;

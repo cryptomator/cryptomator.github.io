@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import DisclosureScript from '@/components/DisclosureScript.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
 import { pageOf } from '@/lib/page';
@@ -12,6 +13,7 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { params } = page;
 const { Content } = await render(entry);
+const hasDisclosure = entry.body?.includes('data-disclosure');
 ---
 <BaseLayout page={page}>
   <div class="container-prose py-12">
@@ -26,4 +28,5 @@ const { Content } = await render(entry);
       </section>
     )}
   </div>
+  {hasDisclosure && <DisclosureScript slot="script" />}
 </BaseLayout>

@@ -12,7 +12,7 @@ const { lang, plan } = Astro.props;
 // The space after the prefix sits inside its span so it takes the label size, not the price size.
 ---
 {plan.dataKey === 'Standard' ? (
-  <p x-text="formattedPrice" class="font-semibold text-2xl @min-[72rem]:text-lg tabular-nums"></p>
+  <p class="font-semibold text-2xl @min-[72rem]:text-lg tabular-nums" data-price>…</p>
 ) : (
   <p class="font-semibold text-2xl @min-[72rem]:text-lg">{plan.pricePrefixKey && <span class="text-base font-normal text-gray-700">{`${t(lang, plan.pricePrefixKey)} `}</span>}{t(lang, plan.priceKey!)}{plan.pricePeriodKey && <span class="text-base font-normal text-gray-700">{t(lang, plan.pricePeriodKey)}</span>}</p>
 )}

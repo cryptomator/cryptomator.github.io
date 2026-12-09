@@ -12,7 +12,7 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang, params } = page;
-const sections: Record<string, any>[] = params.sections ?? [];
+const sections: { anchor?: string; title: string; content: string; bullets?: string[] }[] = params.sections ?? [];
 /** Hugo's `urlize` for the plain titles used here. */
 const anchorOf = (section: { anchor?: string; title: string }) => section.anchor || section.title.toLowerCase().trim().replace(/\s+/g, '-');
 const contents = await Promise.all(sections.map((section) => markdownify(section.content, entry)));

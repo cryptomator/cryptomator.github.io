@@ -1,21 +1,15 @@
 ---
-import alpineFocusUrl from '@alpinejs/focus/dist/cdn.min.js?url';
 import faBrandsUrl from '@awesome.me/kit-628503cc21/icons/webfonts/fa-brands-400.woff2?url';
 import faSolidUrl from '@awesome.me/kit-628503cc21/icons/webfonts/fa-solid-900.woff2?url';
-import alpineUrl from 'alpinejs/dist/cdn.min.js?url';
-import jqueryUrl from 'jquery/dist/jquery.min.js?url';
-import lazysizesUrl from 'lazysizes/lazysizes.min.js?url';
 import mathjaxUrl from 'mathjax/es5/tex-chtml.js?url';
 import AnniversaryBanner from '@/components/AnniversaryBanner.astro';
 import Footer from '@/components/Footer.astro';
 import Nav from '@/components/Nav.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
-import { constScriptPath } from '@/lib/const-script';
 import { isoDay } from '@/lib/dates';
 import { absoluteUrl, byLanguage, languagePrefix, locales, paginatedPath, t } from '@/lib/i18n';
 import { carriesHubSession, isBlogPost, isHubNav, summaryText, type Page } from '@/lib/page';
 import { isStaging, params } from '@/lib/params';
-import baseUrl from '@/scripts/base.js?url';
 import mathjaxConfigUrl from '@/scripts/mathjax-config.js?url';
 import mainCssUrl from '@/styles/main.css?url';
 
@@ -38,9 +32,9 @@ const flushHero = page.isHome || page.params.flushHero;
 const wrapperAttributes = flushHero
   ? { class: 'bg-gray-100 min-h-[80vh]' }
   : bannerPadding(banners, { classes: 'bg-gray-100 min-h-[80vh]', base: 'pt-12', thinStrip: 'pt-24 md:pt-18', anniversary: 'pt-28 md:pt-24', both: 'pt-40 md:pt-32' });
-const webinarInit = banners.webinar
-  ? `; determineWebinarBanner('${params.webinar.webinarId}', '${lang}', { upcoming: ${JSON.stringify(t(lang, 'webinar_banner_upcoming'))}, live: ${JSON.stringify(t(lang, 'webinar_banner_live'))} }, webinar)`
-  : '';
+const webinarAttributes = banners.webinar
+  ? { 'data-webinar-id': params.webinar.webinarId, 'data-webinar-upcoming': t(lang, 'webinar_banner_upcoming'), 'data-webinar-live': t(lang, 'webinar_banner_live') }
+  : {};
 const math = page.params.math ?? params.math;
 const carriesSession = carriesHubSession(page);
 Astro.csp?.insertDirective(`connect-src ${new URL(params.apiBaseUrl).origin} ${params.paddleEnableSandbox ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com'}`);
@@ -50,6 +44,7 @@ Astro.csp?.insertDirective(`connect-src ${new URL(params.apiBaseUrl).origin} ${p
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {carriesSession && <meta name="referrer" content="strict-origin">}
     <title>{page.title}</title>
     <slot name="preloads" />
     <link rel="preload" fetchpriority="low" as="image" href={isHubNav(page) ? '/img/zero-knowledge-bot.svg' : '/img/logo.svg'} type="image/svg+xml">
@@ -112,7 +107,7 @@ Astro.csp?.insertDirective(`connect-src ${new URL(params.apiBaseUrl).origin} ${p
     ))}
     {isStaging && <meta name="robots" content="noindex">}
   </head>
-  <body x-data="{ isNavOpen: false, globalData: { githubStargazers: null, mastodonFollowers: null }, webinar: { state: 'loading', name: '', dateStart: null, label: '' } }" x-init={`determineGlobalData('${lang}', globalData)${webinarInit}`} :class="isNavOpen && 'overflow-hidden'" class="bg-dark font-body text-gray-900">
+  <body class="bg-dark font-body text-gray-900" data-lang={lang} data-api-base-url={params.apiBaseUrl} {...webinarAttributes}>
     <Nav page={page} banners={banners} />
     {banners.anniversary && <AnniversaryBanner lang={lang} />}
     <div {...wrapperAttributes}>
@@ -121,14 +116,10 @@ Astro.csp?.insertDirective(`connect-src ${new URL(params.apiBaseUrl).origin} ${p
     <Footer lang={lang} />
     <script is:inline src="https://umami.skymatic.de/script.js" data-website-id={params.umamiWebsiteId} integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg" crossorigin="anonymous" defer data-auto-track={page.type === 'hub-billing' ? 'false' : undefined} data-exclude-search={carriesSession ? 'true' : undefined}></script>
     {!carriesSession && <script is:inline src="https://umami.skymatic.de/recorder.js" data-website-id={params.umamiWebsiteId} integrity="sha384-ZMYh11D3vombFceQuGRgemQEPEb6juB0gU4GhjYAoRbpZVWQzA2weQ6Ztb5nLavb" crossorigin="anonymous" defer></script>}
-    <script is:inline type="text/javascript" src={constScriptPath} defer></script>
-    <script is:inline type="text/javascript" src={baseUrl} defer></script>
     <slot name="script" />
-    <script is:inline type="text/javascript" src={jqueryUrl}></script>
-    {/* plugins must load before the Alpine core so they register on alpine:init */}
-    <script is:inline type="text/javascript" src={alpineFocusUrl} defer></script>
-    <script is:inline type="text/javascript" src={alpineUrl} defer></script>
-    <script is:inline type="text/javascript" src={lazysizesUrl} async></script>
+    <script>
+      import '@/client/site';
+    </script>
     {math && (
       <Fragment>
         <script is:inline type="text/javascript" src={mathjaxConfigUrl}></script>

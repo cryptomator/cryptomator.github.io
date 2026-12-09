@@ -104,15 +104,15 @@ Gleichzeitig hat Quelloffenheit aber viele sicherheitsfördernde Vorteile:
   </div>
   <div>
     <p class="font-p mb-4">Der Quellcode kann von einer Community aus Programmierern – vom Hobbyprogrammierer bis zum Sicherheitsforscher – eingesehen werden, wodurch unbefugter Zugriff direkt erkannt wird.</p>
-    <div x-data="{ isLearnMoreOpen: false }">
-      <a class="text-link" href="#" @click.prevent="isLearnMoreOpen = !isLearnMoreOpen"><i :class="{ 'fa-eye': !isLearnMoreOpen, 'fa-eye-slash': isLearnMoreOpen }" class="fa-solid"></i> Mehr erfahren</a>
-      <div x-show="isLearnMoreOpen" x-cloak class="white-box mt-4">
+    <details class="group">
+      <summary class="text-link cursor-pointer list-none [&::-webkit-details-marker]:hidden"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> Mehr erfahren</summary>
+      <div class="white-box mt-4">
         <div class="p-4">
           <p class="font-p mb-4">Weil jeder den Quellcode einsehen kann, wird verhindert, dass unbemerkt Hintertüren für Regierungen, Strafverfolgungsbehörden oder Geschäftspartner eingebaut werden können.</p>
           <p class="font-p"><strong>Würde also jemand Unbefugtes Zugriff auf deine Daten haben, würde das zumindest sehr schnell auffallen.</strong></p>
         </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 
@@ -123,9 +123,9 @@ Gleichzeitig hat Quelloffenheit aber viele sicherheitsfördernde Vorteile:
   </div>
   <div>
     <p class="font-p mb-4">Der Quellcode wird ständig überprüft und somit laufend weiter verbessert.</p>
-    <div x-data="{ isLearnMoreOpen: false }">
-      <a class="text-link" href="#" @click.prevent="isLearnMoreOpen = !isLearnMoreOpen"><i :class="{ 'fa-eye': !isLearnMoreOpen, 'fa-eye-slash': isLearnMoreOpen }" class="fa-solid"></i> Mehr erfahren</a>
-      <div x-show="isLearnMoreOpen" x-cloak class="white-box mt-4">
+    <details class="group">
+      <summary class="text-link cursor-pointer list-none [&::-webkit-details-marker]:hidden"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> Mehr erfahren</summary>
+      <div class="white-box mt-4">
         <div class="p-4">
           <p class="font-p mb-4">Abgesehen von offiziellen Audits wird der Quellcode auch von Dritten verwendet und somit ständig überprüft.</p>
           <p class="font-p mb-4">Werden dabei Schwachstellen gefunden, können diese nicht stillschweigend ignoriert werden. Falls es mal ein Problem gibt, fällt dies schnell auf und der Anbieter der Verschlüsselungssoftware ist zu einer zügigen Reaktion gezwungen. Sowohl die Ursache als auch die Abhilfe werden öffentlich dokumentiert.</p>
@@ -133,7 +133,7 @@ Gleichzeitig hat Quelloffenheit aber viele sicherheitsfördernde Vorteile:
           <p class="font-p">Die Geschichte zeigt, dass in anderen Fällen (bei sogenannter Closed-Source-Software) Sicherheitslücken über Jahre ungefixt blieben, weil der Anbieter keinen öffentlichen Druck zur Reaktion hatte.</p>
         </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 
@@ -144,15 +144,15 @@ Gleichzeitig hat Quelloffenheit aber viele sicherheitsfördernde Vorteile:
   </div>
   <div>
     <p class="font-p mb-4">Der Quellcode wird hundertfach kopiert, was die Verschlüsselung unabhängig vom Anbieter macht.</p>
-    <div x-data="{ isLearnMoreOpen: false }">
-      <a class="text-link" href="#" @click.prevent="isLearnMoreOpen = !isLearnMoreOpen"><i :class="{ 'fa-eye': !isLearnMoreOpen, 'fa-eye-slash': isLearnMoreOpen }" class="fa-solid"></i> Mehr erfahren</a>
-      <div x-show="isLearnMoreOpen" x-cloak class="white-box mt-4">
+    <details class="group">
+      <summary class="text-link cursor-pointer list-none [&::-webkit-details-marker]:hidden"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> Mehr erfahren</summary>
+      <div class="white-box mt-4">
         <div class="p-4">
           <p class="font-p mb-4">Selbst wenn der Anbieter der Verschlüsselungssoftware irgendwann seinen Betrieb einstellt, <strong>hast du weiterhin Zugriff auf deine verschlüsselten Daten und kannst deinen Cloud-Speicher weiterhin verschlüsseln.</strong></p>
           <p class="font-p">Denn der Quellcode wird hunderte Male kopiert und kann völlig legal von anderen weiterveröffentlicht werden.</p>
         </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 

@@ -31,7 +31,7 @@ const categories: Record<string, any>[] = langData(lang, 'comparisons');
                 ))}
             </tr>
           </thead>
-          <tbody x-data="{ isExplanationOpen: {} }" class="divide-y divide-gray-200">
+          <tbody class="divide-y divide-gray-200">
             {categories.map((category) => (
               <Fragment>
               <tr>
@@ -42,8 +42,8 @@ const categories: Record<string, any>[] = langData(lang, 'comparisons');
                 <tr>
                   <td class="text-xs lg:text-sm leading-relaxed p-2 lg:p-4">
                     {feature.Explanation ? (
-                      <a class="flex items-center" href="#" @click.prevent={`isExplanationOpen['${feature.Key}'] = !isExplanationOpen['${feature.Key}']`}>
-                        <i :class={`{ 'fa-chevron-circle-right': !isExplanationOpen['${feature.Key}'], 'fa-chevron-circle-down': isExplanationOpen['${feature.Key}'] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+                      <a class="group flex items-center" href={`#explanation-${category.Key}-${feature.Key}`} role="button" aria-controls={`explanation-${category.Key}-${feature.Key}`} aria-expanded="false" data-disclosure>
+                        <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
                         <span set:html={feature.Content} />
                       </a>
                     ) : (
@@ -55,7 +55,7 @@ const categories: Record<string, any>[] = langData(lang, 'comparisons');
                   ))}
                 </tr>
                 {feature.Explanation && (
-                  <tr x-show={`isExplanationOpen['${feature.Key}']`} x-cloak>
+                  <tr id={`explanation-${category.Key}-${feature.Key}`} hidden>
                     <td class="text-xs lg:text-sm leading-relaxed p-4" set:html={feature.Explanation} />
                   </tr>
                 )}
@@ -76,4 +76,9 @@ const categories: Record<string, any>[] = langData(lang, 'comparisons');
       </div>
     </div>
   </div>
+  <Fragment slot="script">
+    <script>
+      import '@/client/disclosure';
+    </script>
+  </Fragment>
 </BaseLayout>

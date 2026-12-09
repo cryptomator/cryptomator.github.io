@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [".astro/types.d.ts", "src/islands/**/*", "src/client/**/*"]
+}

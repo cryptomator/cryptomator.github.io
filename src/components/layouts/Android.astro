@@ -8,8 +8,6 @@ import AndroidFdroid from '@/components/android/AndroidFdroid.astro';
 import AndroidGetkey from '@/components/android/AndroidGetkey.astro';
 import type { Entry } from '@/lib/content';
 import { pageOf } from '@/lib/page';
-import androidKeyUrl from '@/scripts/androidkey.js?url';
-import newsletterUrl from '@/scripts/newsletter.js?url';
 
 interface Props {
   entry: Entry;
@@ -58,9 +56,5 @@ const { lang } = page;
       </div>
     </div>
   </div>
-  <Fragment slot="script">
-    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
-    <script is:inline type="text/javascript" src={androidKeyUrl} defer></script>
-    <AltchaScripts />
-  </Fragment>
+  <AltchaScripts slot="script" />
 </BaseLayout>

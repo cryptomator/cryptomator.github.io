@@ -4,16 +4,16 @@ import { downloadBody } from './bodies';
 
 interface Props {
   entry: Entry;
-  /** The Alpine `x-show` the tabbed list puts on the section. */
-  xShow?: string;
+  /** The hash tab the tabbed list shows the section under. */
+  tab?: string;
 }
 
-const { entry, xShow } = Astro.props;
+const { entry, tab } = Astro.props;
 const Body = downloadBody(entry);
 ---
-<section x-show={xShow} class="container flex flex-wrap items-center py-12 min-h-[66vh]">
+<section data-tab={tab} class="container flex flex-wrap items-center py-12 min-h-[66vh]">
   <figure class="w-full md:w-1/2 lg:w-auto mx-auto pr-0 md:pr-8">
-    <img class="lazyload" data-src={entry.data.screenshot} data-srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`}/>
+    <img src={entry.data.screenshot} srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`}/>
   </figure>
   <Body />
 </section>

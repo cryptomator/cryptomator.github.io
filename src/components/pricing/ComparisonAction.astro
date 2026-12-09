@@ -13,10 +13,10 @@ const prefix = languagePrefix(lang);
 ---
 {plan.dataKey === 'Standard' ? (
   <Fragment>
-    <a x-show="hosting === 'managed'" href={`${prefix}/hub/managed/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto" data-umami-event="pricing-compare-hub-standard-managed-cta">
+    <a href={`${prefix}/hub/managed/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto group-data-[hosting=self-hosted]/pricing:hidden" data-umami-event="pricing-compare-hub-standard-managed-cta">
       {t(lang, 'pricing_compare_hub_managed_cta')}
     </a>
-    <a x-show="hosting === 'self-hosted'" x-cloak href={`${prefix}/hub/self-hosted/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto" data-umami-event="pricing-compare-hub-standard-self-hosted-cta">
+    <a href={`${prefix}/hub/self-hosted/`} class="btn btn-hub min-h-12 w-full content-center whitespace-normal break-words hyphens-auto hidden group-data-[hosting=self-hosted]/pricing:inline-block" data-umami-event="pricing-compare-hub-standard-self-hosted-cta">
       {t(lang, 'pricing_compare_hub_self_hosted_cta')}
     </a>
   </Fragment>

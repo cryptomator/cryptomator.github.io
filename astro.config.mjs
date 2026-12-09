@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
+import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 import aliases from './src/integrations/aliases.mjs';
 import blockWhitespace from './src/integrations/block-whitespace.mjs';
@@ -10,17 +11,26 @@ import sri from './src/integrations/sri.mjs';
 import vendorAssets from './src/integrations/vendor-assets.mjs';
 import { markdownOptions } from './src/lib/markdown/options.mjs';
 
-const contentSecurityPolicy = [
-  "default-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://umami.skymatic.de/ https://community.cryptomator.org/ https://js.stripe.com/ https://*.js.stripe.com/ https://*.paddle.com/ https://www.google.com/ https://www.gstatic.com/",
-  "style-src 'self' 'unsafe-inline' https://*.paddle.com/",
+// Sources and directives both policies share: the production <meta> (`security.csp`) and the dev/preview header. Kept
+// in one place so a host reaches both. connect-src differs on purpose: production gets the build mode's api and Paddle
+// API origins from BaseLayout, while the dev header allows every cryptomator.org and Paddle host plus the local apis.
+const scriptSources = ['https://umami.skymatic.de/', 'https://community.cryptomator.org/', 'https://js.stripe.com/', 'https://*.js.stripe.com/', 'https://*.paddle.com/', 'https://www.google.com/', 'https://www.gstatic.com/'];
+const styleSources = ["'unsafe-inline'", 'https://*.paddle.com/'];
+const sharedDirectives = /** @type {const} */ ([
   "img-src 'self' data: https://static.cryptomator.org/ https://*.paddle.com/ https://paddle.s3.amazonaws.com/ https://avatars.githubusercontent.com/",
-  "connect-src 'self' https://*.cryptomator.org/ https://*.skymatic.de/ https://api.stripe.com/ https://*.paddle.com/ http://localhost/ http://localhost:3300/ http://localhost:8080/",
   "font-src 'self'",
   'media-src https://static.cryptomator.org/',
   'frame-src https://community.cryptomator.org/ https://js.stripe.com/ https://*.js.stripe.com/ https://hooks.stripe.com/ https://*.paddle.com/ https://www.google.com/',
   "base-uri 'self'",
   "form-action 'self' https://www.paypal.com/ https://www.coinpayments.net/",
+]);
+
+const contentSecurityPolicy = [
+  "default-src 'none'",
+  `script-src 'self' 'unsafe-inline' ${scriptSources.join(' ')}`,
+  `style-src 'self' ${styleSources.join(' ')}`,
+  "connect-src 'self' https://*.cryptomator.org/ https://*.skymatic.de/ https://api.stripe.com/ https://*.paddle.com/ http://localhost/ http://localhost:3300/ http://localhost:8080/",
+  ...sharedDirectives,
   "frame-ancestors 'none'",
 ].join('; ');
 
@@ -46,29 +56,26 @@ export default defineConfig({
   security: {
     csp: {
       algorithm: 'SHA-384',
-      directives: [
-        "default-src 'none'",
-        "img-src 'self' data: https://static.cryptomator.org/ https://*.paddle.com/ https://paddle.s3.amazonaws.com/ https://avatars.githubusercontent.com/",
-        "connect-src 'self' https://umami.skymatic.de/ https://api.stripe.com/",
-        "font-src 'self'",
-        'media-src https://static.cryptomator.org/',
-        'frame-src https://community.cryptomator.org/ https://js.stripe.com/ https://*.js.stripe.com/ https://hooks.stripe.com/ https://*.paddle.com/ https://www.google.com/',
-        "base-uri 'self'",
-        "form-action 'self' https://www.paypal.com/ https://www.coinpayments.net/",
-        'upgrade-insecure-requests',
-      ],
+      directives: ["default-src 'none'", "connect-src 'self' https://umami.skymatic.de/ https://api.stripe.com/", ...sharedDirectives, 'upgrade-insecure-requests'],
       scriptDirective: {
-        // Alpine evaluates its attribute expressions with `new Function`.
-        resources: ["'self'", "'unsafe-eval'", 'https://umami.skymatic.de/', 'https://community.cryptomator.org/', 'https://js.stripe.com/', 'https://*.js.stripe.com/', 'https://*.paddle.com/', 'https://www.google.com/', 'https://www.gstatic.com/'],
+        resources: ["'self'", ...scriptSources],
       },
       styleDirective: {
-        resources: ["'self'", "'unsafe-inline'", 'https://*.paddle.com/'],
+        resources: ["'self'", ...styleSources],
       },
     },
   },
   // sitemapCheck runs before aliases, so a redirect stub cannot stand in for a missing page.
   // cspMeta runs after aliases, so it checks the redirect stubs as well.
-  integrations: [sitemapCheck(), aliases(), blockWhitespace(), cspMeta(), sri(), vendorAssets()],
+  integrations: [
+    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('altcha-') } } }),
+    sitemapCheck(),
+    aliases(),
+    blockWhitespace(),
+    cspMeta(),
+    sri(),
+    vendorAssets(),
+  ],
   markdown: {
     syntaxHighlight: markdownOptions.syntaxHighlight,
     processor: unified({ smartypants: markdownOptions.smartypants, remarkPlugins: markdownOptions.remarkPlugins, rehypePlugins: markdownOptions.rehypePlugins }),

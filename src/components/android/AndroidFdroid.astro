@@ -11,35 +11,40 @@ interface Props {
 const { page } = Astro.props;
 const { lang } = page;
 ---
-<div class="text-center" itemscope itemtype="http://schema.org/SoftwareApplication" x-data="{fdroidVariant: 'cryptomator-repo'}">
+<div class="text-center" itemscope itemtype="http://schema.org/SoftwareApplication">
   <AndroidMeta />
 
-  <div class="white-box">
+  <div class="group/fdroid white-box">
     <div class="px-4 py-2 border-b border-primary">
       <h3 class="font-h3 text-lg">{t(lang, 'android_fdroid_title')}</h3>
     </div>
 
+    {/* The repository choice is a radio pair; each panel shows while its radio is checked. */}
     <div class="flex justify-center p-4">
-      <button class="w-1/2 ms:w-1/4 p-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" data-umami-event="android-fdroid-cryptomator-repo-tab" :class="{'border-gray-400 bg-gray-400 text-gray-800 font-medium': fdroidVariant === 'cryptomator-repo'}" @click="fdroidVariant = 'cryptomator-repo'">
+      <label class="w-1/2 p-2 border border-gray-300 bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-focus-visible:bg-gray-400 has-focus-visible:border-secondary has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:text-gray-800 has-checked:font-medium cursor-pointer rounded-l" data-umami-event="android-fdroid-cryptomator-repo-tab">
+        <input type="radio" name="fdroid-variant" value="cryptomator-repo" class="sr-only" checked />
         Cryptomator Repository
-      </button>
-      <button class="w-1/2 ms:w-1/4 p-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" data-umami-event="android-fdroid-main-repo-tab" :class="{'border-gray-400 bg-gray-400 text-gray-800 font-medium': fdroidVariant === 'main-repo'}" @click="fdroidVariant = 'main-repo'">
+      </label>
+      <label class="w-1/2 p-2 border border-gray-300 bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-focus-visible:bg-gray-400 has-focus-visible:border-secondary has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:text-gray-800 has-checked:font-medium cursor-pointer rounded-r" data-umami-event="android-fdroid-main-repo-tab">
+        <input type="radio" name="fdroid-variant" value="main-repo" class="sr-only" />
         Main Repository
-      </button>
+      </label>
     </div>
 
-    <div x-show="fdroidVariant === 'cryptomator-repo'" class="px-4 pt-4 pb-8" x-data="{showQrCode: false}">
+    <div class="px-4 pt-4 pb-8 hidden group-has-[input[value=cryptomator-repo]:checked]/fdroid:block">
       <p class="font-p text-sm mb-4" set:html={t(lang, 'android_fdroid_repo')}></p>
-      <a class="block text-link text-xs mb-4" href="#" data-umami-event="android-fdroid-cryptomator-repo-qr-code" @click.prevent="showQrCode = !showQrCode"><i :class="{ 'fa-eye': !showQrCode, 'fa-eye-slash': showQrCode }" class="fa-solid"></i> {t(lang, 'android_fdroid_qr_code')}</a>
-      <div x-show="showQrCode" x-cloak class="mb-4">
-        <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg"/>
-      </div>
+      <details class="group mb-4">
+        <summary class="block text-link text-xs cursor-pointer list-none [&::-webkit-details-marker]:hidden" data-umami-event="android-fdroid-cryptomator-repo-qr-code"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> {t(lang, 'android_fdroid_qr_code')}</summary>
+        <div class="mt-4">
+          <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg"/>
+        </div>
+      </details>
       <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_cryptomator_cloud_exclusion')}`}></p>
     </div>
 
-    <div x-show="fdroidVariant === 'main-repo'" class="px-4 pt-4 pb-8">
+    <div class="px-4 pt-4 pb-8 hidden group-has-[input[value=main-repo]:checked]/fdroid:block">
       <a href="https://f-droid.org/packages/org.cryptomator.lite" role="button" data-umami-event="android-fdroid-main-repo-link">
-        <img class="h-10 mx-auto lazyload mb-4" data-src={page.params.fdroidMainRepoImageUrl}>
+        <img class="h-10 mx-auto mb-4" src={page.params.fdroidMainRepoImageUrl} loading="lazy" decoding="async">
       </a>
       <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_main_cloud_exclusion')}`}></p>
     </div>
