@@ -95,3 +95,9 @@ function formatNumber(num, locale) {
     return formatted;
   }
 }
+
+// Paddle Billing answers amounts as strings in the currency's smallest unit, e.g. cents for EUR.
+function parsePaddleAmount(amount, currencyCode) {
+  let fractionDigits = new Intl.NumberFormat('en', { style: 'currency', currency: currencyCode }).resolvedOptions().maximumFractionDigits;
+  return Number(amount) / 10 ** fractionDigits;
+}

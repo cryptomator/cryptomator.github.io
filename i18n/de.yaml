@@ -638,6 +638,8 @@
   translation: "Testphase"
 - id: hub_billing_manage_status_paused
   translation: "Pausiert"
+- id: hub_billing_manage_status_pause_scheduled
+  translation: "Pause geplant"
 - id: hub_billing_manage_status_deleted
   translation: "Gelöscht"
 - id: hub_billing_manage_status_quantity_description
@@ -649,10 +651,14 @@
   translation: "Nächste Zahlung"
 - id: hub_billing_manage_next_payment_date_description
   translation: "Fälligkeitsdatum"
+- id: hub_billing_manage_next_payment_pause_date_description
+  translation: "Pausiert ab"
 - id: hub_billing_manage_next_payment_pause_action
   translation: "Abonnement pausieren"
 - id: hub_billing_manage_next_payment_restart_action
   translation: "Abonnement fortsetzen"
+- id: hub_billing_manage_next_payment_paused_description
+  translation: "Dieses Abonnement ist pausiert. Kontaktiere uns bitte, um es fortzusetzen."
 
 - id: hub_billing_manage_payment_info_title
   translation: "Zahlungsinformationen"
@@ -671,6 +677,8 @@
   translation: "Zum Hub übertragen"
 - id: hub_billing_manage_license_key_retry_action
   translation: "Erneut versuchen"
+- id: hub_billing_manage_license_key_loading_description
+  translation: "Dein Lizenzschlüssel wird vorbereitet…"
 
 - id: hub_billing_manage_modal_continue
   translation: "Weiter"
@@ -681,6 +689,8 @@
   translation: "Abonnement fortsetzen"
 - id: hub_billing_manage_restart_subscription_warning
   translation: "Du bist dabei, dein derzeit inaktives Abonnement wieder aufzunehmen. Wenn du dies bestätigst, wird der Betrag im Laufe des Tages in Rechnung gestellt."
+- id: hub_billing_manage_restart_subscription_scheduled_pause_description
+  translation: "Du bist dabei, die geplante Pause aufzuheben. Wenn du dies bestätigst, läuft dein Abonnement wie bisher weiter und es wird jetzt nichts in Rechnung gestellt."
 
 - id: hub_billing_manage_change_quantity_title
   translation: "Sitze ändern"
@@ -700,6 +710,8 @@
   translation: "Du bist dabei, das Sitzplatzlimit zu verringern. Wenn du dies bestätigst, wird deine nächste Zahlung um die Differenz reduziert."
 - id: hub_billing_manage_change_quantity_confirmation_decrease_warning_invoice
   translation: "Du bist dabei, das Sitzplatzlimit zu verringern. Wenn du dies bestätigst, wird die Reduzierung auf deiner nächsten Rechnung berücksichtigt."
+- id: hub_billing_manage_change_quantity_confirmation_pause_scheduled
+  translation: "Für dieses Abonnement ist eine Pause geplant, daher ist keine weitere Zahlung fällig."
 - id: hub_billing_manage_change_quantity_confirmation_prorated_invoice
   translation: "Jetzt in Rechnung gestellter Betrag"
 - id: hub_billing_manage_change_quantity_confirmation_credited_invoice
@@ -757,6 +769,10 @@
   translation: "E-Mail"
 - id: hub_billing_checkout_invoice_email_hint
   translation: "Mit dieser E-Mail-Adresse verwaltest du später dein Abonnement."
+- id: hub_billing_checkout_invoice_recipient_email
+  translation: "Rechnungen senden an (optional)"
+- id: hub_billing_checkout_invoice_recipient_email_hint
+  translation: "Zum Beispiel an deine Buchhaltung. Bleibt das Feld leer, gehen Rechnungen an den Empfänger, den wir für dein Unternehmen hinterlegt haben."
 - id: hub_billing_checkout_invoice_account_name
   translation: "Firmenname"
 - id: hub_billing_checkout_invoice_address_street
@@ -778,7 +794,7 @@
 - id: hub_billing_checkout_invoice_vat_id_hint
   translation: "Erforderlich für EU-Länder außerhalb Deutschlands."
 - id: hub_billing_checkout_invoice_instruction
-  translation: "Eine Rechnung wird ausgestellt und an deine E-Mail-Adresse gesendet."
+  translation: "Eine Rechnung wird ausgestellt und per E-Mail gesendet."
 - id: hub_billing_checkout_invoice_submit
   translation: "Auf Rechnung kaufen"
 - id: hub_billing_checkout_invoice_total_suffix
@@ -805,9 +821,9 @@
 - id: hub_billing_checkout_success_description
   translation: "Vielen Dank für deinen Kauf! Dein Abonnement ist jetzt aktiv."
 - id: hub_billing_checkout_success_invoice_description
-  translation: "Eine Rechnung wird ausgestellt und an deine E-Mail-Adresse gesendet."
-- id: hub_billing_checkout_success_relicense_description
-  translation: "Um deine Lizenz zu erhalten, kehre bitte zu deiner Hub-Instanz zurück und starte den Abonnementvorgang erneut."
+  translation: "Eine Rechnung wird ausgestellt und per E-Mail gesendet."
+- id: hub_billing_checkout_success_license_delayed_description
+  translation: "Deine Zahlung ist eingegangen, aber dein Lizenzschlüssel ist noch nicht bereit. Bitte drück in einer Minute auf „Erneut versuchen“. Falls es weiterhin nicht klappt, kontaktiere uns."
 
 - id: hub_billing_checkout_community_title
   translation: "Community"

@@ -638,6 +638,8 @@
   translation: "Trialing"
 - id: hub_billing_manage_status_paused
   translation: "Paused"
+- id: hub_billing_manage_status_pause_scheduled
+  translation: "Pause Scheduled"
 - id: hub_billing_manage_status_deleted
   translation: "Deleted"
 - id: hub_billing_manage_status_quantity_description
@@ -649,10 +651,14 @@
   translation: "Next Payment"
 - id: hub_billing_manage_next_payment_date_description
   translation: "Due Date"
+- id: hub_billing_manage_next_payment_pause_date_description
+  translation: "Pauses On"
 - id: hub_billing_manage_next_payment_pause_action
   translation: "Pause Subscription"
 - id: hub_billing_manage_next_payment_restart_action
   translation: "Resume Subscription"
+- id: hub_billing_manage_next_payment_paused_description
+  translation: "This subscription is paused. To resume it, please contact us."
 
 - id: hub_billing_manage_payment_info_title
   translation: "Payment Information"
@@ -671,6 +677,8 @@
   translation: "Transfer to Hub"
 - id: hub_billing_manage_license_key_retry_action
   translation: "Retry"
+- id: hub_billing_manage_license_key_loading_description
+  translation: "Preparing your license key…"
 
 - id: hub_billing_manage_modal_continue
   translation: "Continue"
@@ -681,6 +689,8 @@
   translation: "Resume Subscription"
 - id: hub_billing_manage_restart_subscription_warning
   translation: "You are about to resume the subscription, which is currently inactive. By confirming, you will be charged within the day."
+- id: hub_billing_manage_restart_subscription_scheduled_pause_description
+  translation: "You are about to cancel the scheduled pause. By confirming, your subscription continues as before and nothing is charged now."
 
 - id: hub_billing_manage_change_quantity_title
   translation: "Change Seats"
@@ -700,6 +710,8 @@
   translation: "You are about to decrease the seats limit. By confirming, your next payment will be reduced by the difference."
 - id: hub_billing_manage_change_quantity_confirmation_decrease_warning_invoice
   translation: "You are about to decrease the seats limit. By confirming, the reduction will be reflected on your next invoice."
+- id: hub_billing_manage_change_quantity_confirmation_pause_scheduled
+  translation: "A pause is scheduled for this subscription, so no further payment is due."
 - id: hub_billing_manage_change_quantity_confirmation_prorated_invoice
   translation: "Amount invoiced now"
 - id: hub_billing_manage_change_quantity_confirmation_credited_invoice
@@ -757,6 +769,10 @@
   translation: "Email"
 - id: hub_billing_checkout_invoice_email_hint
   translation: "You'll use this email address to manage your subscription later."
+- id: hub_billing_checkout_invoice_recipient_email
+  translation: "Send invoices to (optional)"
+- id: hub_billing_checkout_invoice_recipient_email_hint
+  translation: "For example, your accounting team. If you leave it empty, invoices go to the recipient we have on file for your company."
 - id: hub_billing_checkout_invoice_account_name
   translation: "Company Name"
 - id: hub_billing_checkout_invoice_address_street
@@ -778,7 +794,7 @@
 - id: hub_billing_checkout_invoice_vat_id_hint
   translation: "Required for EU countries outside Germany."
 - id: hub_billing_checkout_invoice_instruction
-  translation: "An invoice will be issued and sent to your email address."
+  translation: "An invoice will be issued and sent by email."
 - id: hub_billing_checkout_invoice_submit
   translation: "Buy on Invoice"
 - id: hub_billing_checkout_invoice_total_suffix
@@ -805,9 +821,9 @@
 - id: hub_billing_checkout_success_description
   translation: "Thank you for your purchase! Your subscription is now active."
 - id: hub_billing_checkout_success_invoice_description
-  translation: "An invoice will be issued and sent to your email address."
-- id: hub_billing_checkout_success_relicense_description
-  translation: "To receive your license, please return to your Hub instance and start the subscription process again."
+  translation: "An invoice will be issued and sent by email."
+- id: hub_billing_checkout_success_license_delayed_description
+  translation: "Your payment went through, but your license key isn't ready yet. Please press Retry in a minute. If it still fails, contact us."
 
 - id: hub_billing_checkout_community_title
   translation: "Community"

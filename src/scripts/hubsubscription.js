@@ -2,7 +2,7 @@
 
 const BILLING_SESSION_URL = API_BASE_URL + '/billing/session';
 const BILLING_CUSTOMER_URL = API_BASE_URL + '/billing/customers/by-hub-id';
-const CARD_CHECKOUT_URL = API_BASE_URL + '/billing/paddle-classic/checkout';
+const CARD_CHECKOUT_URL = API_BASE_URL + '/billing/paddle/checkout';
 const INVOICE_CHECKOUT_URL = API_BASE_URL + '/billing/espocrm/checkout';
 const INVOICE_PRICE_URL = API_BASE_URL + '/billing/espocrm/checkout/price';
 const CHECKOUT_CONTEXT_URL = API_BASE_URL + '/billing/espocrm/checkout/context';
@@ -14,6 +14,11 @@ const GET_LICENSE_URL = API_BASE_URL + '/licenses/hub';
 const DUPLICATE_RECORD_ERROR = 'We already hold a record for these billing details. Please contact us so we can complete your purchase.';
 
 const MANUAL_PURCHASE_ERROR = 'We cannot complete this purchase automatically. Please contact us and we will finish it for you.';
+
+// Paddle's checkout completes before its payment webhook links the session to the new billing, so the license
+// answers 404 for a few seconds.
+const LICENSE_POLL_ATTEMPTS = 20;
+const LICENSE_POLL_DELAY_MS = 3000;
 
 class HubSubscription {
 
@@ -48,7 +53,35 @@ class HubSubscription {
       // confirmation link before we can manage their subscription or check out.
       this._subscriptionData.state = 'CREATE_SESSION';
     }
-    this._paddle = $.ajax({
+  }
+
+  // Paddle Billing and Paddle Classic both install themselves as window.Paddle, so each loads only when a flow needs it.
+  paddle() {
+    this._paddle ??= $.ajax({
+      url: 'https://cdn.paddle.com/paddle/v2/paddle.js',
+      cache: true,
+      dataType: 'script'
+    }).then(() => {
+      if (PADDLE_ENABLE_SANDBOX) {
+        window.Paddle.Environment.set('sandbox');
+      }
+      window.Paddle.Initialize({
+        token: PADDLE_TOKEN,
+        eventCallback: data => {
+          if (data.name == "checkout.completed") {
+            this.onCheckoutSucceeded(LICENSE_POLL_ATTEMPTS);
+          } else if (data.name == "checkout.closed" && this._subscriptionData.state !== 'CHECKOUT_SUCCESS') {
+            this._subscriptionData.inProgress = false;
+          }
+        }
+      });
+      return window.Paddle;
+    });
+    return this._paddle;
+  }
+
+  paddleClassic() {
+    this._paddleClassic ??= $.ajax({
       url: 'https://cdn.paddle.com/paddle/paddle.js',
       cache: true,
       dataType: 'script'
@@ -59,6 +92,7 @@ class HubSubscription {
       window.Paddle.Setup({ vendor: PADDLE_VENDOR_ID });
       return window.Paddle;
     });
+    return this._paddleClassic;
   }
 
   extractHubId(license) {
@@ -83,6 +117,8 @@ class HubSubscription {
         this._subscriptionData.inProgress = false;
         return;
       }
+      // starts the Paddle.js download while the checkout context loads
+      this.paddle();
       this.loadCheckoutContext(() => {
         this.loadPrice(() => {
           this._subscriptionData.state = 'NEW_CUSTOMER';
@@ -127,7 +163,10 @@ class HubSubscription {
       processor: data.processor,
       status: data.status,
       seats: data.seats,
-      current_period_end: data.current_period_end
+      current_period_end: data.current_period_end,
+      // the api reports a Paddle Billing pause as PAUSED as soon as it is scheduled for the period's end,
+      // so a period still running tells a scheduled pause from one in effect
+      pauseScheduled: data.processor === 'PADDLE' && data.status === 'PAUSED' && new Date(data.current_period_end) > new Date()
     };
     this._subscriptionData.quantity = data.seats;
     this._subscriptionData.state = 'EXISTING_CUSTOMER';
@@ -317,29 +356,29 @@ class HubSubscription {
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
     let isManaged = this._subscriptionData.terms.managed;
-    let yearlyPlanId = isManaged ? PADDLE_HUB_MANAGED_YEARLY_PLAN_ID : PADDLE_HUB_SELF_HOSTED_YEARLY_PLAN_ID;
-    let monthlyPlanId = isManaged ? PADDLE_HUB_MANAGED_MONTHLY_PLAN_ID : PADDLE_HUB_SELF_HOSTED_MONTHLY_PLAN_ID;
-    $.ajax({
-      url: PADDLE_PRICES_URL,
-      dataType: 'jsonp',
-      data: {
-        product_ids: yearlyPlanId + ',' + monthlyPlanId
-      },
-    }).done(data => {
-      this.onLoadPriceSucceeded(data, yearlyPlanId, monthlyPlanId);
+    let yearlyPriceId = isManaged ? PADDLE_HUB_MANAGED_YEARLY_PRICE_ID : PADDLE_HUB_SELF_HOSTED_YEARLY_PRICE_ID;
+    let monthlyPriceId = isManaged ? PADDLE_HUB_MANAGED_MONTHLY_PRICE_ID : PADDLE_HUB_SELF_HOSTED_MONTHLY_PRICE_ID;
+    // Paddle refuses a quantity below the Hub prices' minimum, which the seat range's minimum meets, so quote that
+    // and read the unit totals
+    let quantity = this._subscriptionData.checkoutContext.quantity_min;
+    this.paddle().then(paddle => paddle.PricePreview({
+      items: [yearlyPriceId, monthlyPriceId].map(priceId => ({ priceId: priceId, quantity: quantity }))
+    })).then(result => {
+      this.onLoadPriceSucceeded(result.data, yearlyPriceId, monthlyPriceId);
       continueHandler();
-    }).fail(() => {
+    }).catch(() => {
       this.onLoadFailed('Loading price failed.');
     });
   }
 
-  onLoadPriceSucceeded(data, yearlyPlanId, monthlyPlanId) {
-    let products = data.response.products;
-    let yearlyProduct = products.find(p => p.product_id == yearlyPlanId);
-    let monthlyProduct = products.find(p => p.product_id == monthlyPlanId);
-    let yearlyPrice = yearlyProduct.subscription.price;
-    let monthlyPrice = monthlyProduct.subscription.price;
-    let currency = yearlyProduct.currency;
+  onLoadPriceSucceeded(data, yearlyPriceId, monthlyPriceId) {
+    let currency = data.currencyCode;
+    let unitPrice = priceId => {
+      let unitTotals = data.details.lineItems.find(item => item.price.id == priceId).unitTotals;
+      return { net: parsePaddleAmount(unitTotals.subtotal, currency), gross: parsePaddleAmount(unitTotals.total, currency) };
+    };
+    let yearlyPrice = unitPrice(yearlyPriceId);
+    let monthlyPrice = unitPrice(monthlyPriceId);
     this._subscriptionData.yearlyPlanPrice = this.calculateYearlyPlanPrice(yearlyPrice, currency);
     this._subscriptionData.monthlyPlanPrice = {
       netAmount: monthlyPrice.net,
@@ -361,13 +400,13 @@ class HubSubscription {
     };
   }
 
-  selectedPlanId() {
+  selectedPriceId() {
     let isManaged = this._subscriptionData.terms.managed;
     let isMonthly = this._subscriptionData.billingInterval === 'monthly';
     if (isManaged) {
-      return isMonthly ? PADDLE_HUB_MANAGED_MONTHLY_PLAN_ID : PADDLE_HUB_MANAGED_YEARLY_PLAN_ID;
+      return isMonthly ? PADDLE_HUB_MANAGED_MONTHLY_PRICE_ID : PADDLE_HUB_MANAGED_YEARLY_PRICE_ID;
     } else {
-      return isMonthly ? PADDLE_HUB_SELF_HOSTED_MONTHLY_PLAN_ID : PADDLE_HUB_SELF_HOSTED_YEARLY_PLAN_ID;
+      return isMonthly ? PADDLE_HUB_SELF_HOSTED_MONTHLY_PRICE_ID : PADDLE_HUB_SELF_HOSTED_YEARLY_PRICE_ID;
     }
   }
 
@@ -379,25 +418,25 @@ class HubSubscription {
 
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
-    this.customCheckout(this.selectedPlanId(), locale);
+    this.customCheckout(this.selectedPriceId(), locale);
     // refresh the card captcha for a potential retry; it is the only altcha element rendered
     // while the card method is selected
     this._form.querySelector('altcha-widget')?.reset();
   }
 
-  customCheckout(productId, locale) {
+  customCheckout(priceId, locale) {
     $.ajax({
       url: CARD_CHECKOUT_URL,
       type: 'POST',
       data: {
         captcha: this._subscriptionData.cardCaptcha,
         hub_id: this._subscriptionData.hubId,
-        product_id: productId,
+        price_id: priceId,
         quantity: this._subscriptionData.quantity,
         session: this._subscriptionData.session
       }
     }).done(data => {
-      this.openPaddleCheckout(data.pay_link, locale);
+      this.openPaddleCheckout(data.transaction_id, locale);
     }).fail(xhr => {
       this.onPostFailed(this.cardCheckoutError(xhr.status));
     });
@@ -410,31 +449,12 @@ class HubSubscription {
     return 'Checkout failed.';
   }
 
-  openPaddleCheckout(payLink, locale) {
-    this._paddle.then(paddle => {
+  openPaddleCheckout(transactionId, locale) {
+    this.paddle().then(paddle => {
       paddle.Checkout.open({
-        override: payLink,
-        email: this._subscriptionData.email,
-        disableLogout: true,
-        locale: locale,
-        passthrough: JSON.stringify({ hub_id: this._subscriptionData.hubId, session: this._subscriptionData.session }),
-        successCallback: data => this.getPaddleOrderDetails(data.checkout.id),
-        closeCallback: () => {
-          this._subscriptionData.inProgress = false;
-        }
-      });
-    });
-  }
-
-  getPaddleOrderDetails(checkoutId) {
-    this._paddle.then(paddle => {
-      paddle.Order.details(checkoutId, data => {
-        let subscriptionId = data.order.subscription_id;
-        if (subscriptionId) {
-          this.onCheckoutSucceeded();
-        } else {
-          this._subscriptionData.errorMessage = 'Retrieving subscription failed. Please check your emails instead.';
-        }
+        settings: { locale: locale, allowLogout: false },
+        transactionId: transactionId,
+        customer: { email: this._subscriptionData.email }
       });
     });
   }
@@ -543,7 +563,8 @@ class HubSubscription {
         address_street: details.address_street ?? '',
         address_postal_code: details.address_postal_code ?? '',
         address_city: details.address_city ?? '',
-        address_country: details.address_country ?? ''
+        address_country: details.address_country ?? '',
+        invoice_email: this._subscriptionData.invoice.invoice_email
       };
     }
     this._subscriptionData.errorMessage = '';
@@ -616,7 +637,8 @@ class HubSubscription {
         address_street: invoice.address_street,
         address_postal_code: invoice.address_postal_code,
         address_city: invoice.address_city,
-        address_country: invoice.address_country
+        address_country: invoice.address_country,
+        invoice_email: invoice.invoice_email
       }
     }).done(_ => {
       this.onCheckoutSucceeded();
@@ -637,13 +659,13 @@ class HubSubscription {
     return 'Creating subscription failed.';
   }
 
-  onCheckoutSucceeded() {
+  onCheckoutSucceeded(licenseAttempts = 1) {
     this._subscriptionData.state = 'CHECKOUT_SUCCESS';
     this._subscriptionData.invoiceCheckoutModal.open = false;
     this._subscriptionData.errorMessage = '';
     this._subscriptionData.inProgress = false;
     this._subscriptionData.shouldTransferToHub = !!this._subscriptionData.returnUrl;
-    this.refreshToken();
+    this.refreshToken(licenseAttempts);
   }
 
   onPostFailed(error) {
@@ -655,23 +677,47 @@ class HubSubscription {
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
     this._subscriptionData.shouldTransferToHub = false;
+    let isPaddleBilling = this._subscriptionData.details.processor === 'PADDLE';
+    // Paddle Billing links to its customer portal, whose tab must open within the click for popup blockers to allow it
+    let portal = isPaddleBilling ? window.open('', '_blank') : null;
     $.ajax({
       url: `${MANAGE_SUBSCRIPTION_BASE_URL}/${this._subscriptionData.hubId}/payment-method`,
       type: 'GET',
       headers: this.authHeaders()
     }).done(data => {
-      this._paddle.then(paddle => {
-        paddle.Checkout.open({
-          override: data.url,
-          locale: locale,
-          successCallback: _ => this.loadManageSubscription(),
-          closeCallback: () => {
-            this._subscriptionData.inProgress = false;
-          }
-        });
-      });
+      if (isPaddleBilling) {
+        this.openCustomerPortal(portal, data.url);
+      } else {
+        this.openPaymentMethodCheckout(data.url, locale);
+      }
     }).fail(xhr => {
+      portal?.close();
       this.onPutFailed(xhr.status, 'Updating payment method failed.');
+    });
+  }
+
+  openCustomerPortal(portal, url) {
+    if (portal) {
+      portal.opener = null;
+      portal.location.href = url;
+    } else {
+      location.href = url;
+    }
+    this._subscriptionData.inProgress = false;
+  }
+
+  openPaymentMethodCheckout(url, locale) {
+    this.paddleClassic().then(paddle => {
+      paddle.Checkout.open({
+        override: url,
+        locale: locale,
+        successCallback: _ => this.loadManageSubscription(),
+        closeCallback: () => {
+          this._subscriptionData.inProgress = false;
+        }
+      });
+    }, () => {
+      this.onPostFailed('Updating payment method failed.');
     });
   }
 
@@ -713,6 +759,7 @@ class HubSubscription {
 
   openChangeSeatsModal() {
     this._subscriptionData.quantity = this._subscriptionData.details.seats;
+    this._subscriptionData.changeSeatsModal.quoted = false;
     this._subscriptionData.changeSeatsModal.nextPayment = null;
     this._subscriptionData.changeSeatsModal.invoicePreview = null;
     this._subscriptionData.changeSeatsModal.confirmation = false;
@@ -726,9 +773,7 @@ class HubSubscription {
     }
 
     this._subscriptionData.changeSeatsModal.confirmation = true;
-    if (this._subscriptionData.details.processor == 'PADDLE_CLASSIC' || this._subscriptionData.details.processor == 'ESPOCRM') {
-      this.previewChangeQuantity();
-    }
+    this.previewChangeQuantity();
   }
 
   previewChangeQuantity() {
@@ -742,6 +787,7 @@ class HubSubscription {
         quantity: this._subscriptionData.quantity
       }
     }).done(data => {
+      this._subscriptionData.changeSeatsModal.quoted = true;
       this._subscriptionData.changeSeatsModal.nextPayment = data.next_payment;
       this._subscriptionData.changeSeatsModal.invoicePreview = data.prorated_amount != null ? data : null;
       this._subscriptionData.errorMessage = '';
@@ -778,7 +824,7 @@ class HubSubscription {
     this._subscriptionData.inProgress = false;
   }
 
-  refreshToken() {
+  refreshToken(attempts = 1) {
     this._subscriptionData.needsTokenRefresh = true;
     this._subscriptionData.inProgress = true;
     this._subscriptionData.errorMessage = '';
@@ -798,8 +844,10 @@ class HubSubscription {
         this.transferTokenToHub();
       }
     }).fail(xhr => {
-      // Expected for a card checkout until Paddle's payment webhook links the session to the new
-      // billing; the license block then offers a retry.
+      if (xhr.status === 404 && attempts > 1) {
+        setTimeout(() => this.refreshToken(attempts - 1), LICENSE_POLL_DELAY_MS);
+        return;
+      }
       this._subscriptionData.errorMessage = 'Refreshing license failed.';
       this._subscriptionData.needsTokenRefresh = false;
       this._subscriptionData.inProgress = false;
