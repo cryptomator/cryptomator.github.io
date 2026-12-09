@@ -34,7 +34,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container pt-12 pb-24">
-    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, oldLicense: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
+    <form x-data="{subscriptionData: {state: 'MISSING_PARAMS', captcha: null, cardCaptcha: null, invoiceCaptcha: null, session: null, tokenTransfer: null, hubId: null, returnUrl: null, oldLicense: null, terms: null, billingInterval: 'yearly', savingsPercent: null, errorMessage: '', inProgress: false, restartModal: {open: false}, invoiceCheckoutModal: {open: false}, changeSeatsModal: {open: false, confirmation: false, quoted: false, nextPayment: null, invoicePreview: null}, token: null, details: null, quantity: 5, email: '', needsEmail: false, lookupDone: false, redactedEmail: null, paymentMethod: 'card', invoicePrice: null, invoicePriceLoading: false, invoicePriceError: false, checkoutContext: null, invoice: {account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: ''}, needsTokenRefresh: false, shouldTransferToHub: false}, acceptTerms: false, hubSubscription: null, captchaState: null}" x-init="hubSubscription = new HubSubscription($refs.form, subscriptionData, new URLSearchParams(location.search))" x-ref="form" @submit.prevent={`if (subscriptionData.state === 'NEW_CUSTOMER' && subscriptionData.paymentMethod === 'card') { hubSubscription.checkout('${lang}'); } else if (subscriptionData.state === 'CREATE_SESSION') { hubSubscription.createSession(); $refs.captcha.reset(); }`}>
       <template x-if="subscriptionData.state == 'MISSING_PARAMS'">
         <div class="text-center max-w-xl mx-auto">
           <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">
@@ -176,8 +176,12 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                   {t(lang, 'hub_billing_manage_status_trialing')}
                   <i class="fa-solid fa-check text-primary"></i>
                 </p>
-                <p x-show="subscriptionData.details.status == 'PAUSED'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+                <p x-show="subscriptionData.details.status == 'PAUSED' && !subscriptionData.details.pauseScheduled" class="font-bold text-2xl md:text-3xl lg:text-4xl">
                   {t(lang, 'hub_billing_manage_status_paused')}
+                  <i class="fa-solid fa-pause text-yellow-500"></i>
+                </p>
+                <p x-show="subscriptionData.details.pauseScheduled" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+                  {t(lang, 'hub_billing_manage_status_pause_scheduled')}
                   <i class="fa-solid fa-pause text-yellow-500"></i>
                 </p>
                 <p x-show="subscriptionData.details.status == 'CANCELLED'" class="text-red-600 font-bold text-2xl md:text-3xl lg:text-4xl">
@@ -210,8 +214,11 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                 <template x-if="subscriptionData.details.current_period_end">
                   <div>
                     <p x-text={`new Date(subscriptionData.details.current_period_end).toLocaleDateString('${lang}')`} class="font-bold text-2xl md:text-3xl lg:text-4xl"></p>
-                    <p class="text-xs text-gray-600 mt-1">
+                    <p x-show="!subscriptionData.details.pauseScheduled" class="text-xs text-gray-600 mt-1">
                       {t(lang, 'hub_billing_manage_next_payment_date_description')}
+                    </p>
+                    <p x-show="subscriptionData.details.pauseScheduled" class="text-xs text-gray-600 mt-1">
+                      {t(lang, 'hub_billing_manage_next_payment_pause_date_description')}
                     </p>
                   </div>
                 </template>
@@ -221,15 +228,22 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                     <p class="text-xs text-gray-600 mt-1">{t(lang, 'hub_billing_manage_next_payment_date_description')}</p>
                   </div>
                 </template>
-                <p x-show="subscriptionData.details.processor == 'PADDLE_CLASSIC'" class="mt-2">
+                <p x-show="subscriptionData.details.processor != 'ESPOCRM'" class="mt-2">
                   <button type="button" x-show="subscriptionData.details.status == 'ACTIVE' || subscriptionData.details.status == 'TRIAL'" :disabled="subscriptionData.inProgress" @click.prevent="hubSubscription.pause()" class="text-xs text-btn text-hub">
                     <i class="fa-solid fa-pause"></i>
                     {t(lang, 'hub_billing_manage_next_payment_pause_action')}
                   </button>
-                  <button type="button" x-show="subscriptionData.details.status == 'PAUSED'" :disabled="subscriptionData.inProgress" @click.prevent="hubSubscription.askForRestartConfirmation()" class="text-xs text-btn text-hub">
+                  <button type="button" x-show="subscriptionData.details.status == 'PAUSED' && (subscriptionData.details.processor == 'PADDLE_CLASSIC' || subscriptionData.details.pauseScheduled)" :disabled="subscriptionData.inProgress" @click.prevent="hubSubscription.askForRestartConfirmation()" class="text-xs text-btn text-hub">
                     <i class="fa-solid fa-play"></i>
                     {t(lang, 'hub_billing_manage_next_payment_restart_action')}
                   </button>
+                </p>
+                <p x-show="subscriptionData.details.processor == 'PADDLE' && subscriptionData.details.status == 'PAUSED' && !subscriptionData.details.pauseScheduled" class="mt-2 text-xs text-gray-600">
+                  {t(lang, 'hub_billing_manage_next_payment_paused_description')}
+                  <a href="mailto:hub@cryptomator.org" class="text-link-hub">
+                    <i class="fa-solid fa-envelope"></i>
+                    {t(lang, 'hub_contact_us_button')}
+                  </a>
                 </p>
               </dd>
             </div>
@@ -238,13 +252,13 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                 {t(lang, 'hub_billing_manage_payment_info_title')}
               </dt>
               <dd>
-                <p x-show="subscriptionData.details.processor == 'PADDLE_CLASSIC'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+                <p x-show="subscriptionData.details.processor != 'ESPOCRM'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
                   {t(lang, 'hub_billing_manage_payment_info_card')}
                 </p>
                 <p x-show="subscriptionData.details.processor == 'ESPOCRM'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
                   {t(lang, 'hub_billing_manage_payment_info_invoice')}
                 </p>
-                <p x-show="subscriptionData.details.processor == 'PADDLE_CLASSIC'" class="mt-2">
+                <p x-show="subscriptionData.details.processor != 'ESPOCRM'" class="mt-2">
                   <button type="button" :disabled="subscriptionData.inProgress || subscriptionData.details.status == 'CANCELLED'" @click.prevent={`hubSubscription.updatePaymentMethod('${lang}')`} class="text-xs text-btn text-hub">
                     <i class="fa-solid fa-external-link"></i>
                     {t(lang, 'hub_billing_manage_payment_info_update_action')}
@@ -274,9 +288,13 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                         <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4" id="restart-modal-title">
                           {t(lang, 'hub_billing_manage_restart_subscription_title')}
                         </h3>
-                        <p class="font-p mb-4">
+                        <p x-show="!subscriptionData.details.pauseScheduled" class="font-p mb-4">
                           <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
                           {t(lang, 'hub_billing_manage_restart_subscription_warning')}
+                        </p>
+                        <p x-show="subscriptionData.details.pauseScheduled" class="font-p mb-4">
+                          <i class="fa-solid fa-info-circle text-hub"></i>
+                          {t(lang, 'hub_billing_manage_restart_subscription_scheduled_pause_description')}
                         </p>
                       </div>
                     </div>
@@ -330,13 +348,13 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                             {t(lang, 'hub_billing_manage_change_quantity_confirmation_new_amount_description')}: <span x-text="subscriptionData.quantity"></span>
                           </p>
                           <div x-show="subscriptionData.quantity > subscriptionData.details.seats">
-                            <template x-if="subscriptionData.details.processor == 'PADDLE_CLASSIC'">
+                            <template x-if="subscriptionData.details.processor != 'ESPOCRM'">
                               <div>
                                 <p class="font-p mb-4">
                                   <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
                                   {t(lang, 'hub_billing_manage_change_quantity_confirmation_increase_warning')}
                                 </p>
-                                <p class="font-p mb-4">
+                                <p x-show="!subscriptionData.details.pauseScheduled" class="font-p mb-4">
                                   <i class="fa-solid fa-calendar text-hub"></i>
                                   {t(lang, 'hub_billing_manage_next_payment_date_description')}: <span x-text={`subscriptionData.changeSeatsModal.nextPayment ? new Date(subscriptionData.changeSeatsModal.nextPayment.date).toLocaleDateString('${lang}') : '…'`}></span>
                                 </p>
@@ -348,7 +366,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                             </p>
                           </div>
                           <div x-show="subscriptionData.quantity < subscriptionData.details.seats">
-                            <p x-show="subscriptionData.details.processor == 'PADDLE_CLASSIC'" class="font-p mb-4">
+                            <p x-show="subscriptionData.details.processor != 'ESPOCRM'" class="font-p mb-4">
                               <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
                               {t(lang, 'hub_billing_manage_change_quantity_confirmation_decrease_warning')}
                             </p>
@@ -357,6 +375,10 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                               {t(lang, 'hub_billing_manage_change_quantity_confirmation_decrease_warning_invoice')}
                             </p>
                           </div>
+                          <p x-show="subscriptionData.details.pauseScheduled" class="font-p mb-4">
+                            <i class="fa-solid fa-pause text-yellow-500"></i>
+                            {t(lang, 'hub_billing_manage_change_quantity_confirmation_pause_scheduled')}
+                          </p>
                           {/* jsonify keeps a translated apostrophe from terminating the JS string literal */}
                           <template x-if="subscriptionData.details.processor == 'ESPOCRM' && subscriptionData.changeSeatsModal.invoicePreview">
                             <div>
@@ -388,8 +410,8 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                       <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                       {t(lang, 'hub_billing_manage_modal_continue')}
                     </button>
-                    {/* Paddle Classic fills nextPayment and EspoCRM fills invoicePreview, so a quote arrived when either is set. The customer must not commit a change whose price the page cannot show. */}
-                    <button x-show="subscriptionData.changeSeatsModal.confirmation" :disabled="subscriptionData.inProgress || !(subscriptionData.changeSeatsModal.invoicePreview || subscriptionData.changeSeatsModal.nextPayment)" @click.prevent="hubSubscription.changeQuantity()" type="button" class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0">
+                    {/* Paddle fills nextPayment and EspoCRM fills invoicePreview, so a quote arrived when either is set; a scheduled Paddle Billing pause leaves no next payment to quote. The customer must not commit a change whose price the page cannot show. */}
+                    <button x-show="subscriptionData.changeSeatsModal.confirmation" :disabled="subscriptionData.inProgress || !(subscriptionData.changeSeatsModal.invoicePreview || subscriptionData.changeSeatsModal.nextPayment || (subscriptionData.details.pauseScheduled && subscriptionData.changeSeatsModal.quoted))" @click.prevent="hubSubscription.changeQuantity()" type="button" class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0">
                       <i :class="{'fa-check': !subscriptionData.inProgress, 'fa-spinner fa-spin': subscriptionData.inProgress}" class="fa-solid" aria-hidden="true"></i>
                       {t(lang, 'hub_billing_manage_modal_confirm')}
                     </button>
@@ -703,7 +725,7 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
                       </p>
                       <p x-show="subscriptionData.terms?.managed" class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_hub_managed_terms_and_privacy')} /></p>
                       <p x-show="!subscriptionData.terms?.managed" class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_hub_self_hosted_terms_and_privacy')} /></p>
-                      <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/billing/paddle-classic/checkout/challenge`} captchaPayload="subscriptionData.cardCaptcha" captchaState="captchaState" ref="cardCaptcha" />
+                      <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/billing/paddle/checkout/challenge`} captchaPayload="subscriptionData.cardCaptcha" captchaState="captchaState" ref="cardCaptcha" />
                       <button :disabled="subscriptionData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-hub w-full" :class="!(subscriptionData.oldLicense && !subscriptionData.terms?.managed) && 'lg:w-1/2'">
                         <i :class="{'fa-shopping-cart': !subscriptionData.inProgress, 'fa-check': !subscriptionData.inProgress, 'fa-spinner fa-spin': subscriptionData.inProgress}" class="fa-solid" aria-hidden="true"></i>
                         {t(lang, 'hub_billing_checkout_standard_submit')}
@@ -810,12 +832,14 @@ const inclVat = `<span x-show="subscriptionData.changeSeatsModal.invoicePreview.
             {t(lang, 'hub_billing_checkout_success_invoice_description')}
           </p>
           <HubLicenseBlock lang={lang} />
-          <template x-if="!subscriptionData.oldLicense">
-            <p class="font-p mb-4">
-              <i class="fa-solid fa-info-circle"></i>
-              {t(lang, 'hub_billing_checkout_success_relicense_description')}
-            </p>
-          </template>
+          <p x-show="subscriptionData.paymentMethod == 'card' && !subscriptionData.token && !subscriptionData.needsTokenRefresh" class="font-p mt-4 mb-4">
+            <i class="fa-solid fa-info-circle"></i>
+            {t(lang, 'hub_billing_checkout_success_license_delayed_description')}
+            <a href="mailto:hub@cryptomator.org" class="text-link-hub">
+              <i class="fa-solid fa-envelope"></i>
+              {t(lang, 'hub_contact_us_button')}
+            </a>
+          </p>
           <p :class="{'hidden': !subscriptionData.errorMessage}" class="text-sm text-red-600 mt-2" x-text="subscriptionData.errorMessage"></p>
         </div>
       </template>
