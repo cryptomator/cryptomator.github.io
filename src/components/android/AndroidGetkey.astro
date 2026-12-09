@@ -1,8 +1,9 @@
 ---
-import Captcha from '@/components/altcha/Captcha.astro';
-import Checkbox from '@/components/Checkbox.astro';
+import workerUrl from 'altcha/worker?url';
+import AndroidGetkey from '@/islands/checkout/AndroidGetkey.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import type { Lang } from '@/lib/content';
-import { t } from '@/lib/i18n';
+import { messages, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { params } from '@/lib/params';
 
@@ -11,48 +12,10 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const config = { paddleToken: params.paddleToken, paddleSandbox: params.paddleEnableSandbox, priceId: params.paddleAndroidPriceId, salePriceId: params.paddleAndroidSalePriceId };
+const m = messages(lang, [
+  'accept_newsletter_optional', 'accept_terms_and_privacy', 'android_getkey_checkout', 'android_getkey_email', 'android_getkey_email_confirm', 'android_getkey_email_confirm_placeholder', 'android_getkey_email_placeholder',
+  'android_getkey_instruction', 'android_getkey_price', 'android_getkey_success_description', 'android_getkey_title',
+]);
 ---
-<div x-data="{checkoutData: {price: null, discountedPrice: null, email: '', emailConfirm: '', errorMessage: '', success: false, inProgress: false, acceptNewsletter: false, captcha: null}, acceptTerms: false, androidLicense: null, captchaState: null}" x-init="androidLicense = new AndroidLicense($refs.form, checkoutData); androidLicense.loadPrice()" class="white-box">
-  <div class="px-4 py-2 border-b border-primary text-center">
-    <h3 class="font-h3 text-lg">{t(lang, 'android_getkey_title')}</h3>
-  </div>
-
-  <form x-show="!checkoutData.success" x-ref="form" class="px-4 py-8" @submit.prevent={`checkoutData.acceptNewsletter && subscribeToNewsletter(checkoutData.email, 'cryptomator', checkoutData.captcha); androidLicense.checkout('${lang}'); $refs.captcha.reset()`}>
-    <div class="mb-4">
-      <label class="label-uppercase mb-2">
-        {t(lang, 'android_getkey_price')}
-        <span x-show="checkoutData.price" x-cloak>
-          (in <span x-text="checkoutData.price ? checkoutData.price.currencyCode : ''"></span>)
-        </span>
-      </label>
-      <div class="relative input-box flex items-center gap-2 w-full lg:w-1/2">
-        <span x-show="checkoutData.discountedPrice && checkoutData.price" x-text="checkoutData.price ? checkoutData.price.formattedAmount : '…'" class="text-gray-500 line-through decoration-red-600" x-cloak></span>
-        <span x-text="checkoutData.discountedPrice ? checkoutData.discountedPrice.formattedAmount : checkoutData.price ? checkoutData.price.formattedAmount : '…'">…</span>
-        <span x-show="checkoutData.discountedPrice && checkoutData.price" class="absolute top-0 left-0 -translate-2 -rotate-5 px-1 rounded-xs text-xs text-white bg-red-600 z-10" x-cloak>-<span x-text="checkoutData.discountedPrice && checkoutData.price && checkoutData.price.amount > 0 ? ((1 - checkoutData.discountedPrice.amount / checkoutData.price.amount) * 100).toFixed(0) : '0'"></span>%</span>
-      </div>
-    </div>
-    <div class="mb-4">
-      <label class="label-uppercase mb-2">{t(lang, 'android_getkey_email')}</label>
-      <input x-model="checkoutData.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="input-box w-full" placeholder={t(lang, 'android_getkey_email_placeholder')} required/>
-    </div>
-    <div class="mb-4">
-      <label class="label-uppercase mb-2">{t(lang, 'android_getkey_email_confirm')}</label>
-      <input x-model="checkoutData.emailConfirm" x-ref="emailConfirm" @blur="$refs.emailConfirm.classList.add('show-invalid')" type="email" class="input-box w-full" placeholder={t(lang, 'android_getkey_email_confirm_placeholder')} required/>
-    </div>
-    <div class="text-center mt-8">
-      <p class="font-p mb-4">{t(lang, 'android_getkey_instruction')}</p>
-      <p class="font-p mb-2"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_terms_and_privacy')} /></p>
-      <p class="font-p mb-4"><Checkbox alpineVariable="checkoutData.acceptNewsletter" label={t(lang, 'accept_newsletter_optional')} /></p>
-      <button :disabled="checkoutData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="android-getkey-checkout">
-        <i x-show="!checkoutData.inProgress" class="fa-solid fa-shopping-cart" aria-hidden="true"></i><i x-show="checkoutData.inProgress" class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> {t(lang, 'android_getkey_checkout')}
-      </button>
-      <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/connect/newsletter/challenge`} captchaPayload="checkoutData.captcha" captchaState="captchaState" />
-      <p :class="{'hidden': !checkoutData.errorMessage}" class="text-sm text-red-600 mt-2" x-text="checkoutData.errorMessage"></p>
-    </div>
-  </form>
-
-  <div x-show="checkoutData.success" x-cloak class="px-4 py-8">
-    <h3 class="font-h3 mb-4" set:html={`${emojify(':+1:')} ${t(lang, 'android_getkey_success_title')}`}></h3>
-    <p class="font-p" set:html={t(lang, 'android_getkey_success_description')}></p>
-  </div>
-</div>
+<AndroidGetkey client:load lang={lang} apiBaseUrl={params.apiBaseUrl} config={config} m={m} successTitle={`${emojify(':+1:')} ${t(lang, 'android_getkey_success_title')}`} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl} />

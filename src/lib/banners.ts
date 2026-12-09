@@ -30,10 +30,10 @@ const tokens = (classes: string) => classes.split(' ');
 const without = (classes: string, removed: string) => tokens(classes).filter((token) => !tokens(removed).includes(token)).join(' ');
 
 /**
- * The class attributes that give an element the top padding clearing the fixed nav and the
- * active banners. The webinar strip hides itself client-side; when it is the only strip, the
- * padding assumes the strip, and an Alpine `:class` swaps in the no-strip padding once the
- * banner reports none. Only the differing tokens enter that object, so a shared token stays.
+ * The attributes that give an element the top padding clearing the fixed nav and the active
+ * banners. The webinar strip hides itself client-side; when it is the only strip, the padding
+ * assumes the strip, and the site script swaps the expanded tokens for the collapsed ones once
+ * the banner reports none. Only the differing tokens are swapped, so a shared token stays.
  */
 export function bannerPadding(banners: Banners, { classes, base, thinStrip = 'pt-28 md:pt-28', anniversary = 'pt-40 md:pt-32', both = 'pt-40 md:pt-40' }: PaddingOptions): Record<string, string> {
   const thinStripShown = banners.webinar || banners.sale;
@@ -48,7 +48,8 @@ export function bannerPadding(banners: Banners, { classes, base, thinStrip = 'pt
   const attributes: Record<string, string> = { class: `${classes} ${padding}` };
   if (banners.webinar && !banners.sale) {
     const paddingNoStrip = banners.anniversary ? anniversary : base;
-    attributes[':class'] = `{ '${without(paddingNoStrip, padding)}': webinar.state === 'none', '${without(padding, paddingNoStrip)}': webinar.state !== 'none' }`;
+    attributes['data-banner-padding-collapsed'] = without(paddingNoStrip, padding);
+    attributes['data-banner-padding-expanded'] = without(padding, paddingNoStrip);
   }
   return attributes;
 }

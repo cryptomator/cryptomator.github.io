@@ -1,14 +1,15 @@
 ---
+import workerUrl from 'altcha/worker?url';
+import WithdrawalForm from '@/islands/forms/WithdrawalForm.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
-import Captcha from '@/components/altcha/Captcha.astro';
 import OtherContactLinks from '@/components/OtherContactLinks.astro';
 import type { Entry } from '@/lib/content';
-import { t } from '@/lib/i18n';
+import { messages } from '@/lib/i18n';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
-import apiFormUrl from '@/scripts/apiform.js?url';
 
 interface Props {
   entry: Entry;
@@ -17,102 +18,22 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
+const m = messages(lang, [
+  'withdrawal_email', 'withdrawal_name', 'withdrawal_po_number', 'withdrawal_po_number_placeholder', 'withdrawal_product', 'withdrawal_product_placeholder', 'withdrawal_reason', 'withdrawal_reason_placeholder',
+  'withdrawal_submit', 'withdrawal_success_message', 'withdrawal_success_title',
+]);
 ---
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
-  <section x-data="{feedbackData: {success: false, inProgress: false, errorMessage: ''}, submitData: {name: '', email: '', po_number: '', product: '', reason: '', captcha: null}, apiForm: null, captchaState: null}" x-init="apiForm = new ApiForm($refs.form, feedbackData, submitData, API_BASE_URL + '/connect/contact/withdrawal')" class="container py-12">
+  <section class="container py-12">
     <header class="mb-6">
       <h1 class="font-h1 mb-8">{page.title}</h1>
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <form x-ref="form" @submit.prevent="apiForm.request(); $refs.captcha.reset()">
-      <div x-show="!feedbackData.success" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-        {/* Left Side - Withdrawal Form */}
-        <section class="white-box md:col-span-2">
-          <div class="px-4 py-5 md:p-6">
-            <div class="grid grid-cols-2 gap-6">
-              {/* Name */}
-              <div class="col-span-2">
-                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
-                  {t(lang, 'withdrawal_name')} <span class="text-red-500" aria-label="required">*</span>
-                </label>
-                <input type="text" id="name" name="name" x-model="submitData.name" class="block input-box w-full" maxlength="100" required aria-required="true" @blur="$el.classList.add('show-invalid')">
-              </div>
-
-              {/* Email */}
-              <div class="col-span-2">
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                  {t(lang, 'withdrawal_email')} <span class="text-red-500" aria-label="required">*</span>
-                </label>
-                <input type="email" id="email" name="email" x-model="submitData.email" class="block input-box w-full" required aria-required="true" @blur="$el.classList.add('show-invalid')">
-              </div>
-
-              {/* Order Number */}
-              <div class="col-span-2">
-                <label for="po_number" class="block text-sm font-medium text-gray-700 mb-2">
-                  {t(lang, 'withdrawal_po_number')} <span class="text-red-500" aria-label="required">*</span>
-                </label>
-                <input type="text" id="po_number" name="po_number" x-model="submitData.po_number" class="block input-box w-full" maxlength="100" required aria-required="true" placeholder={t(lang, 'withdrawal_po_number_placeholder')} @blur="$el.classList.add('show-invalid')">
-              </div>
-
-              {/* Product */}
-              <div class="col-span-2">
-                <label for="product" class="block text-sm font-medium text-gray-700 mb-2">
-                  {t(lang, 'withdrawal_product')} <span class="text-red-500" aria-label="required">*</span>
-                </label>
-                <select id="product" name="product" x-model="submitData.product" class="block input-box w-full" required aria-required="true" @blur="$el.classList.add('show-invalid')">
-                  <option value="">{t(lang, 'withdrawal_product_placeholder')}</option>
-                  <option value="DESKTOP">Cryptomator Desktop</option>
-                  <option value="ANDROID">Cryptomator Android</option>
-                  <option value="IOS">Cryptomator iOS</option>
-                  <option value="HUB">Cryptomator Hub</option>
-                </select>
-              </div>
-
-              {/* Reason (optional) */}
-              <div class="col-span-2">
-                <label for="reason" class="block text-sm font-medium text-gray-700 mb-2">
-                  {t(lang, 'withdrawal_reason')}
-                </label>
-                <textarea id="reason" name="reason" x-model="submitData.reason" rows="4" class="block input-box w-full" maxlength="2000" placeholder={t(lang, 'withdrawal_reason_placeholder')}></textarea>
-              </div>
-
-              <div class="col-span-2">
-                <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
-                <button :disabled="feedbackData.inProgress || captchaState == 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="withdrawal-form" x-cloak>
-                  <i :class="{'fa-paper-plane': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
-                  {t(lang, 'withdrawal_submit')}
-                </button>
-                <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/connect/contact/challenge`} captchaPayload="submitData.captcha" captchaState="captchaState" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Right Side - Sidebar */}
-        <aside class="white-box md:col-span-1">
-          <div class="px-4 py-5 md:p-6">
-            <OtherContactLinks lang={lang} />
-          </div>
-        </aside>
-      </div>
-
-      <section x-show="feedbackData.success" class="white-box" x-cloak>
-        <div class="flex flex-col items-center justify-center gap-4 text-center md:min-h-110 px-4 py-5 md:p-6">
-          <i class="fa-solid fa-check-circle text-7xl text-secondary"></i>
-          <h3 class="font-h3">
-            {t(lang, 'withdrawal_success_title')}
-          </h3>
-          <p class="font-p">
-            {t(lang, 'withdrawal_success_message')}
-          </p>
-        </div>
-      </section>
-    </form>
+    <WithdrawalForm client:load apiBaseUrl={params.apiBaseUrl} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl}>
+      <OtherContactLinks slot="sidebar" lang={lang} />
+    </WithdrawalForm>
   </section>
-  <Fragment slot="script">
-    <script is:inline type="text/javascript" src={apiFormUrl} defer></script>
-    <AltchaScripts />
-  </Fragment>
+  <AltchaScripts slot="script" />
 </BaseLayout>

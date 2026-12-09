@@ -847,7 +847,7 @@
   translation: "Register your Cryptomator Hub instance for a free Community Edition license."
 
 - id: hub_ce_registration_steps_title
-  translation: "Step <span x-text=\"feedbackData.currentStep + 1\"></span> of <span x-text=\"steps.length\"></span>"
+  translation: "Step {step} of {total}"
 - id: hub_ce_registration_steps_next
   translation: "Next"
 
@@ -863,7 +863,7 @@
 - id: hub_ce_registration_step_2_confirmation_title
   translation: "Please confirm your email address"
 - id: hub_ce_registration_step_2_instructions
-  translation: "We are going to send a confirmation email to <span x-text=\"submitData.email\"></span>"
+  translation: "We are going to send a confirmation email to {email}"
 - id: hub_ce_registration_step_2_check_email
   translation: "Please check your e-mails."
 
@@ -880,7 +880,7 @@
   translation: "Request access to a managed instance of Cryptomator Hub and get your team on board with client-side encryption for your cloud storage."
 
 - id: hub_managed_steps_title
-  translation: "Step <span x-text=\"feedbackData.currentStep + 1\"></span> of <span x-text=\"steps.length\"></span>"
+  translation: "Step {step} of {total}"
 - id: hub_managed_steps_next
   translation: "Next"
 
@@ -1297,7 +1297,7 @@
 
 # Altcha
 - id: altcha_label
-  translation: "I\\'m not a bot"
+  translation: "I'm not a bot"
 - id: altcha_error
   translation: "Verification failed. Try again later."
 - id: altcha_expired

@@ -20,46 +20,38 @@ import { params } from '@/lib/params';
     <div class="px-4 py-2 border-b border-primary">
       <h3 class="font-h3 text-lg">AppImage</h3>
     </div>
-    <div class="p-4" x-data="{ linuxArch: 'unknown' }" x-init="linuxArch = detectLinuxArchitecture()">
+    <div class="p-4" data-arch-detect="linux">
       <p class="font-p text-sm mb-4">See <a class="text-link" href="https://www.oracle.com/java/technologies/javase/products-doc-jdk21certconfig.html" target="_blank" rel="noopener">System Requirements</a></p>
 
       {/* x86_64: Primary when detected or unknown */}
-      <template x-if="linuxArch === 'x86_64' || linuxArch === 'unknown'">
-        <div>
-          <a itemprop="downloadUrl" href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux">
-            <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span x-show="linuxArch === 'unknown'" class="text-xs"> (x86_64)</span>
-          </a>
-        </div>
-      </template>
+      <div data-arch-show="x86_64 unknown">
+        <a itemprop="downloadUrl" href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux">
+          <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span data-arch-show="unknown" class="text-xs"> (x86_64)</span>
+        </a>
+      </div>
 
       {/* AArch64: Primary when detected or unknown */}
-      <template x-if="linuxArch === 'aarch64' || linuxArch === 'unknown'">
-        <div>
-          <a itemprop="downloadUrl" href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
-            <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span x-show="linuxArch === 'unknown'" class="text-xs"> (AArch64)</span>
-          </a>
-        </div>
-      </template>
+      <div data-arch-show="aarch64 unknown">
+        <a itemprop="downloadUrl" href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
+          <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span data-arch-show="unknown" class="text-xs"> (AArch64)</span>
+        </a>
+      </div>
 
       <p class="font-p text-sm">After downloading, make <a class="text-link" href="https://docs.appimage.org/introduction/quickstart.html#ref-how-to-run-appimage" target="_blank" rel="noopener">the AppImage executable</a>.</p>
 
       {/* Secondary download option */}
-      <template x-if="linuxArch === 'x86_64'">
-        <div class="mt-4 pt-4 border-t border-gray-200">
-          <p class="font-p text-sm mb-2">Looking for the AArch64 version?</p>
-          <a href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
-            <span class="fa-solid fa-download" aria-hidden="true"></span> Download
-          </a>
-        </div>
-      </template>
-      <template x-if="linuxArch === 'aarch64'">
-        <div class="mt-4 pt-4 border-t border-gray-200">
-          <p class="font-p text-sm mb-2">Looking for the x86_64 version?</p>
-          <a href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux">
-            <span class="fa-solid fa-download" aria-hidden="true"></span> Download
-          </a>
-        </div>
-      </template>
+      <div class="mt-4 pt-4 border-t border-gray-200" data-arch-show="x86_64" hidden>
+        <p class="font-p text-sm mb-2">Looking for the AArch64 version?</p>
+        <a href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
+          <span class="fa-solid fa-download" aria-hidden="true"></span> Download
+        </a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-gray-200" data-arch-show="aarch64" hidden>
+        <p class="font-p text-sm mb-2">Looking for the x86_64 version?</p>
+        <a href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux">
+          <span class="fa-solid fa-download" aria-hidden="true"></span> Download
+        </a>
+      </div>
     </div>
   </div>
 
@@ -78,3 +70,6 @@ import { params } from '@/lib/params';
     </div>
   </div>
 </div>
+<script>
+  import '@/client/download-arch';
+</script>

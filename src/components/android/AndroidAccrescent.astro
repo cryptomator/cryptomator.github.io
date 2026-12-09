@@ -20,7 +20,7 @@ const { lang } = Astro.props;
     <div class="p-4">
       <p class="font-p text-sm mb-4">Minimum: Android 8.0</p>
       <a href="https://accrescent.app/app/org.cryptomator" role="button" data-umami-event="downloads-android-accrescent">
-        <img class="h-10 mx-auto lazyload mb-4" data-src="/img/downloads/accrescent-badge.png">
+        <img class="h-10 mx-auto mb-4" src="/img/downloads/accrescent-badge.png" loading="lazy" decoding="async">
       </a>
       <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_accrescent_exclusion')}`}></p>
     </div>
