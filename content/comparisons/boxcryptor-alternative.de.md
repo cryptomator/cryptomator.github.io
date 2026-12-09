@@ -259,18 +259,18 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
       </th>
     </tr>
   </thead>
-  <tbody x-data="{ isFileContentEncryptionOpen: false, isFileNameEncryptionOpen: false, isFileAttributeEncryptionOpen: false, isFOSSOpen: false, isDirectoryObfuscationOpen: false, isIntegrityProtectionOpen: false, isQuantumResistantOpen: false, isAuditedCryptographyOpen: false, isMemoryHardKDFOpen: false, isShareKeysOpen: false }" class="divide-y divide-gray-200">
+  <tbody class="divide-y divide-gray-200">
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isFileContentEncryptionOpen = !isFileContentEncryptionOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isFileContentEncryptionOpen, 'fa-chevron-circle-down': isFileContentEncryptionOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-file-content-encryption" role="button" aria-controls="row-file-content-encryption" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Dateiinhalte-Verschlüsselung</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
     </tr>
-    <tr x-show="isFileContentEncryptionOpen" x-cloak>
+    <tr id="row-file-content-encryption" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Niemand kann unberechtigt den Dateiinhalt mitlesen.</p>
@@ -280,8 +280,8 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isFileNameEncryptionOpen = !isFileNameEncryptionOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isFileNameEncryptionOpen, 'fa-chevron-circle-down': isFileNameEncryptionOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-file-name-encryption" role="button" aria-controls="row-file-name-encryption" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Dateinamen-Verschlüsselung</span>
         </a>
       </td>
@@ -293,7 +293,7 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
         </div>
       </td>
     </tr>
-    <tr x-show="isFileNameEncryptionOpen" x-cloak>
+    <tr id="row-file-name-encryption" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Niemand kann unberechtigt den Dateinamen erkennen.</p>
@@ -303,8 +303,8 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isFileAttributeEncryptionOpen = !isFileAttributeEncryptionOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isFileAttributeEncryptionOpen, 'fa-chevron-circle-down': isFileAttributeEncryptionOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-file-attribute-encryption" role="button" aria-controls="row-file-attribute-encryption" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Dateiattribute-Verschlüsselung</span>
         </a>
       </td>
@@ -316,7 +316,7 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isFileAttributeEncryptionOpen" x-cloak>
+    <tr id="row-file-attribute-encryption" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Niemand erhält Zugriff auf zusätzliche Dateiattribute.</p>
@@ -326,15 +326,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isFOSSOpen = !isFOSSOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isFOSSOpen, 'fa-chevron-circle-down': isFOSSOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-f-o-s-s" role="button" aria-controls="row-f-o-s-s" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Freie & quelloffene Software (FOSS)</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isFOSSOpen" x-cloak>
+    <tr id="row-f-o-s-s" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Der Quellcode ist einer breiten Community zugänglich, was die Sicherheit der Verschlüsselung erhöht.</p>
@@ -344,15 +344,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isDirectoryObfuscationOpen = !isDirectoryObfuscationOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isDirectoryObfuscationOpen, 'fa-chevron-circle-down': isDirectoryObfuscationOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-directory-obfuscation" role="button" aria-controls="row-directory-obfuscation" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Verzeichnis-Verschleierung</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isDirectoryObfuscationOpen" x-cloak>
+    <tr id="row-directory-obfuscation" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Die verschlüsselte Verzeichnisstruktur entspricht nicht der tatsächlichen bzw. unverschlüsselten Verzeichnisstruktur.</p>
@@ -362,15 +362,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isIntegrityProtectionOpen = !isIntegrityProtectionOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isIntegrityProtectionOpen, 'fa-chevron-circle-down': isIntegrityProtectionOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-integrity-protection" role="button" aria-controls="row-integrity-protection" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Integritätsschutz</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isIntegrityProtectionOpen" x-cloak>
+    <tr id="row-integrity-protection" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Da Verschlüsselung nicht sofort auch vor Manipulation der Daten schützt, muss eine unbefugte Veränderung der Daten erkannt werden.</p>
@@ -380,15 +380,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isQuantumResistantOpen = !isQuantumResistantOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isQuantumResistantOpen, 'fa-chevron-circle-down': isQuantumResistantOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-quantum-resistant" role="button" aria-controls="row-quantum-resistant" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Quantenresistente Kryptographie</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isQuantumResistantOpen" x-cloak>
+    <tr id="row-quantum-resistant" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Die eingesetzten Verschlüsselungsalgorithmen sind auch dann noch sicher, wenn der Angreifer über Quantencomputer verfügt.</p>
@@ -398,15 +398,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isAuditedCryptographyOpen = !isAuditedCryptographyOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isAuditedCryptographyOpen, 'fa-chevron-circle-down': isAuditedCryptographyOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-audited-cryptography" role="button" aria-controls="row-audited-cryptography" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Geprüfte Kryptographie</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
     </tr>
-    <tr x-show="isAuditedCryptographyOpen" x-cloak>
+    <tr id="row-audited-cryptography" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Der Verschlüsselungscode wird von unabhängigen Gutachtern untersucht.</p>
@@ -416,15 +416,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isMemoryHardKDFOpen = !isMemoryHardKDFOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isMemoryHardKDFOpen, 'fa-chevron-circle-down': isMemoryHardKDFOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-memory-hard-k-d-f" role="button" aria-controls="row-memory-hard-k-d-f" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Speicherintensive KDF</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-times-circle text-2xl text-red-600"></i></td>
     </tr>
-    <tr x-show="isMemoryHardKDFOpen" x-cloak>
+    <tr id="row-memory-hard-k-d-f" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Die Key Derivation Function (KDF) wird verwendet, um aus dem von dir eingegebenen Passwort den kryptografischen Schlüssel herzuleiten. Diese Funktion muss möglichst komplex sein, um Bruteforce-Angriffe (das wahllose Ausprobieren von Zeichenkombinationen) zu verhindern.</p>
@@ -435,15 +435,15 @@ Lass uns jetzt einen Blick auf diese Merkmale werfen. Dafür vergleichen wir die
     </tr>
     <tr>
       <td class="font-p p-4">
-        <a class="flex items-center" href="#" @click.prevent="isShareKeysOpen = !isShareKeysOpen">
-          <i :class="{ 'fa-chevron-circle-right': !isShareKeysOpen, 'fa-chevron-circle-down': isShareKeysOpen }" class="shrink-0 fa-solid text-gray-600 mr-2"></i>
+        <a class="group flex items-center" href="#row-share-keys" role="button" aria-controls="row-share-keys" aria-expanded="false" data-disclosure>
+          <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
           <span>Gemeinsame Nutzung ohne Weitergabe von Passwörtern</span>
         </a>
       </td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
       <td class="font-p p-4"><i class="fa-solid fa-check-circle text-2xl text-primary"></i></td>
     </tr>
-    <tr x-show="isShareKeysOpen" x-cloak>
+    <tr id="row-share-keys" hidden>
       <td class="font-p p-4" colspan="3">
         <p class="label-uppercase mb-2">Was bedeutet das?</p>
         <p class="mb-4">Ideal bei Team-Nutzung des Cloud-Speichers: Jedes Teammitglied kann ein individuelles Passwort verwenden – trotzdem habt ihr Zugriff auf die verschlüsselten Daten.</p>

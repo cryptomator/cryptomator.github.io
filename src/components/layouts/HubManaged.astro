@@ -1,15 +1,14 @@
 ---
+import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
-import Captcha from '@/components/altcha/Captcha.astro';
-import Checkbox from '@/components/Checkbox.astro';
-import HubManagedLowQuantity from '@/components/hub-managed/HubManagedLowQuantity.astro';
+import HubManaged from '@/islands/hub-managed/HubManaged.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
-import { languagePrefix, t } from '@/lib/i18n';
+import { languagePrefix, messages, t } from '@/lib/i18n';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
-import hubManagedUrl from '@/scripts/hubmanaged.js?url';
 
 interface Props {
   entry: Entry;
@@ -18,223 +17,32 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
-const xData = `{steps: ['${t(lang, 'hub_managed_step_1_nav_title')}', '${t(lang, 'hub_managed_step_2_nav_title')}', '${t(lang, 'hub_managed_step_3_nav_title')}', '${t(lang, 'hub_managed_step_4_nav_title')}'], feedbackData: {currentStep: 0, success: false, inProgress: false, errorMessage: ''}, submitData: {captcha: null, email: '', subdomain: '', quantity: null, phone: null, message: null, acceptNewsletter: false, language: '${lang}'}, acceptTerms: false, lowQuantityModalIsOpen: false, hubManaged: null, captchaState: null}`;
-const stepsTitle = t(lang, 'hub_managed_steps_title');
-const subdomainPlaceholder = t(lang, 'hub_managed_step_2_subdomain_placeholder');
+const m = messages(lang, [
+  'accept_hub_managed_terms_and_privacy', 'accept_hub_newsletter_optional', 'hub_managed_low_quantity_description', 'hub_managed_low_quantity_description_1', 'hub_managed_low_quantity_description_2', 'hub_managed_low_quantity_submit', 'hub_managed_low_quantity_title',
+  'hub_managed_step_1_email_placeholder', 'hub_managed_step_1_nav_title', 'hub_managed_step_1_title', 'hub_managed_step_2_nav_title', 'hub_managed_step_2_subdomain_description', 'hub_managed_step_2_subdomain_placeholder', 'hub_managed_step_2_title',
+  'hub_managed_step_2_url_description', 'hub_managed_step_3_nav_title', 'hub_managed_step_3_quantity_description', 'hub_managed_step_3_quantity_placeholder', 'hub_managed_step_3_title', 'hub_managed_step_4_email', 'hub_managed_step_4_message',
+  'hub_managed_step_4_message_add', 'hub_managed_step_4_message_add_placeholder', 'hub_managed_step_4_nav_title', 'hub_managed_step_4_phone', 'hub_managed_step_4_phone_add', 'hub_managed_step_4_phone_placeholder', 'hub_managed_step_4_quantity',
+  'hub_managed_step_4_submit', 'hub_managed_step_4_title', 'hub_managed_step_4_url', 'hub_managed_steps_next', 'hub_managed_steps_title', 'hub_managed_success_description', 'hub_managed_success_title', 'hub_managed_trial_info', 'modal_cancel',
+]);
 ---
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
-  <section x-data={xData} x-init="hubManaged = new HubManaged($refs.form, feedbackData, submitData)" class="container py-12">
+  <section class="container py-12">
     <header class="mb-6">
       <h1 class="font-h1 mb-8">{page.title}</h1>
       <p class="lead">{t(lang, 'hub_managed_description')}</p>
     </header>
 
-    <form x-ref="form" @submit.prevent="hubManaged.request(); $refs.captcha.reset()">
-      <section class="white-box">
-        <div x-show="!feedbackData.success" class="md:min-h-110 px-4 py-5 md:p-6 md:grid md:grid-cols-3 md:gap-6">
-          <header class="mb-8 md:col-span-1 md:mt-4">
-            <nav class="flex items-center justify-center gap-6" aria-label="Progress">
-              <p class="font-p text-sm text-gray-500 md:hidden" set:html={stepsTitle} />
-              <ol role="list" class="flex items-center gap-3 md:flex-col md:items-start md:gap-6">
-                <template x-for="(step, index) in steps" :key="index">
-                  <li>
-                    {/* Complete Step */}
-                    <template x-if="index < feedbackData.currentStep">
-                      <a href="#" class="group" @click.prevent="feedbackData.currentStep = index" :data-umami-event="`hub-managed-nav-step-${index + 1}`">
-                        <span class="flex items-center gap-3">
-                          <div class="relative flex w-5 h-5 shrink-0 items-center justify-center">
-                            <svg class="w-full h-full text-hub group-hover:text-dark" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                              <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
-                            </svg>
-                          </div>
-                          <p class="hidden md:block font-p text-sm text-gray-500 group-hover:text-gray-900" x-text="step"></p>
-                        </span>
-                      </a>
-                    </template>
-
-                    {/* Current Step */}
-                    <template x-if="index === feedbackData.currentStep">
-                      <div class="flex items-center gap-3" aria-current="step">
-                        <div class="relative flex w-5 h-5 shrink-0 items-center justify-center" aria-hidden="true">
-                          <span class="absolute w-4 h-4 rounded-full bg-hub/15"></span>
-                          <span class="relative block w-2 h-2 rounded-full bg-hub"></span>
-                        </div>
-                        <p class="hidden md:block font-p text-sm font-medium text-hub" x-text="step"></p>
-                      </div>
-                    </template>
-
-                    {/* Upcoming Step */}
-                    <template x-if="index > feedbackData.currentStep">
-                      <div class="flex items-center gap-3">
-                        <div class="relative flex w-5 h-5 shrink-0 items-center justify-center" aria-hidden="true">
-                          <div class="w-2 h-2 rounded-full bg-gray-300"></div>
-                        </div>
-                        <p class="hidden md:block font-p text-sm text-gray-500" x-text="step"></p>
-                      </div>
-                    </template>
-                  </li>
-                </template>
-              </ol>
-            </nav>
-          </header>
-
-          {/* Step 1: Email Address */}
-          <template x-if="feedbackData.currentStep == 0">
-            <div class="md:col-span-2 grid grid-cols-6 gap-6">
-              <div class="flex flex-col col-span-6 lg:col-span-4">
-                <p class="hidden md:block font-p text-sm text-gray-500 mb-2" set:html={stepsTitle} />
-                <h2 class="font-h2 mb-6">
-                  {t(lang, 'hub_managed_step_1_title')}
-                </h2>
-                <input type="email" id="email" class="block input-box w-full mb-8" placeholder={t(lang, 'hub_managed_step_1_email_placeholder')} x-init="$el.focus()" x-model="submitData.email" @blur="$el.classList.add('show-invalid')" required>
-                <div class="mt-auto">
-                  <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
-                  <button :disabled="feedbackData.inProgress" @click.prevent="hubManaged.validateEmail()" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-1">
-                    <i :class="{'fa-chevron-right': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
-                    {t(lang, 'hub_managed_steps_next')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </template>
-
-          {/* Step 2: Subdomain */}
-          <template x-if="feedbackData.currentStep == 1">
-            <div class="md:col-span-2 grid grid-cols-6 gap-6">
-              <div class="flex flex-col col-span-6 lg:col-span-4">
-                <p class="hidden md:block font-p text-sm text-gray-500 mb-2" set:html={stepsTitle} />
-                <h2 class="font-h2 mb-6">
-                  {t(lang, 'hub_managed_step_2_title')}
-                </h2>
-                <p class="font-p text-sm mb-2">
-                  {t(lang, 'hub_managed_step_2_subdomain_description')}
-                </p>
-                <input type="text" id="subdomain" pattern="[a-z\d](?:[a-z\d\-]{0,53}[a-z\d])?" class="block input-box w-full mb-4" placeholder={subdomainPlaceholder} maxlength="55" x-init="$el.focus()" x-model="submitData.subdomain" @blur="$el.classList.add('show-invalid')" required>
-                <p class="font-p text-sm mb-2">
-                  {t(lang, 'hub_managed_step_2_url_description')}
-                </p>
-                <input type="text" class="block input-box w-full mb-8" :value={`submitData.subdomain ? subdomainToURL(submitData.subdomain) : 'https://<${subdomainPlaceholder}>.${params.hubManagedDomain}'`} readonly>
-                <div class="mt-auto">
-                  <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
-                  <button :disabled="feedbackData.inProgress" @click.prevent="hubManaged.validateSubdomain()" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-2">
-                    <i :class="{'fa-chevron-right': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
-                    {t(lang, 'hub_managed_steps_next')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </template>
-
-          {/* Step 3: Expected Users */}
-          <template x-if="feedbackData.currentStep == 2">
-            <div class="md:col-span-2 grid grid-cols-6 gap-6">
-              <div class="flex flex-col col-span-6 lg:col-span-4">
-                <p class="hidden md:block font-p text-sm text-gray-500 mb-2" set:html={stepsTitle} />
-                <h2 class="font-h2 mb-6">
-                  {t(lang, 'hub_managed_step_3_title')}
-                </h2>
-                <p class="font-p text-sm mb-2">
-                  {t(lang, 'hub_managed_step_3_quantity_description')}
-                </p>
-                <input type="number" id="quantity" min="1" max="10000" step="1" class="block input-box w-full mb-8" placeholder={t(lang, 'hub_managed_step_3_quantity_placeholder')} x-init="$el.focus()" x-model="submitData.quantity" @blur="$el.classList.add('show-invalid')" required>
-                <div class="mt-auto">
-                  <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
-                  <button :disabled="feedbackData.inProgress" @click.prevent="submitData.quantity > 0 && submitData.quantity < 3 ? lowQuantityModalIsOpen = true : hubManaged.validateQuantity()" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-3">
-                    <i :class="{'fa-chevron-right': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
-                    {t(lang, 'hub_managed_steps_next')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </template>
-
-          {/* Step 4: Summary */}
-          <template x-if="feedbackData.currentStep == 3">
-            <div class="md:col-span-2 grid grid-cols-6 gap-6">
-              <div class="flex flex-col col-span-6 lg:col-span-4">
-                <p class="hidden md:block font-p text-sm text-gray-500 mb-2" set:html={stepsTitle} />
-                <h2 class="font-h2 mb-6">
-                  {t(lang, 'hub_managed_step_4_title')}
-                </h2>
-                <ul class="space-y-2 mb-6">
-                  <li class="flex justify-between gap-2">
-                    <span class="font-p text-sm text-gray-500">
-                      {t(lang, 'hub_managed_step_4_email')}
-                    </span>
-                    <span class="font-p text-sm" x-text="submitData.email"></span>
-                  </li>
-                  <li class="flex justify-between gap-2">
-                    <span class="font-p text-sm text-gray-500">
-                      {t(lang, 'hub_managed_step_4_url')}
-                    </span>
-                    <span class="font-p text-sm" x-text="subdomainToURL(submitData.subdomain)"></span>
-                  </li>
-                  <li class="flex justify-between gap-2">
-                    <span class="font-p text-sm text-gray-500">
-                      {t(lang, 'hub_managed_step_4_quantity')}
-                    </span>
-                    <span class="font-p text-sm" x-text="submitData.quantity"></span>
-                  </li>
-                  <li class="flex justify-between gap-2">
-                    <span class="font-p text-sm text-gray-500">
-                      {t(lang, 'hub_managed_step_4_phone')}
-                    </span>
-                    <a x-show="submitData.phone == null" href="#" class="font-p text-link-hub text-sm" @click.prevent="submitData.phone = ''">
-                      <i class="fa-solid fa-plus-circle"></i>
-                      {t(lang, 'hub_managed_step_4_phone_add')}
-                    </a>
-                    <input x-show="submitData.phone != null" type="tel" id="phone" pattern="\+?[\d\s]{6,}" maxlength="30" class="input-box text-sm w-full max-w-xs" placeholder={t(lang, 'hub_managed_step_4_phone_placeholder')} x-model="submitData.phone" x-cloak>
-                  </li>
-                  <li class="flex justify-between gap-2">
-                    <span class="font-p text-sm text-gray-500">
-                      {t(lang, 'hub_managed_step_4_message')}
-                    </span>
-                    <a x-show="submitData.message == null" href="#" class="font-p text-link-hub text-sm" @click.prevent="submitData.message = ''">
-                      <i class="fa-solid fa-plus-circle"></i>
-                      {t(lang, 'hub_managed_step_4_message_add')}
-                    </a>
-                    <textarea x-show="submitData.message != null" id="message" rows="3" maxlength="2000" class="input-box text-sm w-full max-w-xs" placeholder={t(lang, 'hub_managed_step_4_message_add_placeholder')} x-model="submitData.message" x-cloak></textarea>
-                  </li>
-                </ul>
-                <p class="font-p text-sm mb-2">
-                  <Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_hub_managed_terms_and_privacy')} />
-                </p>
-                <p class="font-p text-sm mb-2">
-                  <Checkbox alpineVariable="submitData.acceptNewsletter" label={t(lang, 'accept_hub_newsletter_optional')} />
-                </p>
-                <div class="mt-auto">
-                  <p :class="{'hidden': !feedbackData.errorMessage}" class="text-sm text-red-600 mb-2" x-text="feedbackData.errorMessage"></p>
-                  <button :disabled="feedbackData.inProgress || !acceptTerms || captchaState == 'verifying'" type="submit" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-form" x-cloak>
-                    <i :class="{'fa-paper-plane': !feedbackData.inProgress, 'fa-spinner fa-spin': feedbackData.inProgress}" class="fa-solid" aria-hidden="true"></i>
-                    {t(lang, 'hub_managed_step_4_submit')}
-                  </button>
-                  <Captcha lang={lang} challengeUrl={`${params.apiBaseUrl}/managed/challenge`} captchaPayload="submitData.captcha" captchaState="captchaState" />
-                </div>
-              </div>
-            </div>
-          </template>
-        </div>
-
-        <div x-show="feedbackData.success" class="flex flex-col items-center justify-center gap-4 text-center md:min-h-110 px-4 py-5 md:p-6" x-cloak>
-          <i class="fa-solid fa-check-circle text-7xl text-secondary"></i>
-          <h3 class="font-h3">
-            {t(lang, 'hub_managed_success_title')}
-          </h3>
-          <p class="font-p">
-            {t(lang, 'hub_managed_success_description')}
-          </p>
-        </div>
-      </section>
-
-      <div x-show="!feedbackData.success" class="text-center mt-8">
-        <p class="font-p mb-4">
-          {t(lang, 'hub_managed_trial_info')}
-        </p>
-      </div>
-    </form>
-
-    <HubManagedLowQuantity lang={lang} isOpen="lowQuantityModalIsOpen" quantity="submitData.quantity" />
+    <HubManaged
+      client:load
+      apiBaseUrl={params.apiBaseUrl}
+      lang={lang}
+      hubManagedDomain={params.hubManagedDomain}
+      downloadsUrl={`${languagePrefix(lang)}/downloads/`}
+      m={m}
+      altchaStrings={messages(lang, ALTCHA_KEYS)}
+      workerUrl={workerUrl}
+    />
   </section>
 
   <section class="container text-center pt-12 pb-24">
@@ -244,8 +52,5 @@ const subdomainPlaceholder = t(lang, 'hub_managed_step_2_subdomain_placeholder')
       <i class="fa-solid fa-envelope"></i> {t(lang, 'hub_managed_contact_us_button')}
     </a>
   </section>
-  <Fragment slot="script">
-    <script is:inline type="text/javascript" src={hubManagedUrl} defer></script>
-    <AltchaScripts />
-  </Fragment>
+  <AltchaScripts slot="script" />
 </BaseLayout>

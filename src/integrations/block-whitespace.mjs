@@ -6,10 +6,11 @@ const BLOCK_TAGS = 'address|article|aside|blockquote|body|caption|col|colgroup|d
 // Whitespace right before or after a tag that opens or closes a block-level element.
 // HTML whitespace only: `\s` would also take a non-breaking space, which is content.
 const AROUND_BLOCK = new RegExp(`(<\\/?(?:${BLOCK_TAGS})\\b[^>]*>)[ \\t\\n\\r\\f]+|[ \\t\\n\\r\\f]+(?=<\\/?(?:${BLOCK_TAGS})\\b)`, 'gi');
-// Elements whose content must stay byte for byte.
-const RAW = /(<(pre|textarea|script|style)\b[\s\S]*?<\/\2>)/gi;
+// Elements whose content must stay byte for byte. An island's server-rendered markup must match
+// what Vue renders when it hydrates, or Vue replaces the mismatched nodes.
+const RAW = /(<(pre|textarea|script|style|astro-island)\b[\s\S]*?<\/\2>)/gi;
 
-function removeBlockWhitespace(html) {
+export function removeBlockWhitespace(html) {
   return html
     .split(RAW)
     .map((part, index) => (index % 3 === 0 ? part.replace(AROUND_BLOCK, '$1') : index % 3 === 1 ? part : ''))

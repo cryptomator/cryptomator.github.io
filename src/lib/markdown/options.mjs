@@ -10,6 +10,7 @@ import rehypeTaskLists from './task-lists.mjs';
 // Astro runs its built-in smartypants before any plugin, which would curl the quotes
 // remarkRawAnchors keeps literal, so the typographer runs here, after it, instead.
 // Goldmark's typographer turns `--` into an en dash and leaves backticks alone.
+/** @type {import('@astrojs/markdown-remark').AstroMarkdownOptions} */
 export const markdownOptions = {
   syntaxHighlight: false,
   smartypants: false,

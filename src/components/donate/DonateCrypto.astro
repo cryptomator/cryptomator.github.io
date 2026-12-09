@@ -1,5 +1,4 @@
 ---
-import Checkbox from '@/components/Checkbox.astro';
 import type { Lang } from '@/lib/content';
 import { absoluteUrl, t } from '@/lib/i18n';
 
@@ -11,7 +10,7 @@ const { lang } = Astro.props;
 ---
 <div class="text-center">
   <p class="font-p mb-4">{t(lang, 'donate_crypto_instruction')}</p>
-  <form action="https://www.coinpayments.net/index.php" method="post" target="_top" x-data="{acceptTerms: false}">
+  <form class="group" action="https://www.coinpayments.net/index.php" method="post" target="_top">
     <input type="hidden" name="cmd" value="_donate" />
     <input type="hidden" name="reset" value="1" />
     <input type="hidden" name="merchant" value="963d3aa90995dc5542113e7801e31e2a" />
@@ -22,7 +21,14 @@ const { lang } = Astro.props;
     <input type="hidden" name="allow_amount" value="1" />
     <input type="hidden" name="success_url" value={absoluteUrl('/donate/thanks', Astro.site!)} />
     <input type="hidden" name="allow_extra" value="1" />
-    <p class="font-p mb-4"><Checkbox alpineVariable="acceptTerms" label={t(lang, 'accept_privacy')} /></p>
-    <button type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="donate-crypto-link" :disabled="!acceptTerms"><i class="fa-solid fa-external-link" aria-hidden="true"></i> {t(lang, 'donate_crypto_calltoaction')}</button>
+    <p class="font-p mb-4">
+      <label class="inline-block pl-6 -indent-6 [&_*]:indent-0" for="donate-crypto-accept-privacy">
+        <input class="mr-2 rounded-sm text-primary focus:ring-0 focus:ring-offset-0 focus:border-secondary" type="checkbox" id="donate-crypto-accept-privacy" required /><Fragment set:html={t(lang, 'accept_privacy')} />
+      </label>
+    </p>
+    {/* While consent is missing the button takes no clicks, as a disabled one would, so umami counts only real hand-offs. */}
+    <span class="inline-block w-full md:w-64 group-has-[:invalid]:cursor-not-allowed">
+      <button type="submit" class="btn btn-primary w-full group-has-[:invalid]:pointer-events-none group-has-[:invalid]:border-gray-300 group-has-[:invalid]:bg-gray-300 group-has-[:invalid]:shadow-none group-has-[:invalid]:translate-y-0" data-umami-event="donate-crypto-link"><i class="fa-solid fa-external-link" aria-hidden="true"></i> {t(lang, 'donate_crypto_calltoaction')}</button>
+    </span>
   </form>
 </div>

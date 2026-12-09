@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** The answers as HTML. */
+  items: { question: string; answer: string }[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+<div class:list={['white-box divide-y divide-gray-200', className]}>
+  {items.map(({ question, answer }) => (
+    <details class="group">
+      <summary class="font-p p-4 flex items-center cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <i class="shrink-0 fa-solid fa-chevron-circle-right group-open:hidden text-gray-600 mr-2"></i>
+        <i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-open:inline-block text-gray-600 mr-2"></i>
+        <span>{question}</span>
+      </summary>
+      <div class="prose prose-sm md:prose max-w-none md:max-w-none border-t border-gray-200 p-4" set:html={answer} />
+    </details>
+  ))}
+</div>

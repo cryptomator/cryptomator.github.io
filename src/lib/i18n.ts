@@ -20,6 +20,11 @@ export function t(lang: Lang, key: string): string {
   return translations[lang][key] ?? translations.en[key] ?? '';
 }
 
+/** The translations an island receives as a prop, keyed by their i18n keys. */
+export function messages<K extends string>(lang: Lang, keys: readonly K[]): Record<K, string> {
+  return Object.fromEntries(keys.map((key) => [key, t(lang, key)])) as Record<K, string>;
+}
+
 export { languagePrefix };
 export const languages = languageList as Lang[];
 export const locales = localeTable as Record<Lang, string>;

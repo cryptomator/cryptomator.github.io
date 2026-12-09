@@ -1,44 +1,53 @@
 ---
+import workerUrl from 'altcha/worker?url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
-import SupporterCertContributor from '@/components/supporter-cert/SupporterCertContributor.astro';
-import SupporterCertFunder from '@/components/supporter-cert/SupporterCertFunder.astro';
-import SupporterCertInfluencer from '@/components/supporter-cert/SupporterCertInfluencer.astro';
-import SupporterCertOther from '@/components/supporter-cert/SupporterCertOther.astro';
+import Faq from '@/components/Faq.astro';
+import SupporterCertForm from '@/islands/checkout/SupporterCertForm.vue';
+import SupporterCertFunder from '@/islands/checkout/SupporterCertFunder.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
 import { langData } from '@/lib/data';
-import { t } from '@/lib/i18n';
-import { markdownify } from '@/lib/markdown';
+import { messages, t } from '@/lib/i18n';
+import { emojify, markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
-import newsletterUrl from '@/scripts/newsletter.js?url';
-import desktopKeyUrl from '@/scripts/desktopkey.js?url';
-import supporterCertUrl from '@/scripts/supportercert.js?url';
+import { params } from '@/lib/params';
 
 interface Props {
   lang: Lang;
 }
 
-/** Hugo's `partial .Params.Partial`: the tab's component by the child page's `partial` front matter. */
-const partials = {
-  'supporter-cert-funder.html': SupporterCertFunder,
-  'supporter-cert-contributor.html': SupporterCertContributor,
-  'supporter-cert-influencer.html': SupporterCertInfluencer,
-  'supporter-cert-other.html': SupporterCertOther,
-};
+/** Hugo's `partial .Params.Partial`: the tab's form by the child page's `partial` front matter. */
+const forms = {
+  'supporter-cert-funder.html': 'funder',
+  'supporter-cert-contributor.html': 'contributor',
+  'supporter-cert-influencer.html': 'influencer',
+  'supporter-cert-other.html': 'other',
+} as const;
 
 const { lang } = Astro.props;
 const entry = pageEntry(`supporter-cert/_index.${lang}`);
 const page = await pageOf(entry);
 const tabs = regularPages('supporter-cert', lang).filter(isListed).sort(byDefaultOrder).map((tab) => {
-  const Partial = partials[tab.data.partial as keyof typeof partials];
-  if (!Partial) {
+  const form = forms[tab.data.partial as keyof typeof forms];
+  if (!form) {
     throw new Error(`Supporter certificate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
   }
-  return { tab, Partial };
+  return { tab, form };
 });
-const faq: { Question: string; Answer: string }[] = langData(lang, 'pricing_individuals_faq');
-const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, entry)));
+const faq = await Promise.all((langData(lang, 'pricing_individuals_faq') as { Question: string; Answer: string }[]).map(async (item) => ({ question: item.Question, answer: await markdownify(item.Answer, entry) })));
+const altchaStrings = messages(lang, ALTCHA_KEYS);
+const funderConfig = { paddleToken: params.paddleToken, paddleSandbox: params.paddleEnableSandbox, priceIds: params.paddleDesktopPriceIds, salePriceId: params.paddleDesktopSalePriceId };
+const funderMessages = messages(lang, [
+  'accept_newsletter_optional', 'accept_terms_and_privacy', 'supporter_cert_common_email', 'supporter_cert_common_email_confirm', 'supporter_cert_common_email_confirm_placeholder', 'supporter_cert_common_email_placeholder',
+  'supporter_cert_funder_checkout', 'supporter_cert_funder_instruction', 'supporter_cert_funder_price', 'supporter_cert_funder_price_help', 'supporter_cert_funder_quantity', 'supporter_cert_funder_success_description',
+]);
+const formMessages = messages(lang, [
+  'accept_terms_and_privacy', 'supporter_cert_common_email', 'supporter_cert_common_email_placeholder', 'supporter_cert_common_submit', 'supporter_cert_common_success_description', 'supporter_cert_contributor_github_contribution_link',
+  'supporter_cert_contributor_github_contribution_link_placeholder', 'supporter_cert_contributor_github_username', 'supporter_cert_contributor_github_username_placeholder', 'supporter_cert_contributor_instruction', 'supporter_cert_influencer_instruction',
+  'supporter_cert_influencer_reference', 'supporter_cert_influencer_reference_placeholder', 'supporter_cert_other_instruction', 'supporter_cert_other_reason', 'supporter_cert_other_reason_placeholder',
+]);
 ---
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
@@ -59,29 +68,36 @@ const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, ent
       </div>
     </div>
 
-    <div x-data="{showTab: location.hash}" x-init="location.hash = showTab || '#funder'" @hashchange.window="showTab = location.hash" class="flex flex-col space-y-4 w-full relative lg:min-h-[530px]">
-      {tabs.map(({ tab, Partial }) => {
+    <div class="flex flex-col space-y-4 w-full relative lg:min-h-[530px]" data-tabs="#funder">
+      {tabs.map(({ tab, form }) => {
         const tabHash = tab.data.tabHash;
         return (
           <div class="space-y-2 lg:space-y-0">
             <div class="w-full lg:pr-3 lg:w-1/2">
-              <button @click.prevent={`location.hash = '${tabHash}'`} :class={`{'border-white': showTab != '${tabHash}', 'border-primary': showTab == '${tabHash}'}`} class="flex items-center justify-between bg-white border-l-4 rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`supporter-cert-${tabHash.slice(1)}-tab`}>
+              <button data-tab-button={tabHash} class="group flex items-center justify-between bg-white border-l-4 border-white data-active:border-primary rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`supporter-cert-${tabHash.slice(1)}-tab`}>
                 <div class="flex items-center">
-                  <i :class={`{'text-gray-600': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class={`shrink-0 ${tab.data.faIcon} text-2xl mr-4`} aria-hidden="true"></i>
+                  <i class={`shrink-0 ${tab.data.faIcon} text-gray-600 group-data-active:text-primary text-2xl mr-4`} aria-hidden="true"></i>
                   <div>
-                    <h2 :class={`{'text-primary': showTab == '${tabHash}'}`} class="font-headline font-medium text-xl lg:text-2xl leading-snug mb-1">{tab.data.title}</h2>
+                    <h2 class="group-data-active:text-primary font-headline font-medium text-xl lg:text-2xl leading-snug mb-1">{tab.data.title}</h2>
                     <p class="text-gray-600">{tab.data.description}</p>
                   </div>
                 </div>
                 <div class="ml-3">
-                  <i :class={`{'text-gray-500': showTab != '${tabHash}', 'text-primary': showTab == '${tabHash}'}`} class="fa-solid fa-chevron-right hidden lg:block"></i>
-                  <i :class={`{'fa-chevron-right text-gray-500': showTab != '${tabHash}', 'fa-chevron-down text-primary': showTab == '${tabHash}'}`} class="fa-solid lg:hidden"></i>
+                  <i class="text-gray-500 group-data-active:text-primary fa-solid fa-chevron-right hidden lg:block"></i>
+                  <span class="lg:hidden">
+                    <i class="fa-chevron-right text-gray-500 group-data-active:hidden fa-solid"></i>
+                    <i class="fa-chevron-down text-primary hidden group-data-active:inline-block fa-solid"></i>
+                  </span>
                 </div>
               </button>
             </div>
-            <div x-show={`showTab == '${tabHash}'`} x-ref={tab.data.tabRef ?? ''} class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2" x-cloak>
-              <div class="white-box p-4" x-cloak>
-                <Partial lang={lang} />
+            <div data-tab={tabHash} hidden class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2">
+              <div class="white-box p-4">
+                {form === 'funder' ? (
+                  <SupporterCertFunder client:load lang={lang} apiBaseUrl={params.apiBaseUrl} config={funderConfig} m={funderMessages} successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_funder_success_title')}`} altchaStrings={altchaStrings} workerUrl={workerUrl} />
+                ) : (
+                  <SupporterCertForm client:load type={form} apiBaseUrl={params.apiBaseUrl} m={formMessages} successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_common_success_title')}`} altchaStrings={altchaStrings} workerUrl={workerUrl} />
+                )}
               </div>
             </div>
           </div>
@@ -95,24 +111,12 @@ const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, ent
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <dl x-data={`{isOpen: [${faq.map(() => 'false').join(', ')}]}`} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
-      {faq.map((item, index) => (
-        <Fragment>
-          <dt class="font-p p-4">
-            <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
-              <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
-              <span>{item.Question}</span>
-            </a>
-          </dt>
-          <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answers[index]}></dd>
-        </Fragment>
-      ))}
-    </dl>
+    <Faq items={faq} class="max-w-3xl mx-auto" />
   </section>
   <Fragment slot="script">
-    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
-    <script is:inline type="text/javascript" src={desktopKeyUrl} defer></script>
     <AltchaScripts />
-    <script is:inline type="text/javascript" src={supporterCertUrl} defer></script>
+    <script>
+      import '@/client/hash-tabs';
+    </script>
   </Fragment>
 </BaseLayout>

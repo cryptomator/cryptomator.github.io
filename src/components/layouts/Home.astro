@@ -1,19 +1,18 @@
 ---
+import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
-import Captcha from '@/components/altcha/Captcha.astro';
-import Checkbox from '@/components/Checkbox.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
+import NewsletterForm from '@/islands/forms/NewsletterForm.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
 import type { Entry } from '@/lib/content';
 import { langData, sharedData } from '@/lib/data';
-import { languagePrefix, t } from '@/lib/i18n';
+import { languagePrefix, messages, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
-import indexUrl from '@/scripts/index.js?url';
-import newsletterUrl from '@/scripts/newsletter.js?url';
 import heroCssUrl from '@/styles/hero.css?url';
 
 interface Props {
@@ -24,7 +23,6 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const prefix = languagePrefix(lang);
-const challengeUrl = `${params.apiBaseUrl}/connect/newsletter/challenge`;
 const testimonials = sharedData('testimonials');
 const reception = langData(lang, 'reception');
 const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
@@ -266,26 +264,25 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     </div>
   </section>
 
-  <section x-data="{data: {email: '', listId: 'cryptomator', captcha: null, acceptTerms: false, errorMessage: '', success: false, inProgress: false}, captchaState: null}" class="container text-center pt-12 pb-24">
+  <section class="container text-center pt-12 pb-24">
     <h2 id="newsletter" class="font-h2 mb-4">{t(lang, 'home_newsletter_title')}</h2>
 
-    <form x-show="!data.success" x-ref="form" class="max-w-xl mx-auto mb-4" @submit.prevent="new Newsletter($refs.form, data).subscribe(); $refs.captcha.reset()">
-      <p class="font-p mb-4" set:html={t(lang, 'home_newsletter_instruction')} />
-      <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-        <input x-model="data.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary" placeholder={t(lang, 'home_newsletter_email_placeholder')} required/>
-        <button :disabled="data.inProgress || !data.acceptTerms || captchaState == 'verifying'" type="submit" class="shrink-0 flex items-center gap-1 btn btn-primary rounded-l-none px-4" data-umami-event="home-newsletter-form">
-          <i :class="{'fa-envelope': !data.inProgress, 'fa-spinner fa-spin': data.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'home_newsletter_subscribe')}
-        </button>
-
-        <Captcha lang={lang} challengeUrl={challengeUrl} captchaPayload="data.captcha" captchaState="captchaState" />
-      </div>
-      <p class="font-p"><Checkbox alpineVariable="data.acceptTerms" label={t(lang, 'accept_newsletter_privacy')} /></p>
-      <p :class="{'hidden': !data.errorMessage}" class="text-sm text-red-600 mt-2" x-text="data.errorMessage"></p>
-    </form>
-
-    <div x-show="data.success" class="mb-4" x-cloak>
-      <p class="font-p mb-4"><Fragment set:html={emojify(':love_letter:')} /> {t(lang, 'home_newsletter_success')}</p>
-    </div>
+    <NewsletterForm
+      client:load
+      apiBaseUrl={params.apiBaseUrl}
+      listId="cryptomator"
+      instruction={t(lang, 'home_newsletter_instruction')}
+      placeholder={t(lang, 'home_newsletter_email_placeholder')}
+      subscribeLabel={t(lang, 'home_newsletter_subscribe')}
+      acceptLabel={t(lang, 'accept_newsletter_privacy')}
+      successEmoji={emojify(':love_letter:')}
+      successText={t(lang, 'home_newsletter_success')}
+      inputClass="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary"
+      buttonClass="btn-primary"
+      umamiEvent="home-newsletter-form"
+      altchaStrings={messages(lang, ALTCHA_KEYS)}
+      workerUrl={workerUrl}
+    />
 
     <div class="flex justify-center gap-2">
       <a class="text-gray-600 hover:text-primary" href="https://mastodon.online/@cryptomator" aria-label="Cryptomator on Mastodon" target="_blank" rel="noopener" data-umami-event="home-mastodon"><i class="fa-brands fa-mastodon text-2xl"></i></a>
@@ -316,7 +313,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
                 <div class="flex justify-between mb-4">
                   <div class="flex items-start">
                     <a class="shrink-0 w-12 lg:w-16" href={testimonial.ProfileURL} target="_blank" rel="noopener">
-                      <img data-src={testimonial.Image} class="lazyload aspect-square w-full object-contain rounded-lg border border-secondary" alt={`${t(lang, 'home_testimonials_image_alt')} ${testimonial.TwitterHandle}`}/>
+                      <img src={testimonial.Image} class="aspect-square w-full object-contain rounded-lg border border-secondary" alt={`${t(lang, 'home_testimonials_image_alt')} ${testimonial.TwitterHandle}`} loading="lazy" decoding="async" />
                     </a>
                     <a class="text-white px-3 hover:text-secondary hover:no-underline" href={testimonial.ProfileURL} target="_blank" rel="noopener">
                       <p class="font-headline lg:text-xl">{testimonial.Name}</p>
@@ -346,7 +343,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
         {reception.map((item: any) => (
           <div>
             <a href={item.URL} target="_blank" rel="noopener">
-              <img data-src={item.LogoURL} class="lazyload object-contain h-10 w-full mb-6" alt={item.LogoAlt}/>
+              <img src={item.LogoURL} class="object-contain h-10 w-full mb-6" alt={item.LogoAlt} loading="lazy" decoding="async" />
             </a>
             <p set:html={withLineBreaks(item.Quote)} />
           </div>
@@ -357,7 +354,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <section class="container text-center pt-12 md:pt-16 lg:pt-20 pb-24 md:pb-32 lg:pb-40">
       <figure>
         <a href="https://web.archive.org/web/20190525164100id_/https://www.cebitaward.de/de/sonderpreis-cryptomator-1759.html" target="_blank" rel="noopener">
-          <img class="lazyload aspect-512/340 h-[170px] inline-block mb-6" data-src="/img/home/3rdparty/cebit-award.png" data-srcset="/img/home/3rdparty/cebit-award.png 1x, /img/home/3rdparty/cebit-award@2x.png 2x" alt="CeBIT Innovation Award 2016">
+          <img class="aspect-512/340 h-[170px] inline-block mb-6" src="/img/home/3rdparty/cebit-award.png" srcset="/img/home/3rdparty/cebit-award.png 1x, /img/home/3rdparty/cebit-award@2x.png 2x" alt="CeBIT Innovation Award 2016" loading="lazy" decoding="async">
         </a>
         <figcaption>
           <h2 class="font-h2 mb-1">{t(lang, 'home_cebit_title')}</h2>
@@ -368,8 +365,9 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
   </div>
 
   <Fragment slot="script">
-    <script is:inline type="text/javascript" src={indexUrl} defer></script>
-    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
     <AltchaScripts />
+    <script>
+      import '@/client/home';
+    </script>
   </Fragment>
 </BaseLayout>

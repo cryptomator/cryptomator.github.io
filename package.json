@@ -12,7 +12,8 @@
     "build:development": "node scripts/check-pm.js && astro build --force --mode development --outDir dist/development",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "astro check && vue-tsc --noEmit -p tsconfig.vue.json",
+    "test": "vitest run"
   },
   "author": "Sebastian Stenzel",
   "license": "MIT",
@@ -21,25 +22,28 @@
     "url": "https://github.com/cryptomator/cryptomator.github.io.git"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/vue": "^7.1.6",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "gemoji": "^8.1.0",
+    "happy-dom": "^21.0.4",
     "remark-gemoji": "^8.0.0",
     "remark-smartypants": "^3.1.0",
     "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.0",
     "yaml": "^2.9.1"
   },
   "dependencies": {
-    "@alpinejs/focus": "^3.15.12",
     "@awesome.me/kit-628503cc21": "^1.0.18",
-    "alpinejs": "^3.14.9",
     "altcha": "^1.5.1",
-    "jquery": "^3.7.1",
-    "lazysizes": "^5.3.2",
-    "mathjax": "^3.2.2"
+    "mathjax": "^3.2.2",
+    "vue": "^3.5.47"
   }
 }

@@ -1,18 +1,19 @@
 ---
+import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
-import Captcha from '@/components/altcha/Captcha.astro';
-import Checkbox from '@/components/Checkbox.astro';
 import HeroWave from '@/components/HeroWave.astro';
+import NewsletterForm from '@/islands/forms/NewsletterForm.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/components/Faq.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
 import { getPage, permalink, type Entry } from '@/lib/content';
 import { langData } from '@/lib/data';
-import { languagePrefix, t } from '@/lib/i18n';
+import { languagePrefix, messages, t } from '@/lib/i18n';
 import { emojify, markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
-import newsletterUrl from '@/scripts/newsletter.js?url';
 
 interface Props {
   entry: Entry;
@@ -22,12 +23,10 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const prefix = languagePrefix(lang);
-const challengeUrl = `${params.apiBaseUrl}/connect/newsletter/challenge`;
 const walbuschPage = getPage('/success-stories/walbusch', lang);
 const faq = await Promise.all(
   (langData(lang, 'pricing_teams_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({ question: Question, answer: await markdownify(Answer, entry) })),
 );
-const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
 ---
 <BaseLayout page={page}>
   <Fragment slot="preloads">
@@ -219,7 +218,7 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
   <section class="container py-12">
     <div class="flex flex-wrap mb-24">
       <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-        <img data-src="/img/hub/workflow-1-vaults.png" class="lazyload w-full h-auto" alt={t(lang, 'hub_workflow_step_1_alt')}/>
+        <img src="/img/hub/workflow-1-vaults.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_1_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_1_title')}</h2>
@@ -229,7 +228,7 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
 
     <div class="flex flex-wrap mb-24 md:flex-row-reverse">
       <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pl-6">
-        <img data-src="/img/hub/workflow-2-access.png" class="lazyload w-full h-auto" alt={t(lang, 'hub_workflow_step_2_alt')}/>
+        <img src="/img/hub/workflow-2-access.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_2_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_2_title')}</h2>
@@ -239,7 +238,7 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
 
     <div class="flex flex-wrap">
       <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-        <img data-src="/img/hub/workflow-3-unlock.png" class="lazyload w-full h-auto" alt={t(lang, 'hub_workflow_step_3_alt')}/>
+        <img src="/img/hub/workflow-3-unlock.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_3_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_3_title')}</h2>
@@ -249,7 +248,7 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
 
     <div class="flex flex-wrap mt-24 md:flex-row-reverse">
       <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pl-6">
-        <img data-src="/img/hub/workflow-4-audit.png" class="lazyload w-full h-auto" alt={t(lang, 'hub_workflow_step_4_alt')}/>
+        <img src="/img/hub/workflow-4-audit.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_4_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_4_title')}</h2>
@@ -410,19 +409,7 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <dl x-data={faqState} class="white-box divide-y divide-gray-200 max-w-3xl mx-auto">
-      {faq.map(({ question, answer }, index) => (
-        <Fragment>
-          <dt class="font-p p-4">
-            <a class="flex items-center" href="#" @click.prevent={`isOpen[${index}] = !isOpen[${index}]`}>
-              <i :class={`{ 'fa-chevron-circle-right': !isOpen[${index}], 'fa-chevron-circle-down': isOpen[${index}] }`} class="shrink-0 fa-solid text-gray-600 mr-2"></i>
-              <span>{question}</span>
-            </a>
-          </dt>
-          <dd x-show={`isOpen[${index}]`} class="prose prose-sm md:prose max-w-none md:max-w-none p-4" set:html={answer} />
-        </Fragment>
-      ))}
-    </dl>
+    <Faq items={faq} class="max-w-3xl mx-auto" />
   </section>
 
   <section class="container text-center py-12">
@@ -433,26 +420,25 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
     </a>
   </section>
 
-  <section x-data="{data: {email: '', listId: 'cryptomatorhub', captcha: null, acceptTerms: false, errorMessage: '', success: false, inProgress: false}, captchaState: null}" class="container text-center pt-12 pb-24">
+  <section class="container text-center pt-12 pb-24">
     <h2 id="newsletter" class="font-h2 mb-4">{t(lang, 'hub_newsletter_title')}</h2>
 
-    <form x-show="!data.success" x-ref="form" class="max-w-xl mx-auto mb-4" @submit.prevent="new Newsletter($refs.form, data).subscribe(); $refs.captcha.reset()">
-      <p class="font-p mb-4" set:html={t(lang, 'hub_newsletter_instruction')} />
-      <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-        <input x-model="data.email" x-ref="email" @blur="$refs.email.classList.add('show-invalid')" type="email" class="grow input-box rounded-r-none focus:border-secondary" placeholder={t(lang, 'hub_newsletter_email_placeholder')} required/>
-        <button :disabled="data.inProgress || !data.acceptTerms || captchaState == 'verifying'" type="submit" class="shrink-0 flex items-center gap-1 btn btn-hub rounded-l-none px-4" data-umami-event="hub-newsletter-form">
-          <i :class="{'fa-envelope': !data.inProgress, 'fa-spinner fa-spin': data.inProgress}" class="fa-solid" aria-hidden="true"></i> {t(lang, 'hub_newsletter_subscribe')}
-        </button>
-
-        <Captcha lang={lang} challengeUrl={challengeUrl} captchaPayload="data.captcha" captchaState="captchaState" />
-      </div>
-      <p class="font-p"><Checkbox alpineVariable="data.acceptTerms" label={t(lang, 'accept_hub_newsletter_privacy')} /></p>
-      <p :class="{'hidden': !data.errorMessage}" class="text-sm text-red-600 mt-2" x-text="data.errorMessage"></p>
-    </form>
-
-    <div x-show="data.success" class="mb-4" x-cloak>
-      <p class="font-p mb-4"><Fragment set:html={emojify(':love_letter:')} /> {t(lang, 'hub_newsletter_success')}</p>
-    </div>
+    <NewsletterForm
+      client:load
+      apiBaseUrl={params.apiBaseUrl}
+      listId="cryptomatorhub"
+      instruction={t(lang, 'hub_newsletter_instruction')}
+      placeholder={t(lang, 'hub_newsletter_email_placeholder')}
+      subscribeLabel={t(lang, 'hub_newsletter_subscribe')}
+      acceptLabel={t(lang, 'accept_hub_newsletter_privacy')}
+      successEmoji={emojify(':love_letter:')}
+      successText={t(lang, 'hub_newsletter_success')}
+      inputClass="grow input-box rounded-r-none focus:border-secondary"
+      buttonClass="btn-hub"
+      umamiEvent="hub-newsletter-form"
+      altchaStrings={messages(lang, ALTCHA_KEYS)}
+      workerUrl={workerUrl}
+    />
 
     <div class="flex justify-center gap-2">
       <a class="text-gray-600 hover:text-hub" href="https://mastodon.online/@cryptomator" aria-label="Cryptomator on Mastodon" target="_blank" rel="noopener" data-umami-event="hub-mastodon"><i class="fa-brands fa-mastodon text-2xl"></i></a>
@@ -461,7 +447,6 @@ const faqState = `{isOpen: [${faq.map(() => 'false').join(', ')}]}`;
   </section>
 
   <Fragment slot="script">
-    <script is:inline type="text/javascript" src={newsletterUrl} defer></script>
     <AltchaScripts />
   </Fragment>
 </BaseLayout>
