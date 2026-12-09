@@ -43,6 +43,7 @@ const webinarInit = banners.webinar
   : '';
 const math = page.params.math ?? params.math;
 const carriesSession = carriesHubSession(page);
+Astro.csp?.insertDirective(`connect-src ${new URL(params.apiBaseUrl).origin} ${params.paddleEnableSandbox ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com'}`);
 ---
 <!DOCTYPE html>
 <html lang={lang}>
