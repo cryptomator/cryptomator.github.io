@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import HubWordmark from '@/components/HubWordmark.astro';
 import PlatformSection from '@/components/downloads/PlatformSection.astro';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
 import { langData } from '@/lib/data';
@@ -42,8 +43,7 @@ const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, ent
       </div>
       <div class="w-full md:w-2/3 lg:w-3/5">
         <div class="flex items-center mb-4">
-          <img src="/img/zero-knowledge-bot.svg" class="h-7 aspect-988/877" alt=""/>
-          <span class="font-headline font-bold text-primary ml-2 pb-px">CRYPTOMATOR HUB</span>
+          <HubWordmark logoClass="h-7 mr-2" onDark />
         </div>
         <h2 class="font-h2 text-white mb-4" set:html={t(lang, 'hub_header_title')}></h2>
         <p class="font-p text-gray-300 mb-6" set:html={t(lang, 'hub_header_description')}></p>

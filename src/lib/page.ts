@@ -67,6 +67,11 @@ export const isBlogPost = (page: Page) => page.section === 'blog' && !page.isNod
 /** Hugo's `.Summary` in an attribute: the text without tags. */
 export const summaryText = (page: Page) => plainify(page.summary ?? '');
 
+/** Whether the page's URL can carry a Hub billing session (`?session=`), a bearer credential that analytics must not record. */
+export function carriesHubSession(page: Page): boolean {
+  return page.type === 'hub-billing' || page.type === 'hub-register';
+}
+
 /** Whether the page shows the Hub lockup in the nav. */
 export function isHubNav(page: Page): boolean {
   return Boolean(page.params.hubNav) || page.path.startsWith(`${languagePrefix(page.lang)}/hub/`) || page.type === 'solutions';

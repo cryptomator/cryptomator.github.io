@@ -2,10 +2,12 @@
 interface Props {
   /** The logo's classes; without them the wordmark renders alone. */
   logoClass?: string;
+  /** On a dark background the wordmark takes the primary color, since the Hub color does not read there. */
+  onDark?: boolean;
 }
 
-const { logoClass } = Astro.props;
+const { logoClass, onDark = false } = Astro.props;
 ---
 {/* The logo is decorative next to its own wordmark, hence the empty alt. */}
 {logoClass && <img src="/img/zero-knowledge-bot.svg" class={`${logoClass} aspect-988/877`} alt="" />}
-<span class="font-headline font-bold text-hub pb-px">CRYPTOMATOR HUB</span>
+<span class={`font-headline font-bold ${onDark ? 'text-primary' : 'text-hub'} pb-px`}>CRYPTOMATOR HUB</span>
