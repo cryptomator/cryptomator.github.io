@@ -35,6 +35,8 @@ class AltchaStub extends HTMLElement {
   }
 }
 customElements.define('altcha-widget', AltchaStub);
+// altcha creates its global before it defines the element; Captcha writes its strings there.
+globalThis.$altcha = { i18n: { get: () => undefined, set: () => undefined } } as unknown as typeof $altcha;
 
 const SESSION = 'GET /billing/session/s1';
 const CHECKOUT = 'POST /billing/espocrm/checkout';
@@ -52,7 +54,6 @@ async function mount(routes: Parameters<typeof fakeApi>[0], search = '?session=s
     config,
     m,
     altchaStrings: {},
-    workerUrl: '/worker.js',
     euCountries: [{ code: 'DE', name: 'Germany' }],
     contactSalesUrl: '/contact-sales/',
   }).mount(root);
@@ -110,7 +111,6 @@ describe('HubBilling', () => {
         config,
         m,
         altchaStrings: {},
-        workerUrl: '/worker.js',
         euCountries: [],
         contactSalesUrl: '/',
       }),

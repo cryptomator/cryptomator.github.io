@@ -13,7 +13,6 @@ const props = defineProps<{
   config: HubBillingConfig;
   m: Record<string, string>;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
   euCountries: { code: string; name: string }[];
   contactSalesUrl: string;
 }>();
@@ -158,7 +157,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <div v-show="captchaState === 'error'">
           <Captcha
             :challenge-url="`${config.apiBaseUrl}/billing/customers/challenge`"
-            :worker-url="workerUrl"
             :strings="altchaStrings"
             auto="onload"
             @statechange="captchaState = $event"
@@ -206,7 +204,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <Captcha
           ref="sessionCaptcha"
           :challenge-url="`${config.apiBaseUrl}/billing/session/challenge`"
-          :worker-url="workerUrl"
           :strings="altchaStrings"
           @statechange="captchaState = $event"
           @verified="data.captcha = $event"
@@ -761,7 +758,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                     <Captcha
                       ref="invoiceCaptcha"
                       :challenge-url="`${config.apiBaseUrl}/billing/espocrm/checkout/challenge`"
-                      :worker-url="workerUrl"
                       :strings="altchaStrings"
                       auto="onload"
                       @statechange="onInvoiceCaptchaStateChange"
@@ -942,7 +938,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 <Captcha
                   ref="cardCaptcha"
                   :challenge-url="`${config.apiBaseUrl}/billing/paddle/checkout/challenge`"
-                  :worker-url="workerUrl"
                   :strings="altchaStrings"
                   @statechange="captchaState = $event"
                   @verified="data.cardCaptcha = $event"

@@ -10,9 +10,7 @@ async function mount(webinar: object) {
   fakeApi({ 'GET /connect/contact/webinar/w1': { body: webinar } });
   const root = document.createElement('div');
   document.body.replaceChildren(root);
-  createApp(Webinar, { apiBaseUrl: 'https://api.test', webinarId: 'w1', lang: 'en', m, successEmoji: '', altchaStrings: {}, workerUrl: '/worker.js' }).mount(
-    root,
-  );
+  createApp(Webinar, { apiBaseUrl: 'https://api.test', webinarId: 'w1', lang: 'en', m, successEmoji: '', altchaStrings: {} }).mount(root);
   await settle();
   await nextTick();
   return [...root.querySelectorAll<HTMLElement>(':scope > div > section')];

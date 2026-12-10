@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
@@ -142,7 +141,6 @@ const formMessages = messages(lang, [
                   m={funderMessages}
                   successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_funder_success_title')}`}
                   altchaStrings={altchaStrings}
-                  workerUrl={workerUrl}
                 />
               ) : (
                 <SupporterCertForm
@@ -152,7 +150,6 @@ const formMessages = messages(lang, [
                   m={formMessages}
                   successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_common_success_title')}`}
                   altchaStrings={altchaStrings}
-                  workerUrl={workerUrl}
                 />
               )}
             </div>

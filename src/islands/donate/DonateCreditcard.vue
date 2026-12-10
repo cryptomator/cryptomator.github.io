@@ -28,7 +28,6 @@ const props = defineProps<{
   m: Record<string, string>;
   successMessage: string;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const oneTimeCaptcha = useTemplateRef<InstanceType<typeof Captcha>>('oneTimeCaptcha');
@@ -219,7 +218,6 @@ function checkoutRecurring() {
           <Captcha
             ref="oneTimeCaptcha"
             :challenge-url="`${apiBaseUrl}/donations/stripe/payments/challenge`"
-            :worker-url="workerUrl"
             :strings="altchaStrings"
             @statechange="oneTime.captchaState = $event"
             @verified="oneTime.captcha = $event"
@@ -243,7 +241,6 @@ function checkoutRecurring() {
         <Captcha
           ref="recurringCaptcha"
           :challenge-url="`${apiBaseUrl}/donations/stripe/subscriptions/challenge`"
-          :worker-url="workerUrl"
           :strings="altchaStrings"
           @statechange="recurring.captchaState = $event"
           @verified="recurring.captcha = $event"

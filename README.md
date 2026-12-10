@@ -6,8 +6,9 @@
 
 - Node.js (the version in `.nvmrc`)
 - pnpm
-- Font Awesome Pro auth token, stored in the `FONTAWESOME_AUTH_TOKEN` environment
-  variable
+- Font Awesome Pro auth token, configured once outside the repo with
+  `pnpm config set //npm.fontawesome.com/:_authToken <token>` (pnpm does not read
+  credentials from the project `.npmrc`)
 
 ## Building
 

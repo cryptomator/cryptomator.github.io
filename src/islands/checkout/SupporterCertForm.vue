@@ -13,7 +13,6 @@ const props = defineProps<{
   m: Record<string, string>;
   successTitle: string;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const fields: Record<string, string> = {
@@ -141,7 +140,6 @@ function request() {
         <Captcha
           ref="captcha"
           :challenge-url="`${apiBaseUrl}/connect/contact/challenge`"
-          :worker-url="workerUrl"
           :strings="altchaStrings"
           @statechange="captchaState = $event"
           @verified="submitData.captcha = $event"

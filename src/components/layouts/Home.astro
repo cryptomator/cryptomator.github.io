@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
@@ -304,7 +303,6 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
       buttonClass="btn-primary"
       umamiEvent="home-newsletter-form"
       altchaStrings={messages(lang, ALTCHA_KEYS)}
-      workerUrl={workerUrl}
     />
 
     <div class="flex justify-center gap-2">

@@ -1,25 +1,33 @@
-import { describe, expect, it } from 'vitest';
-import { createApp, createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createApp, h } from 'vue';
 import { messages } from '@/lib/i18n';
-import { ALTCHA_KEYS } from './altcha-strings';
+import { ALTCHA_KEYS, altchaStrings } from './altcha-strings';
 import Captcha from './Captcha.vue';
 
-async function stringsAttribute(lang: 'en' | 'de') {
-  const html = await renderToString(
-    createSSRApp({ render: () => h(Captcha, { challengeUrl: '/challenge', workerUrl: '/worker.js', strings: messages(lang, ALTCHA_KEYS) }) }),
-  );
-  const value = /strings="([^"]*)"/
-    .exec(html)![1]
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&');
-  return JSON.parse(value);
+const assigned: Record<string, unknown> = {};
+class WidgetStub extends HTMLElement {}
+for (const key of ['auto', 'display']) {
+  Object.defineProperty(WidgetStub.prototype, key, { set: (value) => (assigned[key] = value), configurable: true });
+}
+customElements.define('altcha-widget', WidgetStub);
+
+const i18n: Record<string, Record<string, string>> = {};
+globalThis.$altcha = {
+  i18n: { get: (lang: string) => i18n[lang], set: (lang: string, strings: Record<string, string>) => (i18n[lang] = strings) },
+} as unknown as typeof $altcha;
+
+function mount(lang: 'en' | 'de', auto?: string) {
+  createApp({ render: () => h(Captcha, { challengeUrl: '/challenge', strings: messages(lang, ALTCHA_KEYS), auto }) }).mount(document.createElement('div'));
 }
 
+afterEach(() => {
+  for (const key of Object.keys(assigned)) delete assigned[key];
+  for (const key of Object.keys(i18n)) delete i18n[key];
+});
+
 describe('Captcha', () => {
-  it('passes the English strings under the widget keys', async () => {
-    expect(await stringsAttribute('en')).toEqual({
+  it('maps the site strings onto the widget keys', () => {
+    expect(altchaStrings(messages('en', ALTCHA_KEYS))).toEqual({
       label: "I'm not a bot",
       error: 'Verification failed. Try again later.',
       expired: 'Verification expired. Try again.',
@@ -29,26 +37,22 @@ describe('Captcha', () => {
     });
   });
 
-  it('passes the German strings under the widget keys', async () => {
-    const strings = await stringsAttribute('de');
-    expect(Object.keys(strings)).toEqual(['label', 'error', 'expired', 'verified', 'verifying', 'waitAlert']);
-    expect(strings.label).toBe('Ich bin kein Bot');
+  it('overrides the widget translation of the page language, keeping its other strings', async () => {
+    document.documentElement.lang = 'de';
+    i18n.de = { label: 'Ich bin kein Roboter', verificationRequired: 'Überprüfung erforderlich!' };
+    mount('de');
+    await customElements.whenDefined('altcha-widget');
+    expect(i18n.de.label).toBe('Ich bin kein Bot');
+    expect(i18n.de.verificationRequired).toBe('Überprüfung erforderlich!');
   });
 
-  it('leaves the widget its own auto default when it floats', async () => {
-    const assigned: Record<string, unknown> = {};
-    class WidgetStub extends HTMLElement {}
-    for (const key of ['auto', 'floating']) {
-      Object.defineProperty(WidgetStub.prototype, key, { set: (value) => (assigned[key] = value), configurable: true });
-    }
-    customElements.define('altcha-widget', WidgetStub);
-    const mount = (auto?: string) => {
-      const root = document.createElement('div');
-      createApp({ render: () => h(Captcha, { challengeUrl: '/challenge', workerUrl: '/worker.js', strings: messages('en', ALTCHA_KEYS), auto }) }).mount(root);
-    };
-    mount();
-    expect(assigned).toStrictEqual({ floating: 'auto' });
-    mount('onload');
-    expect(assigned).toStrictEqual({ floating: 'auto', auto: 'onload' });
+  it('floats without an auto trigger, so the widget intercepts its form submit', () => {
+    mount('en');
+    expect(assigned).toStrictEqual({ display: 'floating' });
+  });
+
+  it('passes only the auto trigger when one is given', () => {
+    mount('en', 'onload');
+    expect(assigned).toStrictEqual({ auto: 'onload' });
   });
 });

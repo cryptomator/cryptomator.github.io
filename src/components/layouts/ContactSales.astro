@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import ContactSalesForm from '@/islands/forms/ContactSalesForm.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -49,7 +48,7 @@ const m = messages(lang, [
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <ContactSalesForm client:load apiBaseUrl={params.apiBaseUrl} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl}>
+    <ContactSalesForm client:load apiBaseUrl={params.apiBaseUrl} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)}>
       <Fragment slot="sidebar">
         <div class="space-y-8">
           {/* What happens next section */}
