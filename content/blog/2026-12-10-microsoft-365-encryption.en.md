@@ -4,7 +4,7 @@ slug: microsoft-365-encryption
 date: 2026-12-10
 tags: [cryptomator, hub]
 
-summary: "Microsoft 365 is where most companies keep their most sensitive files. But who holds the keys? Why OneDrive and SharePoint need client-side encryption and how Cryptomator Hub adds it without changing existing workflows."
+summary: "Microsoft 365 is where most companies keep their most sensitive files. But who holds the keys? Why OneDrive and SharePoint need client-side encryption and how Cryptomator Hub adds it without switching storage providers."
 
 ogimage:
   relsrc: /img/blog/microsoft-365-encryption.png
@@ -59,7 +59,7 @@ At the same time, European regulation is raising the bar. With the **NIS-2 direc
 
 Three points are particularly relevant:
 
-- The required risk management measures **explicitly include policies on the use of cryptography and encryption** (Art. 21).
+- The required risk management measures **explicitly include policies on the use of cryptography and, where appropriate, encryption** (Art. 21).
 - **Supply chain security** is also one of the obligations, and that includes the cloud provider.
 - **Management is directly responsible.** Executives must approve and oversee the measures and can be held personally liable.
 
@@ -93,13 +93,13 @@ The approach is simple. **Microsoft 365 stays in place and is complemented by a 
 | Access management | Microsoft 365 permissions | Additional vault access via Hub, with users and groups from Entra ID |
 | Copilot and search | Index all content users have access to | Can't read vault contents |
 | Browser editing and co-authoring | ✓ | Not for files inside vaults |
-| Migration effort | – | None, vaults live in the existing OneDrive and SharePoint |
+| Migration effort | – | No change of provider; sensitive files are moved into a vault in the existing OneDrive or SharePoint |
 
 ## Conclusion
 
 Microsoft 365 will continue to be used in most companies. However, the more critical the data, the less companies should rely on someone else's keys, someone else's jurisdiction, and someone else's promises. **Client-side encryption returns control to the company.**
 
-Cryptomator Hub adds exactly this layer to OneDrive and SharePoint, without migration, without shared passwords, and without changes to existing workflows.
+Cryptomator Hub adds exactly this layer to OneDrive and SharePoint, without switching storage providers, without shared passwords, and with the familiar desktop apps.
 
 ## Try Cryptomator Hub With Microsoft 365
 

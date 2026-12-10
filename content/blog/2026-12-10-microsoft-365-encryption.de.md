@@ -4,7 +4,7 @@ slug: microsoft-365-encryption
 date: 2026-12-10
 tags: [cryptomator, hub]
 
-summary: "In Microsoft 365 liegen bei den meisten Unternehmen die sensibelsten Dateien. Doch wer verfügt über die Schlüssel? Warum OneDrive und SharePoint client-seitige Verschlüsselung brauchen und wie Cryptomator Hub sie ohne neue Arbeitsabläufe ergänzt."
+summary: "In Microsoft 365 liegen bei den meisten Unternehmen die sensibelsten Dateien. Doch wer verfügt über die Schlüssel? Warum OneDrive und SharePoint client-seitige Verschlüsselung brauchen und wie Cryptomator Hub sie ohne Wechsel des Speicheranbieters ergänzt."
 
 ogimage:
   relsrc: /img/blog/microsoft-365-encryption.png
@@ -59,7 +59,7 @@ Gleichzeitig erhöht die europäische Regulierung die Anforderungen. Mit der **N
 
 Besonders relevant sind dabei drei Punkte:
 
-- Die geforderten Risikomanagementmaßnahmen umfassen **ausdrücklich Konzepte für den Einsatz von Kryptografie und Verschlüsselung** (Art. 21).
+- Die geforderten Risikomanagementmaßnahmen umfassen **ausdrücklich Konzepte für den Einsatz von Kryptografie und gegebenenfalls Verschlüsselung** (Art. 21).
 - Auch die **Sicherheit der Lieferkette** gehört zu den Pflichten, und dazu zählt der Cloud-Anbieter.
 - **Die Geschäftsleitung steht direkt in der Verantwortung.** Sie muss die Maßnahmen billigen und überwachen und kann persönlich haftbar gemacht werden.
 
@@ -93,13 +93,13 @@ Der Ansatz ist einfach. **Microsoft 365 bleibt im Einsatz und wird um eine Siche
 | Zugriffsverwaltung | Berechtigungen in Microsoft 365 | Zusätzlicher Tresorzugriff über Hub, mit Nutzer:innen und Gruppen aus Entra ID |
 | Copilot und Suche | Indexieren alle Inhalte, auf die Nutzer:innen Zugriff haben | Können Tresorinhalte nicht lesen |
 | Bearbeitung im Browser und Co-Authoring | ✓ | Nicht für Dateien im Tresor |
-| Migrationsaufwand | – | Keiner, die Tresore liegen im bestehenden OneDrive und SharePoint |
+| Migrationsaufwand | – | Kein Anbieterwechsel, sensible Dateien werden in einen Tresor im bestehenden OneDrive oder SharePoint verschoben |
 
 ## Fazit
 
 Microsoft 365 wird auch weiterhin in den meisten Unternehmen genutzt. Je kritischer die Daten sind, desto weniger sollten sich Unternehmen jedoch auf fremde Schlüssel, fremde Rechtsordnungen und fremde Versprechen verlassen. **Client-seitige Verschlüsselung gibt die Kontrolle an das Unternehmen zurück.**
 
-Cryptomator Hub ergänzt OneDrive und SharePoint um genau diese Schicht, und zwar ohne Migration, ohne geteilte Passwörter und ohne Änderungen an bestehenden Arbeitsabläufen.
+Cryptomator Hub ergänzt OneDrive und SharePoint um genau diese Schicht, und zwar ohne Wechsel des Speicheranbieters, ohne geteilte Passwörter und mit den gewohnten Desktop-Apps.
 
 ## Cryptomator Hub mit Microsoft 365 testen
 
