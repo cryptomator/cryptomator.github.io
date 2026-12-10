@@ -1,17 +1,21 @@
+import { readFileSync } from 'node:fs';
 import type { Entry } from './content';
-import { readContentEntries } from './content-files.mjs';
 import { dateParts } from './permalinks.mjs';
 
-let sources: Map<string, string> | undefined;
+const sources = new Map<string, { digest: Entry['digest']; source: string }>();
 
-/** The entry's raw file, front matter included. */
+/**
+ * The entry's raw file, front matter included. It is read again whenever the content layer's
+ * digest of the file changes, so the dev server sees new files and edits.
+ */
 export function sourceOf(entry: Entry): string {
-  sources ??= new Map(readContentEntries().map(({ id, source }: { id: string; source: string }) => [id, source]));
-  const source = sources.get(entry.id);
-  if (source === undefined) {
-    throw new Error(`Content entry "${entry.id}" has no file`);
+  const filePath = entry.filePath!;
+  let cached = sources.get(filePath);
+  if (!cached || cached.digest !== entry.digest) {
+    cached = { digest: entry.digest, source: readFileSync(filePath, 'utf8') };
+    sources.set(filePath, cached);
   }
-  return source;
+  return cached.source;
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
