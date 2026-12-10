@@ -7,10 +7,15 @@ const ABSOLUTE_URL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 const URL_PARTS = /^([^?#]*)(\?[^#]*)?(#.*)?$/;
 
 let index;
+let indexedEntries;
 
-// Every published entry's URL by id.
+// Every published entry's URL by id, rebuilt when the dev server has re-read the files.
 function contentIndex() {
-  index ??= new Map(readContentEntries().map(({ id, data, source }) => [id, published(data) ? encodeURI(permalinkOf(id, data, source)) : undefined]));
+  const entries = readContentEntries();
+  if (entries !== indexedEntries) {
+    index = new Map(entries.map(({ id, data, source }) => [id, published(data) ? encodeURI(permalinkOf(id, data, source)) : undefined]));
+    indexedEntries = entries;
+  }
   return index;
 }
 
