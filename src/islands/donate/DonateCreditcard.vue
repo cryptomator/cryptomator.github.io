@@ -124,28 +124,29 @@ function checkoutRecurring() {
     <div v-show="!oneTime.success">
       <div class="flex flex-wrap md:flex-nowrap">
         <div class="w-full mb-4 md:w-1/2 md:pr-3">
-          <label class="label-uppercase mb-2">{{ m.donate_creditcard_amount }}</label>
+          <label class="label-uppercase mb-2" for="donate-amount">{{ m.donate_creditcard_amount }}</label>
           <div class="flex items-center rounded-sm bg-gray-300">
             <div class="shrink-0 relative text-gray-700 w-16">
-              <select v-model="currency" class="w-full rounded-l border-gray-300 bg-gray-300 focus:ring-0 focus:border-secondary">
+              <select v-model="currency" :aria-label="m.donate_creditcard_currency" class="w-full rounded-l border-gray-300 bg-gray-300 focus:ring-0 focus:border-secondary">
                 <option value="EUR">€</option>
                 <option value="USD">$</option>
               </select>
             </div>
-            <input v-model="amount" type="number" min="1" step="1" class="grow min-w-0 text-right input-box rounded-none" :placeholder="m.donate_creditcard_amount_placeholder" required />
+            <input id="donate-amount" v-model="amount" type="number" min="1" step="1" class="grow min-w-0 text-right input-box rounded-none" :placeholder="m.donate_creditcard_amount_placeholder" required />
             <div class="shrink-0 text-gray-700 px-3">{{ m.donate_creditcard_amount_suffix }}</div>
           </div>
         </div>
 
         <div class="w-full mb-4 md:w-1/2 md:pl-3">
-          <label class="label-uppercase mb-2">{{ m.donate_creditcard_frequency }}</label>
-          <div class="flex">
+          <p id="donate-frequency" class="label-uppercase mb-2">{{ m.donate_creditcard_frequency }}</p>
+          <div class="flex" role="group" aria-labelledby="donate-frequency">
             <button
               v-for="(option, index) in (['once', 'recurring'] as const)"
               :key="option"
               type="button"
               class="w-1/2 py-2 border border-gray-300 bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary"
               :class="[index === 0 ? 'rounded-l' : 'rounded-r', { 'border-gray-400 bg-gray-400 text-gray-800 font-medium': frequency === option }]"
+              :aria-pressed="frequency === option"
               @click="frequency = option"
             >
               <i v-if="frequency === option" class="fa-solid fa-check"></i>
@@ -157,9 +158,9 @@ function checkoutRecurring() {
 
       <form v-show="frequency === 'once'" @submit.prevent="charge">
         <div class="mb-4">
-          <label class="label-uppercase mb-2">{{ m.donate_creditcard_number }}</label>
+          <label class="label-uppercase mb-2" for="donate-card-number">{{ m.donate_creditcard_number }}</label>
           <div>
-            <input v-show="!cardReady" type="text" class="input-box w-full" :placeholder="stripeLoading ? m.donate_creditcard_once_loading : undefined" :disabled="stripeLoading" @focus="initStripeField" />
+            <input v-show="!cardReady" id="donate-card-number" type="text" class="input-box w-full" :placeholder="stripeLoading ? m.donate_creditcard_once_loading : undefined" :disabled="stripeLoading" @focus="initStripeField" />
             <div v-show="cardReady" ref="cardElement"></div>
           </div>
         </div>

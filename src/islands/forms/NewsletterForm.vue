@@ -55,7 +55,7 @@ function subscribe() {
     <form v-show="!data.success" ref="form" class="max-w-xl mx-auto mb-4" @submit.prevent="subscribe">
       <p class="font-p mb-4" v-html="instruction"></p>
       <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-        <input v-model="data.email" type="email" :class="inputClass" :placeholder="placeholder" required @blur="markInvalid" />
+        <input v-model="data.email" type="email" :class="inputClass" :placeholder="placeholder" :aria-label="placeholder" required @blur="markInvalid" />
         <button :disabled="!captcha?.ready || data.inProgress || !data.acceptTerms || captchaState === 'verifying'" type="submit" :class="buttonClass" class="shrink-0 flex items-center gap-1 btn rounded-l-none px-4" :data-umami-event="umamiEvent">
           <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-envelope'" class="fa-solid" aria-hidden="true"></i> {{ subscribeLabel }}
         </button>

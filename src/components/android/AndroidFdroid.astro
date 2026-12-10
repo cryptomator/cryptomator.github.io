@@ -36,7 +36,7 @@ const { lang } = page;
       <details class="group mb-4">
         <summary class="block text-link text-xs cursor-pointer list-none [&::-webkit-details-marker]:hidden" data-umami-event="android-fdroid-cryptomator-repo-qr-code"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> {t(lang, 'android_fdroid_qr_code')}</summary>
         <div class="mt-4">
-          <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg"/>
+          <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg" alt={t(lang, 'android_fdroid_qr_code')}/>
         </div>
       </details>
       <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_cryptomator_cloud_exclusion')}`}></p>
@@ -44,7 +44,7 @@ const { lang } = page;
 
     <div class="px-4 pt-4 pb-8 hidden group-has-[input[value=main-repo]:checked]/fdroid:block">
       <a href="https://f-droid.org/packages/org.cryptomator.lite" role="button" data-umami-event="android-fdroid-main-repo-link">
-        <img class="h-10 mx-auto mb-4" src={page.params.fdroidMainRepoImageUrl} loading="lazy" decoding="async">
+        <img class="h-10 mx-auto mb-4" src={page.params.fdroidMainRepoImageUrl} alt="F-Droid" loading="lazy" decoding="async">
       </a>
       <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_main_cloud_exclusion')}`}></p>
     </div>

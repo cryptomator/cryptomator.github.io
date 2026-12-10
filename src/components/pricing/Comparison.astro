@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '@/lib/content';
-import { sharedData } from '@/lib/data';
+import { sharedData, type Data } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import ComparisonAction from './ComparisonAction.astro';
 import ComparisonPrice from './ComparisonPrice.astro';
@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const plans = comparisonPlans(lang);
-const sections: { SectionKey: string; Rows: Record<string, any>[] }[] = sharedData('pricing_comparison');
+const sections: { SectionKey: string; Rows: Record<string, Data>[] }[] = sharedData('pricing_comparison');
 const sides = ['first', 'second'] as const;
 const label = (plan: (typeof plans)[number]) => plan.tier || plan.brand;
 ---

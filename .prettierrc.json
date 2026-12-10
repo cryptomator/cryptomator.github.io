@@ -1,0 +1,13 @@
+{
+  "singleQuote": true,
+  "printWidth": 160,
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./src/styles/main.css",
+  "astroCompressHTML": "none",
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": { "parser": "astro" }
+    }
+  ]
+}

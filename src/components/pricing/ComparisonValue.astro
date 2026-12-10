@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '@/lib/content';
+import type { Data } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import type { Plan } from './plans';
 
@@ -7,7 +8,7 @@ type ComparisonCell = boolean | number | string | { Text: string };
 
 interface Props {
   lang: Lang;
-  row: Record<string, any>;
+  row: Record<string, Data>;
   plan: Plan;
 }
 

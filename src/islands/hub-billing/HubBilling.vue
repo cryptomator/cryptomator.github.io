@@ -177,7 +177,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
             {{ m.hub_billing_createsession_email_description }}
           </p>
           <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-            <input v-model="data.email" required type="email" class="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary" :placeholder="m.hub_billing_createsession_email_placeholder" />
+            <input v-model="data.email" required type="email" class="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary" :placeholder="m.hub_billing_createsession_email_placeholder" :aria-label="m.hub_billing_createsession_email_placeholder" />
             <button :disabled="!sessionCaptcha?.ready || data.inProgress || captchaState === 'verifying'" type="submit" class="shrink-0 flex items-center gap-1 btn btn-hub rounded-l-none px-4">
               <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-paper-plane'" class="fa-solid" aria-hidden="true"></i>
               {{ m.hub_billing_createsession_submit }}
@@ -352,7 +352,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                   <h3 id="change-seats-modal-title" class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_manage_change_quantity_title }}</h3>
                   <div v-show="!data.changeSeatsModal.confirmation">
                     <p class="font-p mb-4">{{ m.hub_billing_manage_change_quantity_description }}</p>
-                    <input v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" required @blur="markInvalid" />
+                    <input v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" :aria-label="m.hub_billing_manage_status_quantity_description" required @blur="markInvalid" />
                     <p class="text-xs text-gray-600 mb-4">{{ m.hub_billing_manage_change_quantity_amount_description }}</p>
                   </div>
                   <div v-if="data.changeSeatsModal.confirmation">
@@ -432,6 +432,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
     <div v-else-if="data.state === 'NEW_CUSTOMER'">
       <dialog v-if="data.paymentMethod === 'invoice'" ref="invoiceDialog" class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75" aria-labelledby="invoice-checkout-modal-title" @cancel="holdDialogWhileInProgress" @close="hub.onInvoiceCheckoutModalClosed()">
         <div class="flex items-end md:items-center justify-center min-h-full p-4 text-center md:p-0">
+          <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Enter in the dialog's fields presses its buy button, a type="button" that implicit submission skips. -->
           <div class="relative white-box text-left overflow-hidden md:my-8 md:max-w-3xl md:w-full" @keydown.enter="onInvoiceDialogEnter">
             <button :disabled="data.inProgress" type="button" class="absolute top-3 right-4 text-gray-500 hover:text-gray-700" :aria-label="m.modal_cancel" @click="data.invoiceCheckoutModal.open = false">
               <i class="fa-solid fa-times" aria-hidden="true"></i>
@@ -580,19 +581,22 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
           <div class="p-4 border-b border-hub">
             <h2 class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub mb-4">{{ m.hub_billing_checkout_standard_title }}</h2>
             <div v-if="data.terms?.unit_price == null" class="flex items-center gap-2">
+              <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- A pointer shortcut; the switch beside it is the keyboard path. -->
               <span class="uppercase tracking-wide text-xs font-bold cursor-pointer" :class="data.billingInterval === 'monthly' ? 'text-gray-700' : 'text-gray-500'" @click="data.paymentMethod !== 'invoice' && (data.billingInterval = 'monthly')">{{ m.hub_billing_monthly }}</span>
               <button
                 type="button"
                 class="relative inline-flex h-4 w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-hub transition-colors duration-200 ease-in-out focus:outline-hidden focus:ring-1 focus:ring-hub focus:ring-offset-1"
                 role="switch"
+                :aria-checked="data.billingInterval === 'yearly'"
+                aria-labelledby="billing-interval-yearly"
                 :disabled="data.paymentMethod === 'invoice'"
                 :class="{ 'opacity-50 cursor-not-allowed': data.paymentMethod === 'invoice' }"
                 @click="toggleBillingInterval"
               >
-                <span class="sr-only">Toggle billing interval</span>
                 <span aria-hidden="true" class="pointer-events-none inline-block size-3 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out" :class="data.billingInterval === 'monthly' ? 'translate-x-0' : 'translate-x-4'"></span>
               </button>
-              <span class="uppercase tracking-wide text-xs font-bold cursor-pointer" :class="data.billingInterval === 'yearly' ? 'text-gray-700' : 'text-gray-500'" @click="data.billingInterval = 'yearly'">{{ m.hub_billing_yearly }}</span>
+              <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- A pointer shortcut; the switch beside it is the keyboard path. -->
+              <span id="billing-interval-yearly" class="uppercase tracking-wide text-xs font-bold cursor-pointer" :class="data.billingInterval === 'yearly' ? 'text-gray-700' : 'text-gray-500'" @click="data.billingInterval = 'yearly'">{{ m.hub_billing_yearly }}</span>
               <span v-if="(data.savingsPercent ?? 0) > 0" class="px-2 py-0.5 rounded-full text-xs font-medium bg-primary text-white">{{ m.hub_billing_save }} {{ data.savingsPercent }}%</span>
             </div>
             <p class="flex items-baseline gap-2">
@@ -604,24 +608,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
           <div class="px-4 py-8">
             <div class="flex flex-wrap md:flex-nowrap">
               <div class="w-full mb-4 md:w-1/2 md:pr-3">
-                <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_standard_hubid }}</label>
-                <input v-model="data.hubId" type="text" class="input-box w-full mb-2" readonly />
+                <label class="label-uppercase mb-2" for="checkout-hub-id">{{ m.hub_billing_checkout_standard_hubid }}</label>
+                <input id="checkout-hub-id" v-model="data.hubId" type="text" class="input-box w-full mb-2" readonly />
                 <p class="text-xs text-gray-600">{{ m.hub_billing_checkout_standard_hubid_description }}</p>
               </div>
               <div class="w-full mb-4 md:w-1/2 md:pl-3">
-                <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_standard_quantity }}</label>
-                <input v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" required @blur="markInvalid" />
+                <label class="label-uppercase mb-2" for="checkout-quantity">{{ m.hub_billing_checkout_standard_quantity }}</label>
+                <input id="checkout-quantity" v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" required @blur="markInvalid" />
                 <p class="text-xs text-gray-600">{{ m.hub_billing_checkout_standard_quantity_description }}</p>
               </div>
             </div>
             <div class="mb-4">
-              <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_payment_method }}</label>
-              <div class="flex">
-                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'card' }" @click="data.paymentMethod = 'card'">
+              <p id="checkout-payment-method" class="label-uppercase mb-2">{{ m.hub_billing_checkout_payment_method }}</p>
+              <div class="flex" role="group" aria-labelledby="checkout-payment-method">
+                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'card' }" :aria-pressed="data.paymentMethod === 'card'" @click="data.paymentMethod = 'card'">
                   <i class="fa-solid fa-credit-card"></i>
                   {{ m.hub_billing_checkout_payment_method_card }}
                 </button>
-                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'invoice' }" @click="selectInvoicePayment">
+                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'invoice' }" :aria-pressed="data.paymentMethod === 'invoice'" @click="selectInvoicePayment">
                   <i class="fa-solid fa-file-invoice"></i>
                   {{ m.hub_billing_checkout_payment_method_invoice }}
                 </button>

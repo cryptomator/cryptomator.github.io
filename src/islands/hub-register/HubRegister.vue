@@ -61,7 +61,7 @@ onMounted(() => {
         <div class="flex flex-col col-span-6 lg:col-span-4">
           <p class="hidden md:block font-p text-sm text-gray-500 mb-2">{{ stepsTitle('hub_managed_steps_title') }}</p>
           <h2 class="font-h2 mb-6">{{ m.hub_ce_registration_step_1_title }}</h2>
-          <input id="email" ref="emailInput" v-model="submitData.email" type="email" class="block input-box w-full mb-8" :placeholder="m.hub_ce_registration_step_1_email_placeholder" required @blur="markInvalid" />
+          <input id="email" ref="emailInput" v-model="submitData.email" type="email" class="block input-box w-full mb-8" :placeholder="m.hub_ce_registration_step_1_email_placeholder" :aria-label="m.hub_ce_registration_step_1_email_placeholder" required @blur="markInvalid" />
           <div class="mt-auto">
             <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mb-2">{{ feedback.errorMessage }}</p>
             <button type="submit" :disabled="feedback.inProgress || !submitData.hubId || !submitData.returnUrl" class="btn btn-hub w-full md:w-64" data-umami-event="hub-ce-registration-step-1">

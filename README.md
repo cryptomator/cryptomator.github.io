@@ -15,11 +15,12 @@ machine and it will auto-provision the right pnpm release on first use.
 
 1. `pnpm install`
 1. run Astro
-  * for local development run `pnpm dev` (http://localhost:1313/)
-  * for a production build run `pnpm build` (output in `dist/prod`)
-  * for a staging build run `pnpm build:staging` (output in `dist/staging`)
-  * to test a build against a local api, run `pnpm build:development` and serve it with `pnpm preview --outDir dist/development`. The api's CORS allows only `http://localhost:1313`, so stop `pnpm dev` first, or preview falls back to another port
-  * to serve a build locally run `pnpm preview --outDir dist/prod`
+   * for local development run `pnpm dev` (http://localhost:1313/)
+   * for a production build run `pnpm build` (output in `dist/prod`)
+   * for a staging build run `pnpm build:staging` (output in `dist/staging`)
+   * to test a build against a local api, run `pnpm build:development` and serve it with `pnpm preview --outDir dist/development`. The api's CORS allows only `http://localhost:1313`, so stop `pnpm dev` first, or preview falls back to another port
+   * to serve a build locally run `pnpm preview --outDir dist/prod`
+1. before pushing, run the checks CI runs: `pnpm lint`, `pnpm format:check`, `pnpm check` and `pnpm test`. `pnpm lint:fix` and `pnpm format` apply the lint and format fixes. The pre-commit hook that `pnpm install` sets up lints and formats the staged files
 
 ### Update policy
 

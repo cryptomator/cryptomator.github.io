@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref, useTemplateRef } from 'vue';
+import { reactive, ref, useId, useTemplateRef } from 'vue';
 import { postJson } from '@/client/api';
 import Captcha from '@/islands/shared/Captcha.vue';
 import Checkbox from '@/islands/shared/Checkbox.vue';
@@ -23,6 +23,7 @@ const feedback = reactive({ success: false, inProgress: false, errorMessage: '' 
 const submitData = reactive<Record<string, string | null>>({ captcha: null, type: props.type, email: '', ...fields });
 const acceptTerms = ref(false);
 const captchaState = ref<string | null>(null);
+const id = useId();
 
 function onSubmit() {
   request();
@@ -56,25 +57,25 @@ function request() {
     <form v-show="!feedback.success" ref="form" @submit.prevent="onSubmit">
       <template v-if="type === 'contributor'">
         <div class="mb-4">
-          <label class="label-uppercase mb-2">{{ m.supporter_cert_contributor_github_username }}</label>
-          <input v-model="submitData.github_username" type="text" class="input-box w-full" pattern="^[A-Za-z\d](?:[A-Za-z\d]|-(?=[A-Za-z\d])){0,38}$" maxlength="39" :placeholder="m.supporter_cert_contributor_github_username_placeholder" required @blur="markInvalid" />
+          <label class="label-uppercase mb-2" :for="`${id}-github_username`">{{ m.supporter_cert_contributor_github_username }}</label>
+          <input :id="`${id}-github_username`" v-model="submitData.github_username" type="text" class="input-box w-full" pattern="^[A-Za-z\d](?:[A-Za-z\d]|-(?=[A-Za-z\d])){0,38}$" maxlength="39" :placeholder="m.supporter_cert_contributor_github_username_placeholder" required @blur="markInvalid" />
         </div>
         <div class="mb-4">
-          <label class="label-uppercase mb-2">{{ m.supporter_cert_contributor_github_contribution_link }}</label>
-          <input v-model="submitData.github_contribution_link" type="url" class="input-box w-full" :placeholder="m.supporter_cert_contributor_github_contribution_link_placeholder" required @blur="markInvalid" />
+          <label class="label-uppercase mb-2" :for="`${id}-github_contribution_link`">{{ m.supporter_cert_contributor_github_contribution_link }}</label>
+          <input :id="`${id}-github_contribution_link`" v-model="submitData.github_contribution_link" type="url" class="input-box w-full" :placeholder="m.supporter_cert_contributor_github_contribution_link_placeholder" required @blur="markInvalid" />
         </div>
       </template>
       <div v-else-if="type === 'influencer'" class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.supporter_cert_influencer_reference }}</label>
-        <textarea v-model="submitData.reference" class="input-box w-full" rows="5" maxlength="800" :placeholder="m.supporter_cert_influencer_reference_placeholder" required @blur="markInvalid"></textarea>
+        <label class="label-uppercase mb-2" :for="`${id}-reference`">{{ m.supporter_cert_influencer_reference }}</label>
+        <textarea :id="`${id}-reference`" v-model="submitData.reference" class="input-box w-full" rows="5" maxlength="800" :placeholder="m.supporter_cert_influencer_reference_placeholder" required @blur="markInvalid"></textarea>
       </div>
       <div v-else class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.supporter_cert_other_reason }}</label>
-        <textarea v-model="submitData.reason" class="input-box w-full" rows="5" maxlength="800" :placeholder="m.supporter_cert_other_reason_placeholder" required @blur="markInvalid"></textarea>
+        <label class="label-uppercase mb-2" :for="`${id}-reason`">{{ m.supporter_cert_other_reason }}</label>
+        <textarea :id="`${id}-reason`" v-model="submitData.reason" class="input-box w-full" rows="5" maxlength="800" :placeholder="m.supporter_cert_other_reason_placeholder" required @blur="markInvalid"></textarea>
       </div>
       <div class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.supporter_cert_common_email }}</label>
-        <input v-model="submitData.email" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_placeholder" required @blur="markInvalid" />
+        <label class="label-uppercase mb-2" :for="`${id}-email`">{{ m.supporter_cert_common_email }}</label>
+        <input :id="`${id}-email`" v-model="submitData.email" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_placeholder" required @blur="markInvalid" />
       </div>
       <div class="text-center mt-8">
         <p v-if="type === 'contributor'" class="font-p mb-4" v-html="m.supporter_cert_contributor_instruction"></p>

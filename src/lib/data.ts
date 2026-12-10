@@ -1,7 +1,8 @@
 import { parse } from 'yaml';
 import type { Lang } from './content';
 
-type Data = any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- `data/` YAML and front matter carry no schema; each template reads the keys its file spells.
+export type Data = any;
 
 const files = import.meta.glob<string>(['../../data/**/*.yaml', '!../../data/params/**'], { query: '?raw', import: 'default', eager: true });
 

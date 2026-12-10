@@ -71,7 +71,7 @@ onMounted(() => {
           <div class="flex flex-col col-span-6 lg:col-span-4">
             <p class="hidden md:block font-p text-sm text-gray-500 mb-2">{{ stepsTitle() }}</p>
             <h2 class="font-h2 mb-6">{{ m.hub_managed_step_1_title }}</h2>
-            <input id="email" v-model="submitData.email" type="email" class="block input-box w-full mb-8" :placeholder="m.hub_managed_step_1_email_placeholder" required data-step-field @blur="markInvalid" />
+            <input id="email" v-model="submitData.email" type="email" class="block input-box w-full mb-8" :placeholder="m.hub_managed_step_1_email_placeholder" :aria-label="m.hub_managed_step_1_email_placeholder" required data-step-field @blur="markInvalid" />
             <div class="mt-auto">
               <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mb-2">{{ feedback.errorMessage }}</p>
               <button type="submit" :disabled="!hydrated || feedback.inProgress" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-1">
@@ -86,10 +86,10 @@ onMounted(() => {
           <div class="flex flex-col col-span-6 lg:col-span-4">
             <p class="hidden md:block font-p text-sm text-gray-500 mb-2">{{ stepsTitle() }}</p>
             <h2 class="font-h2 mb-6">{{ m.hub_managed_step_2_title }}</h2>
-            <p class="font-p text-sm mb-2">{{ m.hub_managed_step_2_subdomain_description }}</p>
-            <input id="subdomain" v-model="submitData.subdomain" type="text" pattern="[a-z\d](?:[a-z\d\-]{0,53}[a-z\d])?" class="block input-box w-full mb-4" :placeholder="m.hub_managed_step_2_subdomain_placeholder" maxlength="55" required data-step-field @blur="markInvalid" />
-            <p class="font-p text-sm mb-2">{{ m.hub_managed_step_2_url_description }}</p>
-            <input type="text" class="block input-box w-full mb-8" :value="submitData.subdomain ? subdomainToURL(submitData.subdomain) : `https://<${m.hub_managed_step_2_subdomain_placeholder}>.${hubManagedDomain}`" readonly />
+            <p id="subdomain-description" class="font-p text-sm mb-2">{{ m.hub_managed_step_2_subdomain_description }}</p>
+            <input id="subdomain" v-model="submitData.subdomain" aria-labelledby="subdomain-description" type="text" pattern="[a-z\d](?:[a-z\d\-]{0,53}[a-z\d])?" class="block input-box w-full mb-4" :placeholder="m.hub_managed_step_2_subdomain_placeholder" maxlength="55" required data-step-field @blur="markInvalid" />
+            <p id="hub-url-description" class="font-p text-sm mb-2">{{ m.hub_managed_step_2_url_description }}</p>
+            <input type="text" aria-labelledby="hub-url-description" class="block input-box w-full mb-8" :value="submitData.subdomain ? subdomainToURL(submitData.subdomain) : `https://<${m.hub_managed_step_2_subdomain_placeholder}>.${hubManagedDomain}`" readonly />
             <div class="mt-auto">
               <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mb-2">{{ feedback.errorMessage }}</p>
               <button type="submit" :disabled="feedback.inProgress" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-2">
@@ -104,8 +104,8 @@ onMounted(() => {
           <div class="flex flex-col col-span-6 lg:col-span-4">
             <p class="hidden md:block font-p text-sm text-gray-500 mb-2">{{ stepsTitle() }}</p>
             <h2 class="font-h2 mb-6">{{ m.hub_managed_step_3_title }}</h2>
-            <p class="font-p text-sm mb-2">{{ m.hub_managed_step_3_quantity_description }}</p>
-            <input id="quantity" v-model="submitData.quantity" type="number" min="1" max="10000" step="1" class="block input-box w-full mb-8" :placeholder="m.hub_managed_step_3_quantity_placeholder" required data-step-field @blur="markInvalid" />
+            <p id="quantity-description" class="font-p text-sm mb-2">{{ m.hub_managed_step_3_quantity_description }}</p>
+            <input id="quantity" v-model="submitData.quantity" aria-labelledby="quantity-description" type="number" min="1" max="10000" step="1" class="block input-box w-full mb-8" :placeholder="m.hub_managed_step_3_quantity_placeholder" required data-step-field @blur="markInvalid" />
             <div class="mt-auto">
               <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mb-2">{{ feedback.errorMessage }}</p>
               <button type="submit" :disabled="feedback.inProgress" class="btn btn-hub w-full md:w-64" data-umami-event="hub-managed-step-3">
@@ -134,12 +134,12 @@ onMounted(() => {
                 <span class="font-p text-sm">{{ submitData.quantity }}</span>
               </li>
               <li class="flex justify-between gap-2">
-                <span class="font-p text-sm text-gray-500">{{ m.hub_managed_step_4_phone }}</span>
+                <label for="phone" class="font-p text-sm text-gray-500">{{ m.hub_managed_step_4_phone }}</label>
                 <a v-if="submitData.phone == null" href="#" class="font-p text-link-hub text-sm" @click.prevent="submitData.phone = ''"><i class="fa-solid fa-plus-circle"></i> {{ m.hub_managed_step_4_phone_add }}</a>
                 <input v-else id="phone" v-model="submitData.phone" type="tel" pattern="\+?[\d\s]{6,}" maxlength="30" class="input-box text-sm w-full max-w-xs" :placeholder="m.hub_managed_step_4_phone_placeholder" />
               </li>
               <li class="flex justify-between gap-2">
-                <span class="font-p text-sm text-gray-500">{{ m.hub_managed_step_4_message }}</span>
+                <label for="message" class="font-p text-sm text-gray-500">{{ m.hub_managed_step_4_message }}</label>
                 <a v-if="submitData.message == null" href="#" class="font-p text-link-hub text-sm" @click.prevent="submitData.message = ''"><i class="fa-solid fa-plus-circle"></i> {{ m.hub_managed_step_4_message_add }}</a>
                 <textarea v-else id="message" v-model="submitData.message" rows="3" maxlength="2000" class="input-box text-sm w-full max-w-xs" :placeholder="m.hub_managed_step_4_message_add_placeholder"></textarea>
               </li>

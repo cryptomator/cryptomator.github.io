@@ -8,7 +8,7 @@ import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
 import type { Entry } from '@/lib/content';
-import { langData, sharedData } from '@/lib/data';
+import { langData, sharedData, type Data } from '@/lib/data';
 import { languagePrefix, messages, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
@@ -307,7 +307,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
           </svg>
         </button>
         <ul class="list-none w-full m-0 flex flex-nowrap overflow-hidden">
-          {testimonials.map((testimonial: any) => (
+          {testimonials.map((testimonial: Data) => (
             <li class="flex-none w-full md:w-1/2 lg:w-1/3 px-4">
               <div class="rounded-lg border border-secondary p-4">
                 <div class="flex justify-between mb-4">
@@ -340,7 +340,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <section class="container text-center py-12 md:py-16 lg:py-20">
       <h2 class="font-h2 mb-8 md:mb-12 lg:mb-16">{t(lang, 'home_reception_title')}</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-        {reception.map((item: any) => (
+        {reception.map((item: Data) => (
           <div>
             <a href={item.URL} target="_blank" rel="noopener">
               <img src={item.LogoURL} class="object-contain h-10 w-full mb-6" alt={item.LogoAlt} loading="lazy" decoding="async" />

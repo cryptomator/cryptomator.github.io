@@ -18,7 +18,7 @@ const emit = defineEmits<{ retry: []; transfer: [] }>();
     <p class="font-p mb-4">
       {{ m.hub_billing_manage_license_key_instruction }}
     </p>
-    <textarea :value="token ?? ''" class="input-box w-full text-sm md:text-base leading-relaxed break-all" rows="6" readonly></textarea>
+    <textarea :value="token ?? ''" :aria-label="m.hub_billing_manage_license_key_title" class="input-box w-full text-sm md:text-base leading-relaxed break-all" rows="6" readonly></textarea>
     <button v-if="!token && !needsTokenRefresh" type="button" :disabled="inProgress" class="btn btn-hub text-center w-full md:w-64 mt-4" @click="emit('retry')">
       {{ m.hub_billing_manage_license_key_retry_action }}
     </button>

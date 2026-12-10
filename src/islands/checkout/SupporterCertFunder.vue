@@ -54,17 +54,17 @@ onMounted(start);
           <p class="text-xs text-gray-600">{{ m.supporter_cert_funder_price_help }}</p>
         </fieldset>
         <div class="w-full mb-4 md:w-1/3 md:pl-3">
-          <label class="label-uppercase mb-2">{{ m.supporter_cert_funder_quantity }}</label>
-          <input v-model="order.quantity" type="number" min="1" max="1000" step="1" class="input-box w-full mb-2" placeholder="min. 1" required @blur="markInvalid" />
+          <label class="label-uppercase mb-2" for="funder-quantity">{{ m.supporter_cert_funder_quantity }}</label>
+          <input id="funder-quantity" v-model="order.quantity" type="number" min="1" max="1000" step="1" class="input-box w-full mb-2" placeholder="min. 1" required @blur="markInvalid" />
         </div>
       </div>
       <div class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.supporter_cert_common_email }}</label>
-        <input v-model="data.email" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_placeholder" required @blur="markInvalid" />
+        <label class="label-uppercase mb-2" for="funder-email">{{ m.supporter_cert_common_email }}</label>
+        <input id="funder-email" v-model="data.email" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_placeholder" required @blur="markInvalid" />
       </div>
       <div class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.supporter_cert_common_email_confirm }}</label>
-        <input v-model="data.emailConfirm" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_confirm_placeholder" required @blur="markInvalid" />
+        <label class="label-uppercase mb-2" for="funder-email-confirm">{{ m.supporter_cert_common_email_confirm }}</label>
+        <input id="funder-email-confirm" v-model="data.emailConfirm" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_confirm_placeholder" required @blur="markInvalid" />
       </div>
       <div class="text-center mt-8">
         <p class="font-p mb-4">{{ m.supporter_cert_funder_instruction }}</p>

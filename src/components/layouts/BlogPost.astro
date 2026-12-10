@@ -29,10 +29,10 @@ const discourseEmbedUrl = params.discourseEmbedUrl || (englishPath ? absoluteUrl
             <Fragment>
               {params.authorimg && (params.authorlink ? (
                 <a class="text-link" href={params.authorlink} target="_blank" rel="noopener">
-                  <img src={params.authorimg} class="w-12 rounded-full mr-2" />
+                  <img src={params.authorimg} alt={params.author} class="w-12 rounded-full mr-2" />
                 </a>
               ) : (
-                <img src={params.authorimg} class="w-12 rounded-full mr-2" />
+                <img src={params.authorimg} alt="" class="w-12 rounded-full mr-2" />
               ))}
               <span class="mr-1">
                 {t(lang, 'blob_post_author_prefix')}{' '}

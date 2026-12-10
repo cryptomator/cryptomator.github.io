@@ -1,8 +1,9 @@
 import { dirOf, isIndex, langOf, permalink, translationsOf, type Entry, type Lang } from './content';
 import { markdownify, plainify } from './markdown';
 import { languagePrefix } from './i18n';
+import type { Data } from './data';
 
-export type Params = Record<string, any>;
+export type Params = Record<string, Data>;
 
 /** What a Hugo template reads from its page context, for the layouts to share. */
 export interface Page {

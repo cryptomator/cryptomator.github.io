@@ -38,10 +38,10 @@ onMounted(start);
 
     <form v-show="!data.success" ref="form" class="px-4 py-8" @submit.prevent="onSubmit">
       <div class="mb-4">
-        <label class="label-uppercase mb-2">
+        <p class="label-uppercase mb-2">
           {{ m.android_getkey_price }}
           <span v-if="price">(in {{ price.currencyCode }})</span>
-        </label>
+        </p>
         <div class="relative input-box flex items-center gap-2 w-full lg:w-1/2">
           <span v-if="data.discountedPrice && price" class="text-gray-500 line-through decoration-red-600">{{ price.formattedAmount }}</span>
           <span>{{ data.discountedPrice ? data.discountedPrice.formattedAmount : price ? price.formattedAmount : '…' }}</span>
@@ -49,12 +49,12 @@ onMounted(start);
         </div>
       </div>
       <div class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.android_getkey_email }}</label>
-        <input v-model="data.email" type="email" class="input-box w-full" :placeholder="m.android_getkey_email_placeholder" required @blur="markInvalid" />
+        <label class="label-uppercase mb-2" for="getkey-email">{{ m.android_getkey_email }}</label>
+        <input id="getkey-email" v-model="data.email" type="email" class="input-box w-full" :placeholder="m.android_getkey_email_placeholder" required @blur="markInvalid" />
       </div>
       <div class="mb-4">
-        <label class="label-uppercase mb-2">{{ m.android_getkey_email_confirm }}</label>
-        <input v-model="data.emailConfirm" type="email" class="input-box w-full" :placeholder="m.android_getkey_email_confirm_placeholder" required @blur="markInvalid" />
+        <label class="label-uppercase mb-2" for="getkey-email-confirm">{{ m.android_getkey_email_confirm }}</label>
+        <input id="getkey-email-confirm" v-model="data.emailConfirm" type="email" class="input-box w-full" :placeholder="m.android_getkey_email_confirm_placeholder" required @blur="markInvalid" />
       </div>
       <div class="text-center mt-8">
         <p class="font-p mb-4">{{ m.android_getkey_instruction }}</p>

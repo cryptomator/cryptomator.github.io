@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
-import { langData } from '@/lib/data';
+import { langData, type Data } from '@/lib/data';
 import { pageOf } from '@/lib/page';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`comparisons/_index.${lang}`));
 const pages = regularPages('comparisons', lang).filter(isListed).sort(byDefaultOrder);
-const categories: Record<string, any>[] = langData(lang, 'comparisons');
+const categories: Record<string, Data>[] = langData(lang, 'comparisons');
 ---
 <BaseLayout page={page}>
   <div class="container py-12">

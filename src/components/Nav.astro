@@ -1,6 +1,6 @@
 ---
 import { byDefaultOrder, dirOf, getPage, isListed, permalink, regularPages, type Entry } from '@/lib/content';
-import { sharedData } from '@/lib/data';
+import { sharedData, type Data } from '@/lib/data';
 import { labels, languagePrefix, paginatedPath, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { isHubNav, type Page } from '@/lib/page';
@@ -25,7 +25,7 @@ const prefix = languagePrefix(lang);
 const webinarPath = `${prefix}/webinar/`;
 const umamiName = (path: string) => path.replace(/^.*\/([^/]+)\/?$/, '$1');
 
-const navItems = (sharedData('nav') as any[]).map((item) => {
+const navItems = (sharedData('nav') as Data[]).map((item) => {
   if (item.DropdownFromSection) {
     const section = getPage(item.Path, lang);
     const children = section
@@ -116,7 +116,7 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
                 </button>
                 <div class="absolute">
                   <ul class="absolute mt-6 py-2 whitespace-nowrap bg-white rounded-sm shadow-md z-50" hidden data-dropdown-menu>
-                    {item.items.map((dropdownItem: Record<string, any>) => {
+                    {item.items.map((dropdownItem: Record<string, Data>) => {
                       if (dropdownItem.Path) {
                         return dropdownItem.target && (
                           <li>
@@ -222,7 +222,7 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
             <div class="uppercase tracking-wide text-gray-500 text-xs font-bold p-2">
               {t(lang, item.title)}
             </div>
-            {item.items.map((dropdownItem: Record<string, any>) => {
+            {item.items.map((dropdownItem: Record<string, Data>) => {
               if (dropdownItem.Path) {
                 return dropdownItem.target && (
                   <a class={mobileLinkClass} href={permalink(dropdownItem.target)} data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}>

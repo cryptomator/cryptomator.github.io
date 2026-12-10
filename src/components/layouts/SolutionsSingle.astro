@@ -4,7 +4,7 @@ import Faq from '@/components/Faq.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
 import FaqSchema from '@/components/solutions/FaqSchema.astro';
 import type { Entry } from '@/lib/content';
-import { langData } from '@/lib/data';
+import { langData, type Data } from '@/lib/data';
 import { languagePrefix, t } from '@/lib/i18n';
 import { markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
@@ -18,7 +18,7 @@ const page = await pageOf(entry);
 const { lang, params } = page;
 const faq: { Question: string; Answer: string }[] | undefined = params.faq_key ? langData(lang, params.faq_key) : undefined;
 const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answer, entry))) : [];
-type Item = Record<string, any>;
+type Item = Record<string, Data>;
 ---
 <BaseLayout page={page}>
   <section class="flex items-center min-h-[66vh]">
