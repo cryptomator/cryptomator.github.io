@@ -14,8 +14,17 @@ const { faq, entry } = Astro.props;
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 // Goldmark writes these characters as entities, which plainify keeps.
 const HUGO_ENTITIES: Record<string, string> = {
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
-  '‘': '&lsquo;', '’': '&rsquo;', '“': '&ldquo;', '”': '&rdquo;', '–': '&ndash;', '—': '&mdash;', '…': '&hellip;',
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  '‘': '&lsquo;',
+  '’': '&rsquo;',
+  '“': '&ldquo;',
+  '”': '&rdquo;',
+  '–': '&ndash;',
+  '—': '&mdash;',
+  '…': '&hellip;',
 };
 
 /** Hugo's `markdownify | plainify | chomp`: the text with Goldmark's entities. */
@@ -31,12 +40,18 @@ async function plainText(source: string): Promise<string> {
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: await Promise.all(faq.map(async ({ Question, Answer }) => ({
-    '@type': 'Question',
-    acceptedAnswer: { '@type': 'Answer', text: await plainText(Answer) },
-    name: await plainText(Question),
-  }))),
+  mainEntity: await Promise.all(
+    faq.map(async ({ Question, Answer }) => ({
+      '@type': 'Question',
+      acceptedAnswer: { '@type': 'Answer', text: await plainText(Answer) },
+      name: await plainText(Question),
+    })),
+  ),
 };
-const json = JSON.stringify(schema, null, 2).replace(/[\u003c\u003e&\u2028\u2029]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
+const json = JSON.stringify(schema, null, 2).replace(
+  /[\u003c\u003e&\u2028\u2029]/g,
+  (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`,
+);
 ---
+
 <script is:inline type="application/ld+json" set:html={json} />

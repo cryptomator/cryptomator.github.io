@@ -18,11 +18,26 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const m = messages(lang, [
-  'accept_hub_newsletter_optional', 'accept_hub_self_hosted_terms_and_privacy', 'hub_billing_manage_license_key_transfer_action', 'hub_ce_registration_step_1_email_placeholder', 'hub_ce_registration_step_1_nav_title',
-  'hub_ce_registration_step_1_title', 'hub_ce_registration_step_2_check_email', 'hub_ce_registration_step_2_confirmation_nav_title', 'hub_ce_registration_step_2_confirmation_title', 'hub_ce_registration_step_2_instructions',
-  'hub_ce_registration_step_3_license_nav_title', 'hub_ce_registration_step_3_license_title', 'hub_ce_registration_step_3_success', 'hub_ce_registration_steps_next', 'hub_ce_registration_steps_title', 'hub_managed_step_4_submit', 'hub_managed_steps_title',
+  'accept_hub_newsletter_optional',
+  'accept_hub_self_hosted_terms_and_privacy',
+  'hub_billing_manage_license_key_transfer_action',
+  'hub_ce_registration_step_1_email_placeholder',
+  'hub_ce_registration_step_1_nav_title',
+  'hub_ce_registration_step_1_title',
+  'hub_ce_registration_step_2_check_email',
+  'hub_ce_registration_step_2_confirmation_nav_title',
+  'hub_ce_registration_step_2_confirmation_title',
+  'hub_ce_registration_step_2_instructions',
+  'hub_ce_registration_step_3_license_nav_title',
+  'hub_ce_registration_step_3_license_title',
+  'hub_ce_registration_step_3_success',
+  'hub_ce_registration_steps_next',
+  'hub_ce_registration_steps_title',
+  'hub_managed_step_4_submit',
+  'hub_managed_steps_title',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <section class="container py-12">

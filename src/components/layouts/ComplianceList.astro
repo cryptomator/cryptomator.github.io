@@ -11,6 +11,7 @@ const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`compliance/_index.${lang}`));
 const articles = regularPages('compliance', lang).filter(isListed).sort(byDefaultOrder);
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
@@ -18,26 +19,24 @@ const articles = regularPages('compliance', lang).filter(isListed).sort(byDefaul
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {articles.map((article) => (
-        <article class="white-box">
-          <figure class="border-b border-primary h-48 w-full">
-            <a href={permalink(article)}>
-              {article.data.cardimage ? (
-                <img class="size-full object-contain" src={article.data.cardimage} alt={article.data.title} />
-              ) : (
-                <img class="size-full object-contain p-6" src="/img/logo.svg" alt={article.data.title} />
-              )}
-            </a>
-          </figure>
-          <div class="p-4">
-            <h2 class="font-h2 mb-4">
-              <a class="text-link" href={permalink(article)}>{article.data.cardtitle}</a>
-            </h2>
-            <p class="font-p">{article.data.cardtext}</p>
-          </div>
-        </article>
-      ))}
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => <article class="white-box">
+        <figure class="h-48 w-full border-b border-primary">
+          <a href={permalink(article)}>
+            {article.data.cardimage ? (
+              <img class="size-full object-contain" src={article.data.cardimage} alt={article.data.title} />
+            ) : (
+              <img class="size-full object-contain p-6" src="/img/logo.svg" alt={article.data.title} />
+            )}
+          </a>
+        </figure>
+        <div class="p-4">
+          <h2 class="font-h2 mb-4">
+            <a class="text-link" href={permalink(article)}>{article.data.cardtitle}</a>
+          </h2>
+          <p class="font-p">{article.data.cardtext}</p>
+        </div>
+      </article>)}
     </div>
   </div>
 </BaseLayout>

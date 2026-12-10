@@ -27,14 +27,33 @@ interface Order {
   discountable: boolean;
 }
 
-const priceOf = (item: PricePreviewLineItem, currencyCode?: string): Price => ({ priceId: item.price.id, currencyCode, amount: item.totals.total, formattedAmount: item.formattedTotals.total });
+const priceOf = (item: PricePreviewLineItem, currencyCode?: string): Price => ({
+  priceId: item.price.id,
+  currencyCode,
+  amount: item.totals.total,
+  formattedAmount: item.formattedTotals.total,
+});
 
 /**
  * The state and Paddle wiring both license checkouts share: Paddle owned by the page's checkout, validation, a coupon
  * from the URL, and one quote of the regular prices (`quoteRegular`) and the sale price.
  */
-function useLicenseCheckout(config: LicenseConfig, form: Readonly<Ref<HTMLFormElement | null>>, quoteRegular: (paddle: PaddleBilling) => Promise<void>, quoteFailedMessage: string) {
-  const data = reactive({ email: '', emailConfirm: '', errorMessage: '', success: false, inProgress: false, acceptNewsletter: false, captcha: null as string | null, discountedPrice: null as Price | null });
+function useLicenseCheckout(
+  config: LicenseConfig,
+  form: Readonly<Ref<HTMLFormElement | null>>,
+  quoteRegular: (paddle: PaddleBilling) => Promise<void>,
+  quoteFailedMessage: string,
+) {
+  const data = reactive({
+    email: '',
+    emailConfirm: '',
+    errorMessage: '',
+    success: false,
+    inProgress: false,
+    acceptNewsletter: false,
+    captcha: null as string | null,
+    discountedPrice: null as Price | null,
+  });
   let coupon = '';
   // kept while pending and once it succeeded, so a buy joins it; dropped after a failure, so the next buy quotes again
   let quote: Promise<void> | undefined;
@@ -179,7 +198,12 @@ export function useDesktopLicense(config: LicenseConfig & { priceIds: string[] }
     if (checkout.readyToCheckOut()) {
       const priceId = order.prices[order.selectedPriceIndex].priceId;
       // the sale price replaces the first tier only
-      checkout.openCheckout(locale, { priceId, quantity: Number.parseInt(String(order.quantity)), email: checkout.data.email, discountable: priceId === config.priceIds[0] });
+      checkout.openCheckout(locale, {
+        priceId,
+        quantity: Number.parseInt(String(order.quantity)),
+        email: checkout.data.email,
+        discountable: priceId === config.priceIds[0],
+      });
     }
   }
 

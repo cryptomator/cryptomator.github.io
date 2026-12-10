@@ -19,10 +19,20 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const m = messages(lang, [
-  'withdrawal_email', 'withdrawal_name', 'withdrawal_po_number', 'withdrawal_po_number_placeholder', 'withdrawal_product', 'withdrawal_product_placeholder', 'withdrawal_reason', 'withdrawal_reason_placeholder',
-  'withdrawal_submit', 'withdrawal_success_message', 'withdrawal_success_title',
+  'withdrawal_email',
+  'withdrawal_name',
+  'withdrawal_po_number',
+  'withdrawal_po_number_placeholder',
+  'withdrawal_product',
+  'withdrawal_product_placeholder',
+  'withdrawal_reason',
+  'withdrawal_reason_placeholder',
+  'withdrawal_submit',
+  'withdrawal_success_message',
+  'withdrawal_success_title',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <section class="container py-12">

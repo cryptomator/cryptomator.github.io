@@ -72,9 +72,7 @@ function admonition(type, title, content) {
           { type: 'admonitionTitle', data: { hName: 'span' }, children: title },
         ],
       },
-      ...(content.length
-        ? [{ type: 'admonitionContent', data: { hName: 'div', hProperties: { className: ['admonition-content'] } }, children: content }]
-        : []),
+      ...(content.length ? [{ type: 'admonitionContent', data: { hName: 'div', hProperties: { className: ['admonition-content'] } }, children: content }] : []),
     ],
   };
 }

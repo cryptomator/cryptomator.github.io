@@ -29,26 +29,63 @@ const forms = {
 const { lang } = Astro.props;
 const entry = pageEntry(`supporter-cert/_index.${lang}`);
 const page = await pageOf(entry);
-const tabs = regularPages('supporter-cert', lang).filter(isListed).sort(byDefaultOrder).map((tab) => {
-  const form = forms[tab.data.partial as keyof typeof forms];
-  if (!form) {
-    throw new Error(`Supporter certificate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
-  }
-  return { tab, form };
-});
-const faq = await Promise.all((langData(lang, 'pricing_individuals_faq') as { Question: string; Answer: string }[]).map(async (item) => ({ question: item.Question, answer: await markdownify(item.Answer, entry) })));
+const tabs = regularPages('supporter-cert', lang)
+  .filter(isListed)
+  .sort(byDefaultOrder)
+  .map((tab) => {
+    const form = forms[tab.data.partial as keyof typeof forms];
+    if (!form) {
+      throw new Error(`Supporter certificate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
+    }
+    return { tab, form };
+  });
+const faq = await Promise.all(
+  (langData(lang, 'pricing_individuals_faq') as { Question: string; Answer: string }[]).map(async (item) => ({
+    question: item.Question,
+    answer: await markdownify(item.Answer, entry),
+  })),
+);
 const altchaStrings = messages(lang, ALTCHA_KEYS);
-const funderConfig = { paddleToken: params.paddleToken, paddleSandbox: params.paddleEnableSandbox, priceIds: params.paddleDesktopPriceIds, salePriceId: params.paddleDesktopSalePriceId };
+const funderConfig = {
+  paddleToken: params.paddleToken,
+  paddleSandbox: params.paddleEnableSandbox,
+  priceIds: params.paddleDesktopPriceIds,
+  salePriceId: params.paddleDesktopSalePriceId,
+};
 const funderMessages = messages(lang, [
-  'accept_newsletter_optional', 'accept_terms_and_privacy', 'supporter_cert_common_email', 'supporter_cert_common_email_confirm', 'supporter_cert_common_email_confirm_placeholder', 'supporter_cert_common_email_placeholder',
-  'supporter_cert_funder_checkout', 'supporter_cert_funder_instruction', 'supporter_cert_funder_price', 'supporter_cert_funder_price_help', 'supporter_cert_funder_quantity', 'supporter_cert_funder_success_description',
+  'accept_newsletter_optional',
+  'accept_terms_and_privacy',
+  'supporter_cert_common_email',
+  'supporter_cert_common_email_confirm',
+  'supporter_cert_common_email_confirm_placeholder',
+  'supporter_cert_common_email_placeholder',
+  'supporter_cert_funder_checkout',
+  'supporter_cert_funder_instruction',
+  'supporter_cert_funder_price',
+  'supporter_cert_funder_price_help',
+  'supporter_cert_funder_quantity',
+  'supporter_cert_funder_success_description',
 ]);
 const formMessages = messages(lang, [
-  'accept_terms_and_privacy', 'supporter_cert_common_email', 'supporter_cert_common_email_placeholder', 'supporter_cert_common_submit', 'supporter_cert_common_success_description', 'supporter_cert_contributor_github_contribution_link',
-  'supporter_cert_contributor_github_contribution_link_placeholder', 'supporter_cert_contributor_github_username', 'supporter_cert_contributor_github_username_placeholder', 'supporter_cert_contributor_instruction', 'supporter_cert_influencer_instruction',
-  'supporter_cert_influencer_reference', 'supporter_cert_influencer_reference_placeholder', 'supporter_cert_other_instruction', 'supporter_cert_other_reason', 'supporter_cert_other_reason_placeholder',
+  'accept_terms_and_privacy',
+  'supporter_cert_common_email',
+  'supporter_cert_common_email_placeholder',
+  'supporter_cert_common_submit',
+  'supporter_cert_common_success_description',
+  'supporter_cert_contributor_github_contribution_link',
+  'supporter_cert_contributor_github_contribution_link_placeholder',
+  'supporter_cert_contributor_github_username',
+  'supporter_cert_contributor_github_username_placeholder',
+  'supporter_cert_contributor_instruction',
+  'supporter_cert_influencer_instruction',
+  'supporter_cert_influencer_reference',
+  'supporter_cert_influencer_reference_placeholder',
+  'supporter_cert_other_instruction',
+  'supporter_cert_other_reason',
+  'supporter_cert_other_reason_placeholder',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container py-12">
@@ -57,7 +94,7 @@ const formMessages = messages(lang, [
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="rounded-md bg-blue-100 p-4 mb-6">
+    <div class="mb-6 rounded-md bg-blue-100 p-4">
       <div class="flex items-center">
         <div class="shrink-0">
           <i class="fa-solid fa-info-circle text-blue-500"></i>
@@ -68,40 +105,59 @@ const formMessages = messages(lang, [
       </div>
     </div>
 
-    <div class="flex flex-col space-y-4 w-full relative lg:min-h-[530px]" data-tabs="#funder">
+    <div class="relative flex w-full flex-col space-y-4 lg:min-h-[530px]" data-tabs="#funder">
       {tabs.map(({ tab, form }) => {
         const tabHash = tab.data.tabHash;
-        return (
-          <div class="space-y-2 lg:space-y-0">
-            <div class="w-full lg:pr-3 lg:w-1/2">
-              <button data-tab-button={tabHash} class="group flex items-center justify-between bg-white border-l-4 border-white data-active:border-primary rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`supporter-cert-${tabHash.slice(1)}-tab`}>
-                <div class="flex items-center">
-                  <i class={`shrink-0 ${tab.data.faIcon} text-gray-600 group-data-active:text-primary text-2xl mr-4`} aria-hidden="true"></i>
-                  <div>
-                    <h2 class="group-data-active:text-primary font-headline font-medium text-xl lg:text-2xl leading-snug mb-1">{tab.data.title}</h2>
-                    <p class="text-gray-600">{tab.data.description}</p>
-                  </div>
+        return <div class="space-y-2 lg:space-y-0">
+          <div class="w-full lg:w-1/2 lg:pr-3">
+            <button
+              data-tab-button={tabHash}
+              class="group flex w-full items-center justify-between rounded-sm border-l-4 border-white bg-white p-4 text-left shadow-sm data-active:border-primary"
+              data-umami-event={`supporter-cert-${tabHash.slice(1)}-tab`}
+            >
+              <div class="flex items-center">
+                <i class={`shrink-0 ${tab.data.faIcon} mr-4 text-2xl text-gray-600 group-data-active:text-primary`} aria-hidden="true"></i>
+                <div>
+                  <h2 class="mb-1 font-headline text-xl leading-snug font-medium group-data-active:text-primary lg:text-2xl">{tab.data.title}</h2>
+                  <p class="text-gray-600">{tab.data.description}</p>
                 </div>
-                <div class="ml-3">
-                  <i class="text-gray-500 group-data-active:text-primary fa-solid fa-chevron-right hidden lg:block"></i>
-                  <span class="lg:hidden">
-                    <i class="fa-chevron-right text-gray-500 group-data-active:hidden fa-solid"></i>
-                    <i class="fa-chevron-down text-primary hidden group-data-active:inline-block fa-solid"></i>
-                  </span>
-                </div>
-              </button>
-            </div>
-            <div data-tab={tabHash} hidden class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2">
-              <div class="white-box p-4">
-                {form === 'funder' ? (
-                  <SupporterCertFunder client:load lang={lang} apiBaseUrl={params.apiBaseUrl} config={funderConfig} m={funderMessages} successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_funder_success_title')}`} altchaStrings={altchaStrings} workerUrl={workerUrl} />
-                ) : (
-                  <SupporterCertForm client:load type={form} apiBaseUrl={params.apiBaseUrl} m={formMessages} successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_common_success_title')}`} altchaStrings={altchaStrings} workerUrl={workerUrl} />
-                )}
               </div>
+              <div class="ml-3">
+                <i class="fa-solid fa-chevron-right hidden text-gray-500 group-data-active:text-primary lg:block"></i>
+                <span class="lg:hidden">
+                  <i class="fa-chevron-right fa-solid text-gray-500 group-data-active:hidden"></i>
+                  <i class="fa-chevron-down fa-solid hidden text-primary group-data-active:inline-block"></i>
+                </span>
+              </div>
+            </button>
+          </div>
+          <div data-tab={tabHash} hidden class="w-full lg:absolute lg:top-0 lg:right-0 lg:w-1/2 lg:pl-3">
+            <div class="white-box p-4">
+              {form === 'funder' ? (
+                <SupporterCertFunder
+                  client:load
+                  lang={lang}
+                  apiBaseUrl={params.apiBaseUrl}
+                  config={funderConfig}
+                  m={funderMessages}
+                  successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_funder_success_title')}`}
+                  altchaStrings={altchaStrings}
+                  workerUrl={workerUrl}
+                />
+              ) : (
+                <SupporterCertForm
+                  client:load
+                  type={form}
+                  apiBaseUrl={params.apiBaseUrl}
+                  m={formMessages}
+                  successTitle={`${emojify(':+1:')} ${t(lang, 'supporter_cert_common_success_title')}`}
+                  altchaStrings={altchaStrings}
+                  workerUrl={workerUrl}
+                />
+              )}
             </div>
           </div>
-        );
+        </div>;
       })}
     </div>
   </div>
@@ -111,7 +167,7 @@ const formMessages = messages(lang, [
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq} class="max-w-3xl mx-auto" />
+    <Faq items={faq} class="mx-auto max-w-3xl" />
   </section>
   <Fragment slot="script">
     <AltchaScripts />

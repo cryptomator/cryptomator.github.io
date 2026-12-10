@@ -21,8 +21,23 @@ export function useHubCE(apiBaseUrl: string, form: Readonly<Ref<HTMLFormElement 
   const billingSessionUrl = `${apiBaseUrl}/billing/session`;
   const registerUrl = `${apiBaseUrl}/billing/hub-ce/register`;
 
-  const feedback = reactive({ currentStep: 0, success: false, inProgress: false, errorMessage: '', emailSent: false, sessionVerified: false, registered: false });
-  const submitData = reactive({ captcha: null as string | null, hubId: null as string | null, returnUrl: null as string | null, session: null as string | null, email: '', acceptNewsletter: false });
+  const feedback = reactive({
+    currentStep: 0,
+    success: false,
+    inProgress: false,
+    errorMessage: '',
+    emailSent: false,
+    sessionVerified: false,
+    registered: false,
+  });
+  const submitData = reactive({
+    captcha: null as string | null,
+    hubId: null as string | null,
+    returnUrl: null as string | null,
+    session: null as string | null,
+    email: '',
+    acceptNewsletter: false,
+  });
 
   function onRequestFailed(error: string) {
     feedback.inProgress = false;

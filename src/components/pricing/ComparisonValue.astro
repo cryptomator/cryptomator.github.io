@@ -29,6 +29,7 @@ if (typeof cell === 'string') {
   text = String(cell);
 }
 ---
+
 {cell === true ? (
   <Fragment>
     <i class={`fa-solid fa-check ${plan.dataKey === 'Cryptomator' ? 'text-green-700' : 'text-hub'}`} aria-hidden="true"></i>
@@ -39,4 +40,6 @@ if (typeof cell === 'string') {
     <span class="text-gray-600" aria-hidden="true">&mdash;</span>
     <span class="sr-only">{t(lang, 'pricing_compare_not_included')}</span>
   </Fragment>
-) : text}
+) : (
+  text
+)}

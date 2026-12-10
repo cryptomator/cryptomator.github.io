@@ -25,182 +25,275 @@ const { lang } = page;
 const prefix = languagePrefix(lang);
 const walbuschPage = getPage('/success-stories/walbusch', lang);
 const faq = await Promise.all(
-  (langData(lang, 'pricing_teams_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({ question: Question, answer: await markdownify(Answer, entry) })),
+  (langData(lang, 'pricing_teams_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+    question: Question,
+    answer: await markdownify(Answer, entry),
+  })),
 );
 ---
+
 <BaseLayout page={page}>
   <Fragment slot="preloads">
-    <link rel="prefetch" href={`${prefix}/hub/managed/`}>
-    <link rel="prefetch" href={`${prefix}/hub/self-hosted/`}>
-    <link rel="preload" fetchpriority="high" as="image" href="/img/home/header-background.avif" type="image/avif">
+    <link rel="prefetch" href={`${prefix}/hub/managed/`} />
+    <link rel="prefetch" href={`${prefix}/hub/self-hosted/`} />
+    <link rel="preload" fetchpriority="high" as="image" href="/img/home/header-background.avif" type="image/avif" />
     <AltchaStylesheet />
   </Fragment>
 
   {/* BaseLayout emits no padding for flush heroes, so the hero self-clears the fixed nav + banners. */}
-  <div {...bannerPadding(activeBanners(page.path), { classes: 'header-bg bg-dark bg-center bg-repeat-x relative overflow-x-clip pb-24 md:pb-32', base: 'pt-16' })}>
-    <header class="container flex flex-col items-center text-center text-white pt-6 md:pt-8">
-      <h1 class="font-headline font-medium text-4xl md:text-5xl leading-tight tracking-tight text-balance mb-5"><Fragment set:html={t(lang, 'hub_header_title')} /></h1>
-      <p class="text-lg leading-relaxed text-balance text-gray-300 max-w-2xl mb-6"><Fragment set:html={t(lang, 'hub_header_description')} /></p>
-      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 mb-4">
-        <a href={`${prefix}/hub/managed/`} role="button" class="btn btn-primary text-lg min-w-[16rem] py-3" data-umami-event="hub-header-managed-cta">{t(lang, 'hub_header_managed_cta')}</a>
-        <a href="#introduction" class="group inline-flex items-center gap-1.5 text-sm text-gray-300 no-underline hover:text-white" data-umami-event="hub-header-how-it-works">
+  <div
+    {...bannerPadding(activeBanners(page.path), { classes: 'header-bg bg-dark bg-center bg-repeat-x relative overflow-x-clip pb-24 md:pb-32', base: 'pt-16' })}
+  >
+    <header class="container flex flex-col items-center pt-6 text-center text-white md:pt-8">
+      <h1 class="mb-5 font-headline text-4xl leading-tight font-medium tracking-tight text-balance md:text-5xl">
+        <Fragment set:html={t(lang, 'hub_header_title')} />
+      </h1>
+      <p class="mb-6 max-w-2xl text-lg leading-relaxed text-balance text-gray-300"><Fragment set:html={t(lang, 'hub_header_description')} /></p>
+      <div class="mb-4 flex flex-col items-center gap-4 md:flex-row md:gap-6">
+        <a href={`${prefix}/hub/managed/`} role="button" class="btn btn-primary min-w-[16rem] py-3 text-lg" data-umami-event="hub-header-managed-cta"
+          >{t(lang, 'hub_header_managed_cta')}</a
+        >
+        <a
+          href="#introduction"
+          class="group inline-flex items-center gap-1.5 text-sm text-gray-300 no-underline hover:text-white"
+          data-umami-event="hub-header-how-it-works"
+        >
           {t(lang, 'hub_header_link')}
-          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true"></i>
+          <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
         </a>
       </div>
       <p class="text-sm text-gray-400"><Fragment set:html={t(lang, 'hub_header_managed_cta_description')} /></p>
 
       <div class="relative mt-8 mb-6 h-[200px] md:h-[368px]">
-        <div class="absolute left-1/2 top-0 -translate-x-1/2 w-[720px] h-[400px] origin-top scale-[0.5] md:scale-100">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 720 400" aria-hidden="true">
-            <path d="M360 175 C330 105 288 55 248 40" class="stroke-white/60" fill="none" stroke-width="1.5"/>
-            <path d="M360 175 C390 105 432 55 472 40" class="stroke-white/60" fill="none" stroke-width="1.5"/>
-            <path d="M360 175 C280 168 175 140 112 118" class="stroke-white/60" fill="none" stroke-width="1.5"/>
-            <path d="M360 175 C420 195 470 235 492 272" class="stroke-white/60" fill="none" stroke-width="1.5"/>
-            <path d="M360 168 C430 160 490 158 553 160" class="stroke-white/60" fill="none" stroke-width="2" stroke-dasharray="0.1 7" stroke-linecap="round" opacity="0.8"/>
-            <path d="M332 302 C305 300 275 296 246 292" fill="none" stroke="url(#severed-ad)" stroke-width="2" stroke-dasharray="0.1 7" stroke-linecap="round"/>
-            <path d="M388 302 C415 300 445 296 474 292" class="stroke-white/60" fill="none" stroke-width="2" stroke-dasharray="0.1 7" stroke-linecap="round" opacity="0.8"/>
+        <div class="absolute top-0 left-1/2 h-[400px] w-[720px] origin-top -translate-x-1/2 scale-[0.5] md:scale-100">
+          <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 720 400" aria-hidden="true">
+            <path d="M360 175 C330 105 288 55 248 40" class="stroke-white/60" fill="none" stroke-width="1.5" />
+            <path d="M360 175 C390 105 432 55 472 40" class="stroke-white/60" fill="none" stroke-width="1.5" />
+            <path d="M360 175 C280 168 175 140 112 118" class="stroke-white/60" fill="none" stroke-width="1.5" />
+            <path d="M360 175 C420 195 470 235 492 272" class="stroke-white/60" fill="none" stroke-width="1.5" />
+            <path
+              d="M360 168 C430 160 490 158 553 160"
+              class="stroke-white/60"
+              fill="none"
+              stroke-width="2"
+              stroke-dasharray="0.1 7"
+              stroke-linecap="round"
+              opacity="0.8"
+            />
+            <path
+              d="M332 302 C305 300 275 296 246 292"
+              fill="none"
+              stroke="url(#severed-ad)"
+              stroke-width="2"
+              stroke-dasharray="0.1 7"
+              stroke-linecap="round"
+            />
+            <path
+              d="M388 302 C415 300 445 296 474 292"
+              class="stroke-white/60"
+              fill="none"
+              stroke-width="2"
+              stroke-dasharray="0.1 7"
+              stroke-linecap="round"
+              opacity="0.8"
+            />
             {/* opacity="0" hides the dot until its motion animation places it; without it the dot flashes at the SVG origin on load. */}
             <circle class="ad-pulse fill-white/70" r="2.5" opacity="0">
-              <animateMotion dur="3.5s" repeatCount="indefinite" path="M388 302 C415 300 445 296 474 292"/>
-              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="3.5s" repeatCount="indefinite"/>
+              <animateMotion dur="3.5s" repeatCount="indefinite" path="M388 302 C415 300 445 296 474 292" />
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="3.5s" repeatCount="indefinite" />
             </circle>
             <defs>
               {/* Tailwind has no stop-color utility, so the stops take the color via currentColor. */}
               <linearGradient id="severed-ad" class="text-white" gradientUnits="userSpaceOnUse" x1="332" y1="302" x2="246" y2="292">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0.8"/>
-                <stop offset="0.85" stop-color="currentColor" stop-opacity="0"/>
+                <stop offset="0" stop-color="currentColor" stop-opacity="0.8" />
+                <stop offset="0.85" stop-color="currentColor" stop-opacity="0" />
               </linearGradient>
               <linearGradient id="severed" class="text-white" gradientUnits="userSpaceOnUse" x1="360" y1="175" x2="238" y2="270">
-                <stop offset="0" stop-color="currentColor" stop-opacity="0.6"/>
-                <stop offset="0.85" stop-color="currentColor" stop-opacity="0"/>
+                <stop offset="0" stop-color="currentColor" stop-opacity="0.6" />
+                <stop offset="0.85" stop-color="currentColor" stop-opacity="0" />
               </linearGradient>
             </defs>
-            <path d="M360 175 C305 195 258 232 238 270" fill="none" stroke="url(#severed)" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <path d="M270 222 L278 230 M278 222 L270 230" class="stroke-white/60" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M360 175 C305 195 258 232 238 270" fill="none" stroke="url(#severed)" stroke-width="1.5" stroke-dasharray="4 5" />
+            <path d="M270 222 L278 230 M278 222 L270 230" class="stroke-white/60" stroke-width="1.5" stroke-linecap="round" />
           </svg>
 
-          <div class="absolute left-[360px] top-[175px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
-            <span class="absolute -top-10 left-1/2 -translate-x-1/2 flex gap-2 pointer-events-none" aria-hidden="true">
-              <span class="relative block w-12 h-14 bg-white shadow-sm ring-1 ring-black/5 -rotate-6 p-1.5 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)]">
-                <span class="absolute top-0 right-0 w-[10px] h-[10px] bg-gray-300 [clip-path:polygon(0_0,0_100%,100%_100%)]"></span>
-                <span class="block h-1 w-6 rounded bg-gray-200 mb-1 mt-1"></span>
-                <span class="block h-1 w-8 rounded bg-gray-100 mb-1"></span>
+          <div class="absolute top-[175px] left-[360px] z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+            <span class="pointer-events-none absolute -top-10 left-1/2 flex -translate-x-1/2 gap-2" aria-hidden="true">
+              <span
+                class="relative block h-14 w-12 -rotate-6 bg-white p-1.5 shadow-sm ring-1 ring-black/5 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)]"
+              >
+                <span class="absolute top-0 right-0 h-[10px] w-[10px] bg-gray-300 [clip-path:polygon(0_0,0_100%,100%_100%)]"></span>
+                <span class="mt-1 mb-1 block h-1 w-6 rounded bg-gray-200"></span>
+                <span class="mb-1 block h-1 w-8 rounded bg-gray-100"></span>
                 <span class="block h-1 w-5 rounded bg-gray-100"></span>
               </span>
-              <span class="relative block w-12 h-14 rotate-3 mt-1">
-                <span class="absolute inset-0 flex items-center justify-center bg-white shadow-sm ring-1 ring-black/5 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)]">
-                  <span class="absolute top-0 right-0 w-[10px] h-[10px] bg-gray-300 [clip-path:polygon(0_0,0_100%,100%_100%)]"></span>
-                  <span class="block font-mono text-[6px] leading-[1.7] tracking-wide text-gray-400 text-center">Zk5r7q<br/>.c9r</span>
+              <span class="relative mt-1 block h-14 w-12 rotate-3">
+                <span
+                  class="absolute inset-0 flex items-center justify-center bg-white shadow-sm ring-1 ring-black/5 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)]"
+                >
+                  <span class="absolute top-0 right-0 h-[10px] w-[10px] bg-gray-300 [clip-path:polygon(0_0,0_100%,100%_100%)]"></span>
+                  <span class="block text-center font-mono text-[6px] leading-[1.7] tracking-wide text-gray-400">Zk5r7q<br />.c9r</span>
                 </span>
-                <span class="absolute -top-1.5 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-white text-[8px] ring-2 ring-white"><i class="fa-solid fa-lock"></i></span>
+                <span
+                  class="absolute -top-1.5 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] text-white ring-2 ring-white"
+                  ><i class="fa-solid fa-lock"></i></span
+                >
               </span>
             </span>
-            <span class="relative flex flex-col items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-black/5 px-6 py-4">
-              <span class="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-hidden="true">
-                <span class="idp-swap"><img src="/img/clouds/sharepoint.svg" class="h-3.5 w-3.5" alt=""/><img src="/img/clouds/onedrive.svg" class="h-3 w-auto" alt=""/><img src="/img/clouds/google-drive.svg" class="h-3.5 w-auto" alt=""/></span>
+            <span class="relative flex flex-col items-center justify-center rounded-2xl bg-white px-6 py-4 shadow-xl ring-1 ring-black/5">
+              <span
+                class="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5"
+                aria-hidden="true"
+              >
+                <span class="idp-swap"
+                  ><img src="/img/clouds/sharepoint.svg" class="h-3.5 w-3.5" alt="" /><img src="/img/clouds/onedrive.svg" class="h-3 w-auto" alt="" /><img
+                    src="/img/clouds/google-drive.svg"
+                    class="h-3.5 w-auto"
+                    alt=""
+                /></span>
               </span>
-              <i class="fa-solid fa-lock text-hub text-3xl" aria-hidden="true"></i>
-              <span class="mt-2 text-xs font-semibold text-gray-700 leading-tight">{t(lang, 'hub_hero_card_vault_name')}</span>
-              <span class="text-[10px] text-gray-500 leading-tight">{t(lang, 'hub_hero_scene_vault')}</span>
+              <i class="fa-solid fa-lock text-3xl text-hub" aria-hidden="true"></i>
+              <span class="mt-2 text-xs leading-tight font-semibold text-gray-700">{t(lang, 'hub_hero_card_vault_name')}</span>
+              <span class="text-[10px] leading-tight text-gray-500">{t(lang, 'hub_hero_scene_vault')}</span>
             </span>
           </div>
 
-          <div class="absolute left-[220px] top-[55px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-32 text-center">
+          <div class="absolute top-[55px] left-[220px] z-10 flex w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
             <span class="relative">
-              <img src="/img/hub/avatar-1.svg" class="w-14 h-14 rounded-full ring-4 ring-white shadow-md" alt=""/>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white text-[10px] ring-2 ring-white"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+              <img src="/img/hub/avatar-1.svg" class="h-14 w-14 rounded-full shadow-md ring-4 ring-white" alt="" />
+              <span
+                class="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-white ring-2 ring-white"
+                ><i class="fa-solid fa-check" aria-hidden="true"></i></span
+              >
             </span>
-            <span class="mt-1.5 text-xs font-medium text-white leading-tight">Anna</span>
-            <span class="text-[10px] text-gray-300 leading-tight">{t(lang, 'hub_hero_row_owner_desc')}</span>
-            <span class="mt-1 rounded border border-white/40 bg-white/10 px-1 text-[8px] uppercase tracking-wide text-white">{t(lang, 'hub_hero_tag_owner')}</span>
+            <span class="mt-1.5 text-xs leading-tight font-medium text-white">Anna</span>
+            <span class="text-[10px] leading-tight text-gray-300">{t(lang, 'hub_hero_row_owner_desc')}</span>
+            <span class="mt-1 rounded border border-white/40 bg-white/10 px-1 text-[8px] tracking-wide text-white uppercase"
+              >{t(lang, 'hub_hero_tag_owner')}</span
+            >
           </div>
 
-          <div class="absolute left-[500px] top-[55px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-32 text-center">
+          <div class="absolute top-[55px] left-[500px] z-10 flex w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
             <span class="relative">
-              <img src="/img/hub/avatar-3.svg" class="w-14 h-14 rounded-full ring-4 ring-white shadow-md" alt=""/>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white text-[10px] ring-2 ring-white"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+              <img src="/img/hub/avatar-3.svg" class="h-14 w-14 rounded-full shadow-md ring-4 ring-white" alt="" />
+              <span
+                class="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-white ring-2 ring-white"
+                ><i class="fa-solid fa-check" aria-hidden="true"></i></span
+              >
             </span>
-            <span class="mt-1.5 text-xs font-medium text-white leading-tight">Lena</span>
-            <span class="text-[10px] text-gray-300 leading-tight">{t(lang, 'hub_hero_row_external_desc')}</span>
-            <span class="mt-1 rounded border border-white/40 bg-white/10 px-1 text-[8px] uppercase tracking-wide text-white">{t(lang, 'hub_hero_tag_external')}</span>
+            <span class="mt-1.5 text-xs leading-tight font-medium text-white">Lena</span>
+            <span class="text-[10px] leading-tight text-gray-300">{t(lang, 'hub_hero_row_external_desc')}</span>
+            <span class="mt-1 rounded border border-white/40 bg-white/10 px-1 text-[8px] tracking-wide text-white uppercase"
+              >{t(lang, 'hub_hero_tag_external')}</span
+            >
           </div>
 
-          <div class="absolute left-[85px] top-[160px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-28 text-center">
+          <div class="absolute top-[160px] left-[85px] z-10 flex w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
             <span class="relative">
-              <img src="/img/hub/avatar-2.svg" class="w-14 h-14 rounded-full ring-4 ring-white shadow-md" alt=""/>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white text-[10px] ring-2 ring-white"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+              <img src="/img/hub/avatar-2.svg" class="h-14 w-14 rounded-full shadow-md ring-4 ring-white" alt="" />
+              <span
+                class="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-white ring-2 ring-white"
+                ><i class="fa-solid fa-check" aria-hidden="true"></i></span
+              >
             </span>
-            <span class="mt-1.5 text-xs font-medium text-white leading-tight">Jonas</span>
-            <div class="relative mt-2 w-full rounded-lg bg-white shadow-sm ring-1 ring-gray-200 p-2.5 text-left">
-              <span class="absolute -top-[5px] left-1/2 -translate-x-1/2 h-2.5 w-2.5 rotate-45 bg-white border-t border-l border-gray-200" aria-hidden="true"></span>
-              <div class="flex items-center gap-1.5 mb-2 text-[9px] font-semibold uppercase tracking-wide text-gray-400"><i class="fa-solid fa-laptop" aria-hidden="true"></i>Jonas' {t(lang, 'hub_hero_tile_devices')}</div>
-              <div class="flex items-center gap-1.5 mb-1 text-[9px] text-gray-500"><i class="fa-solid fa-laptop text-[8px] text-gray-300" aria-hidden="true"></i>MacBook Pro<i class="fa-solid fa-check text-[7px] text-primary ml-auto" aria-hidden="true"></i></div>
-              <div class="flex items-center gap-1.5 text-[9px] text-gray-500"><i class="fa-solid fa-mobile-screen text-[8px] text-gray-300" aria-hidden="true"></i>iPhone 15<i class="fa-solid fa-check text-[7px] text-primary ml-auto" aria-hidden="true"></i></div>
+            <span class="mt-1.5 text-xs leading-tight font-medium text-white">Jonas</span>
+            <div class="relative mt-2 w-full rounded-lg bg-white p-2.5 text-left shadow-sm ring-1 ring-gray-200">
+              <span
+                class="absolute -top-[5px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-t border-l border-gray-200 bg-white"
+                aria-hidden="true"
+              ></span>
+              <div class="mb-2 flex items-center gap-1.5 text-[9px] font-semibold tracking-wide text-gray-400 uppercase">
+                <i class="fa-solid fa-laptop" aria-hidden="true"></i>Jonas' {t(lang, 'hub_hero_tile_devices')}
+              </div>
+              <div class="mb-1 flex items-center gap-1.5 text-[9px] text-gray-500">
+                <i class="fa-solid fa-laptop text-[8px] text-gray-300" aria-hidden="true"></i>MacBook
+                Pro<i class="fa-solid fa-check ml-auto text-[7px] text-primary" aria-hidden="true"></i>
+              </div>
+              <div class="flex items-center gap-1.5 text-[9px] text-gray-500">
+                <i class="fa-solid fa-mobile-screen text-[8px] text-gray-300" aria-hidden="true"></i>iPhone
+                15<i class="fa-solid fa-check ml-auto text-[7px] text-primary" aria-hidden="true"></i>
+              </div>
             </div>
           </div>
 
-          <div class="absolute left-[505px] top-[310px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-32 text-center">
+          <div class="absolute top-[310px] left-[505px] z-10 flex w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
             <span class="relative">
-              <span class="flex w-14 h-14 items-center justify-center rounded-full bg-[#ebedef] text-hub text-lg ring-4 ring-white shadow-md"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white text-[10px] ring-2 ring-white"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#ebedef] text-lg text-hub shadow-md ring-4 ring-white"
+                ><i class="fa-solid fa-users" aria-hidden="true"></i></span
+              >
+              <span
+                class="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-white ring-2 ring-white"
+                ><i class="fa-solid fa-check" aria-hidden="true"></i></span
+              >
             </span>
-            <span class="mt-1.5 text-xs font-medium text-white leading-tight">{t(lang, 'hub_hero_group_name')}</span>
-            <span class="text-[10px] text-gray-300 leading-tight">{t(lang, 'hub_hero_group_subtitle')}</span>
+            <span class="mt-1.5 text-xs leading-tight font-medium text-white">{t(lang, 'hub_hero_group_name')}</span>
+            <span class="text-[10px] leading-tight text-gray-300">{t(lang, 'hub_hero_group_subtitle')}</span>
           </div>
 
-          <div class="absolute left-[360px] top-[320px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-44 text-center">
-            <span class="flex w-14 h-14 items-center justify-center rounded-full bg-[#ebedef] text-hub text-lg ring-4 ring-white shadow-md"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
-            <span class="mt-1.5 text-xs font-medium text-white leading-tight idp-swap"><span>Active Directory</span><span>Entra ID</span><span>Okta</span></span>
-            <span class="text-[10px] text-gray-300 leading-tight">{t(lang, 'hub_hero_ad_row_users')} · {t(lang, 'hub_hero_ad_row_groups')}</span>
+          <div class="absolute top-[320px] left-[360px] z-10 flex w-44 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#ebedef] text-lg text-hub shadow-md ring-4 ring-white"
+              ><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span
+            >
+            <span class="idp-swap mt-1.5 text-xs leading-tight font-medium text-white"
+              ><span>Active Directory</span><span>Entra ID</span><span>Okta</span></span
+            >
+            <span class="text-[10px] leading-tight text-gray-300">{t(lang, 'hub_hero_ad_row_users')} · {t(lang, 'hub_hero_ad_row_groups')}</span>
           </div>
 
-          <div class="absolute left-[215px] top-[310px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 w-36 text-center">
+          <div class="absolute top-[310px] left-[215px] z-10 flex w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
             <span class="relative">
-              <img src="/img/hub/avatar-4.svg" class="w-14 h-14 rounded-full ring-4 ring-white shadow-md grayscale opacity-60" alt=""/>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-white text-[10px] ring-2 ring-white"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span>
+              <img src="/img/hub/avatar-4.svg" class="h-14 w-14 rounded-full opacity-60 shadow-md ring-4 ring-white grayscale" alt="" />
+              <span
+                class="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[10px] text-white ring-2 ring-white"
+                ><i class="fa-solid fa-xmark" aria-hidden="true"></i></span
+              >
             </span>
-            <span class="mt-1.5 text-xs font-medium text-gray-300 leading-tight">Michael</span>
-            <span class="text-[10px] text-gray-400 leading-tight">{t(lang, 'hub_hero_node_revoked')}</span>
+            <span class="mt-1.5 text-xs leading-tight font-medium text-gray-300">Michael</span>
+            <span class="text-[10px] leading-tight text-gray-400">{t(lang, 'hub_hero_node_revoked')}</span>
           </div>
 
-          <div class="absolute left-[635px] top-[160px] -translate-x-1/2 -translate-y-1/2 z-10 w-40">
-            <div class="rounded-lg bg-white shadow-sm ring-1 ring-gray-200 p-2.5 text-left">
-              <div class="flex items-center gap-1.5 mb-2 text-[9px] font-semibold uppercase tracking-wide text-gray-400"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>{t(lang, 'hub_hero_tile_audit')}</div>
-              <div class="flex items-center gap-1.5 mb-1 text-[9px] text-gray-500"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70"></span>{t(lang, 'hub_hero_audit_row_1')}</div>
-              <div class="flex items-center gap-1.5 mb-1 text-[9px] text-gray-500"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70"></span>{t(lang, 'hub_hero_audit_row_2')}</div>
-              <div class="flex items-center gap-1.5 text-[9px] text-gray-500"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>{t(lang, 'hub_hero_audit_row_3')}</div>
+          <div class="absolute top-[160px] left-[635px] z-10 w-40 -translate-x-1/2 -translate-y-1/2">
+            <div class="rounded-lg bg-white p-2.5 text-left shadow-sm ring-1 ring-gray-200">
+              <div class="mb-2 flex items-center gap-1.5 text-[9px] font-semibold tracking-wide text-gray-400 uppercase">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>{t(lang, 'hub_hero_tile_audit')}
+              </div>
+              <div class="mb-1 flex items-center gap-1.5 text-[9px] text-gray-500">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70"></span>{t(lang, 'hub_hero_audit_row_1')}
+              </div>
+              <div class="mb-1 flex items-center gap-1.5 text-[9px] text-gray-500">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70"></span>{t(lang, 'hub_hero_audit_row_2')}
+              </div>
+              <div class="flex items-center gap-1.5 text-[9px] text-gray-500">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gray-300"></span>{t(lang, 'hub_hero_audit_row_3')}
+              </div>
             </div>
           </div>
-
         </div>
       </div>
     </header>
     <HeroWave />
   </div>
 
-  {walbuschPage && (
-    <section class="container py-12">
-      <div class="text-center max-w-5xl mx-auto">
-        <div class="flex justify-center mb-6">
-          <img src={walbuschPage.data.hero_image_company_logo} alt={`${walbuschPage.data.company} Logo`} class="h-8"/>
-        </div>
-        <blockquote class="text-balance text-lg md:text-xl font-medium text-gray-700 leading-relaxed mb-6">
-          {t(lang, 'quote_start')}{walbuschPage.data.quote}{t(lang, 'quote_end')}
-        </blockquote>
-        <p class="font-p mb-6">
-          <cite class="text-gray-600">
-            {walbuschPage.data.quote_author}
-          </cite>
-        </p>
-        <p class="font-p">
-          <a href={permalink(walbuschPage)} class="text-link-hub" data-umami-event="hub-success-story-link">
-            {t(lang, 'success_story_read_link')} <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </p>
+  {walbuschPage && <section class="container py-12">
+    <div class="mx-auto max-w-5xl text-center">
+      <div class="mb-6 flex justify-center">
+        <img src={walbuschPage.data.hero_image_company_logo} alt={`${walbuschPage.data.company} Logo`} class="h-8" />
       </div>
-    </section>
-  )}
+      <blockquote class="mb-6 text-lg leading-relaxed font-medium text-balance text-gray-700 md:text-xl">
+        {t(lang, 'quote_start')}{walbuschPage.data.quote}{t(lang, 'quote_end')}
+      </blockquote>
+      <p class="font-p mb-6">
+        <cite class="text-gray-600">
+          {walbuschPage.data.quote_author}
+        </cite>
+      </p>
+      <p class="font-p">
+        <a href={permalink(walbuschPage)} class="text-link-hub" data-umami-event="hub-success-story-link">
+          {t(lang, 'success_story_read_link')} <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </p>
+    </div>
+  </section>}
 
   <section class="container py-12">
     <header class="text-center">
@@ -208,18 +301,18 @@ const faq = await Promise.all(
       <p class="font-p mb-4">{t(lang, 'hub_video_description')}</p>
     </header>
 
-    <div class="max-w-5xl mx-auto mb-12">
+    <div class="mx-auto mb-12 max-w-5xl">
       {/* eslint-disable-next-line astro/jsx-a11y/media-has-caption -- TODO: static.cryptomator.org has no caption track for this video yet. */}
-      <video controls preload="none" poster="https://static.cryptomator.org/hub/quick-introduction.png" class="w-full h-auto rounded-lg shadow-lg">
-        <source src="https://static.cryptomator.org/hub/quick-introduction.mp4" type="video/mp4">
+      <video controls preload="none" poster="https://static.cryptomator.org/hub/quick-introduction.png" class="h-auto w-full rounded-lg shadow-lg">
+        <source src="https://static.cryptomator.org/hub/quick-introduction.mp4" type="video/mp4" />
       </video>
     </div>
   </section>
 
   <section class="container py-12">
-    <div class="flex flex-wrap mb-24">
-      <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-        <img src="/img/hub/workflow-1-vaults.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_1_alt')} loading="lazy" decoding="async" />
+    <div class="mb-24 flex flex-wrap">
+      <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
+        <img src="/img/hub/workflow-1-vaults.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_1_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_1_title')}</h2>
@@ -227,9 +320,9 @@ const faq = await Promise.all(
       </div>
     </div>
 
-    <div class="flex flex-wrap mb-24 md:flex-row-reverse">
-      <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pl-6">
-        <img src="/img/hub/workflow-2-access.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_2_alt')} loading="lazy" decoding="async" />
+    <div class="mb-24 flex flex-wrap md:flex-row-reverse">
+      <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
+        <img src="/img/hub/workflow-2-access.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_2_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_2_title')}</h2>
@@ -238,8 +331,8 @@ const faq = await Promise.all(
     </div>
 
     <div class="flex flex-wrap">
-      <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-        <img src="/img/hub/workflow-3-unlock.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_3_alt')} loading="lazy" decoding="async" />
+      <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
+        <img src="/img/hub/workflow-3-unlock.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_3_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_3_title')}</h2>
@@ -247,9 +340,9 @@ const faq = await Promise.all(
       </div>
     </div>
 
-    <div class="flex flex-wrap mt-24 md:flex-row-reverse">
-      <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pl-6">
-        <img src="/img/hub/workflow-4-audit.png" class="w-full h-auto" alt={t(lang, 'hub_workflow_step_4_alt')} loading="lazy" decoding="async" />
+    <div class="mt-24 flex flex-wrap md:flex-row-reverse">
+      <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
+        <img src="/img/hub/workflow-4-audit.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_4_alt')} loading="lazy" decoding="async" />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_4_title')}</h2>
@@ -264,9 +357,9 @@ const faq = await Promise.all(
       <p class="font-p mb-4">{t(lang, 'hub_features_subtitle')}</p>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-key text-hub"></i> {t(lang, 'hub_features_feature_1_title')}</h3>
         </div>
         <div class="p-4">
@@ -275,7 +368,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-shield-check text-hub"></i> {t(lang, 'hub_features_feature_2_title')}</h3>
         </div>
         <div class="p-4">
@@ -284,7 +377,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-lock-alt text-hub"></i> {t(lang, 'hub_features_feature_3_title')}</h3>
         </div>
         <div class="p-4">
@@ -293,7 +386,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-cloud text-hub"></i> {t(lang, 'hub_features_feature_4_title')}</h3>
         </div>
         <div class="p-4">
@@ -302,7 +395,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-code text-hub"></i> {t(lang, 'hub_features_feature_5_title')}</h3>
         </div>
         <div class="p-4">
@@ -311,7 +404,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-hub">
+        <div class="border-b border-hub px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-shield-alt text-hub"></i> {t(lang, 'hub_features_feature_6_title')}</h3>
         </div>
         <div class="p-4">
@@ -321,8 +414,8 @@ const faq = await Promise.all(
     </div>
   </section>
 
-  <section class="container text-center py-12">
-    <div class="max-w-3xl mx-auto">
+  <section class="container py-12 text-center">
+    <div class="mx-auto max-w-3xl">
       <h2 id="pricing-plans" class="font-h2 mb-4">{t(lang, 'hub_pricing_title')}</h2>
       <p class="font-p mb-4">{t(lang, 'hub_pricing_description')}</p>
       <a href={`${prefix}/pricing/`} role="button" class="btn btn-hub px-8" data-umami-event="hub-pricing">
@@ -332,25 +425,23 @@ const faq = await Promise.all(
   </section>
 
   <section class="container pt-12 pb-24">
-    <h2 id="deployment" class="text-center font-h2 mb-4">{t(lang, 'hub_deployment_title')}</h2>
+    <h2 id="deployment" class="font-h2 mb-4 text-center">{t(lang, 'hub_deployment_title')}</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="flex flex-col white-box ring-2 ring-secondary">
-        <div class="flex justify-between items-center p-4 border-b border-hub">
-          <h3 class="font-h3">
-            <i class="fa-solid fa-cloud text-hub"></i> {t(lang, 'pricing_hub_managed_title')}
-          </h3>
-          <div class="inline-flex items-center gap-x-1.5 px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-secondary text-white">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="white-box flex flex-col ring-2 ring-secondary">
+        <div class="flex items-center justify-between border-b border-hub p-4">
+          <h3 class="font-h3"><i class="fa-solid fa-cloud text-hub"></i> {t(lang, 'pricing_hub_managed_title')}</h3>
+          <div class="inline-flex items-center gap-x-1.5 rounded-full bg-secondary px-4 py-1 text-xs font-medium tracking-wide text-white uppercase lg:text-sm">
             <i class="fa-solid fa-star"></i>
             {t(lang, 'hub_deployment_recommended')}
           </div>
         </div>
-        <div class="flex flex-col justify-between h-full gap-8 px-4 py-8">
+        <div class="flex h-full flex-col justify-between gap-8 px-4 py-8">
           <div class="flex flex-col gap-4">
-            <h4 class="font-medium lg:text-lg leading-relaxed">
+            <h4 class="leading-relaxed font-medium lg:text-lg">
               {t(lang, 'hub_deployment_managed_subtitle')}
             </h4>
-            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
                 <span>{t(lang, 'hub_deployment_managed_benefit_1')}</span>
@@ -371,18 +462,16 @@ const faq = await Promise.all(
         </div>
       </div>
 
-      <div class="flex flex-col white-box">
-        <div class="p-4 border-b border-hub">
-          <h3 class="font-h3">
-            <i class="fa-solid fa-server text-hub"></i> {t(lang, 'pricing_hub_self_hosted_title')}
-          </h3>
+      <div class="white-box flex flex-col">
+        <div class="border-b border-hub p-4">
+          <h3 class="font-h3"><i class="fa-solid fa-server text-hub"></i> {t(lang, 'pricing_hub_self_hosted_title')}</h3>
         </div>
-        <div class="flex flex-col justify-between h-full gap-8 px-4 py-8">
+        <div class="flex h-full flex-col justify-between gap-8 px-4 py-8">
           <div class="flex flex-col gap-4">
-            <h4 class="font-medium lg:text-lg leading-relaxed">
+            <h4 class="leading-relaxed font-medium lg:text-lg">
               {t(lang, 'hub_deployment_self_hosted_subtitle')}
             </h4>
-            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
                 <span>{t(lang, 'hub_deployment_self_hosted_benefit_1')}</span>
@@ -410,10 +499,10 @@ const faq = await Promise.all(
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq} class="max-w-3xl mx-auto" />
+    <Faq items={faq} class="mx-auto max-w-3xl" />
   </section>
 
-  <section class="container text-center py-12">
+  <section class="container py-12 text-center">
     <h2 id="contact" class="font-h2 mb-4">{t(lang, 'hub_contact_us_title')}</h2>
     <p class="font-p mb-4" set:html={t(lang, 'hub_contact_us_description')} />
     <a href={`${prefix}/contact-sales/`} role="button" class="btn btn-outline-hub px-8" data-umami-event="hub-contact-us">
@@ -421,7 +510,7 @@ const faq = await Promise.all(
     </a>
   </section>
 
-  <section class="container text-center pt-12 pb-24">
+  <section class="container pt-12 pb-24 text-center">
     <h2 id="newsletter" class="font-h2 mb-4">{t(lang, 'hub_newsletter_title')}</h2>
 
     <NewsletterForm
@@ -442,8 +531,24 @@ const faq = await Promise.all(
     />
 
     <div class="flex justify-center gap-2">
-      <a class="text-gray-600 hover:text-hub" href="https://mastodon.online/@cryptomator" aria-label="Cryptomator on Mastodon" target="_blank" rel="noopener" data-umami-event="hub-mastodon"><i class="fa-brands fa-mastodon text-2xl"></i></a>
-      <a class="text-gray-600 hover:text-hub" href="https://www.linkedin.com/company/skymatic/" aria-label="Skymatic on LinkedIn" target="_blank" rel="noopener" data-umami-event="hub-linkedin"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+      <a
+        class="text-gray-600 hover:text-hub"
+        href="https://mastodon.online/@cryptomator"
+        aria-label="Cryptomator on Mastodon"
+        target="_blank"
+        rel="noopener"
+        data-umami-event="hub-mastodon"
+        ><i class="fa-brands fa-mastodon text-2xl"></i></a
+      >
+      <a
+        class="text-gray-600 hover:text-hub"
+        href="https://www.linkedin.com/company/skymatic/"
+        aria-label="Skymatic on LinkedIn"
+        target="_blank"
+        rel="noopener"
+        data-umami-event="hub-linkedin"
+        ><i class="fa-brands fa-linkedin text-2xl"></i></a
+      >
     </div>
   </section>
 

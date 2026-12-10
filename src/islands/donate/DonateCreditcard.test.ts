@@ -34,7 +34,15 @@ async function mount(routes: Parameters<typeof fakeApi>[0], href = 'https://cryp
   const root = document.createElement('div');
   root.id = 'app';
   document.body.replaceChildren(root);
-  createApp(DonateCreditcard, { lang: 'en', apiBaseUrl: 'https://api.test', stripePk: 'pk_test', m, successMessage: 'thanks', altchaStrings: {}, workerUrl: '/worker.js' }).mount(root);
+  createApp(DonateCreditcard, {
+    lang: 'en',
+    apiBaseUrl: 'https://api.test',
+    stripePk: 'pk_test',
+    m,
+    successMessage: 'thanks',
+    altchaStrings: {},
+    workerUrl: '/worker.js',
+  }).mount(root);
   await settle();
   document.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((checkbox) => checkbox.click());
   return api;
@@ -56,7 +64,10 @@ async function payOnce() {
 }
 
 const text = () => document.body.textContent!;
-const [donationForms, confirmation] = [() => document.querySelector<HTMLElement>('#app > div > div:first-child')!, () => document.querySelector<HTMLElement>('#app > div > div:last-child')!];
+const [donationForms, confirmation] = [
+  () => document.querySelector<HTMLElement>('#app > div > div:first-child')!,
+  () => document.querySelector<HTMLElement>('#app > div > div:last-child')!,
+];
 const oneTimeBusy = () => forms()[0].querySelector<HTMLButtonElement>('button[type=submit]')!.querySelector('.fa-spin') !== null;
 
 describe('DonateCreditcard', () => {
@@ -70,7 +81,11 @@ describe('DonateCreditcard', () => {
     const api = await mount({ [PREPARE]: { body: { client_secret: 'secret' } } });
     stripe.confirmCardPayment.mockResolvedValue({ paymentIntent: { status: 'succeeded' } });
     await payOnce();
-    expect(Object.fromEntries(new URLSearchParams(api.callsTo('POST', '/donations/stripe/payments/prepare')[0].body))).toEqual({ currency: 'EUR', amount: '30', captcha: 'solution' });
+    expect(Object.fromEntries(new URLSearchParams(api.callsTo('POST', '/donations/stripe/payments/prepare')[0].body))).toEqual({
+      currency: 'EUR',
+      amount: '30',
+      captcha: 'solution',
+    });
     expect(stripe.confirmCardPayment).toHaveBeenCalledWith('secret', { payment_method: { card } });
     expect(confirmation().style.display).toBe('');
     expect(confirmation().textContent).toContain('thanks');

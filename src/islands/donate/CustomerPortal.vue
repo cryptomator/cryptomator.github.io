@@ -41,15 +41,29 @@ onMounted(() => (hydrated.value = true));
 
 <template>
   <div>
-    <form v-show="!feedback.success" ref="form" class="max-w-xl mx-auto" novalidate @submit.prevent="request">
+    <form v-show="!feedback.success" ref="form" class="mx-auto max-w-xl" novalidate @submit.prevent="request">
       <p class="font-p mb-4">{{ m.donate_customer_portal_instruction }}</p>
-      <div class="flex justify-center items-center rounded-sm bg-gray-300">
-        <input v-model="email" type="email" class="grow input-box rounded-r-none focus:border-secondary" :placeholder="m.donate_customer_portal_email_placeholder" :aria-label="m.donate_customer_portal_email_placeholder" required @blur="markInvalid" />
-        <button :disabled="!hydrated || feedback.inProgress" type="submit" class="shrink-0 flex items-center gap-1 btn btn-primary rounded-l-none px-4" data-umami-event="donate-customer-portal-form">
-          <i :class="feedback.inProgress ? 'fa-spinner fa-spin' : 'fa-envelope'" class="fa-solid" aria-hidden="true"></i> {{ m.donate_customer_portal_retrieve }}
+      <div class="flex items-center justify-center rounded-sm bg-gray-300">
+        <input
+          v-model="email"
+          type="email"
+          class="input-box grow rounded-r-none focus:border-secondary"
+          :placeholder="m.donate_customer_portal_email_placeholder"
+          :aria-label="m.donate_customer_portal_email_placeholder"
+          required
+          @blur="markInvalid"
+        />
+        <button
+          :disabled="!hydrated || feedback.inProgress"
+          type="submit"
+          class="btn btn-primary flex shrink-0 items-center gap-1 rounded-l-none px-4"
+          data-umami-event="donate-customer-portal-form"
+        >
+          <i :class="feedback.inProgress ? 'fa-spinner fa-spin' : 'fa-envelope'" class="fa-solid" aria-hidden="true"></i>
+          {{ m.donate_customer_portal_retrieve }}
         </button>
       </div>
-      <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mt-2">{{ feedback.errorMessage }}</p>
+      <p :class="{ hidden: !feedback.errorMessage }" class="mt-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
     </form>
 
     <div v-show="feedback.success">

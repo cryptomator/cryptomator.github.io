@@ -49,7 +49,12 @@ describe('license checkouts', () => {
   });
 
   it('prefills the coupon from the URL in the Android checkout', async () => {
-    expect(await buyAndroid('?coupon=BF20')).toEqual({ settings: { locale: 'en' }, items: [{ priceId: 'pri_android', quantity: 1 }], customer: { email: 'a@b.c' }, discountCode: 'BF20' });
+    expect(await buyAndroid('?coupon=BF20')).toEqual({
+      settings: { locale: 'en' },
+      items: [{ priceId: 'pri_android', quantity: 1 }],
+      customer: { email: 'a@b.c' },
+      discountCode: 'BF20',
+    });
   });
 
   it('opens the Android checkout without a discount when the URL has no coupon', async () => {
@@ -166,7 +171,9 @@ describe('license checkouts', () => {
       const promise = new Promise((res, rej) => ((resolve = res), (reject = rej)));
       return { promise, resolve, reject };
     };
-    const preview = (priceId: string) => ({ data: { currencyCode: 'EUR', details: { lineItems: [{ price: { id: priceId }, totals: { total: '800' }, formattedTotals: { total: '€8' } }] } } });
+    const preview = (priceId: string) => ({
+      data: { currencyCode: 'EUR', details: { lineItems: [{ price: { id: priceId }, totals: { total: '800' }, formattedTotals: { total: '€8' } }] } },
+    });
 
     it('waits for the sale price even when the regular price fails, then clears the price error', async () => {
       const sale = deferred();
@@ -189,7 +196,9 @@ describe('license checkouts', () => {
     it('reports a Paddle load that fails while the buy waits for it', async () => {
       const load = deferred();
       // the quote at mount and the buy share the pending load, as the cached loader hands out
-      vi.mocked(loadPaddleBilling).mockImplementationOnce(() => load.promise as never).mockImplementationOnce(() => load.promise as never);
+      vi.mocked(loadPaddleBilling)
+        .mockImplementationOnce(() => load.promise as never)
+        .mockImplementationOnce(() => load.promise as never);
       vi.stubGlobal('location', { search: '' });
       const android = useAndroidLicense({ ...paddleConfig, priceId: 'pri_android' }, validForm());
       android.start();
@@ -237,7 +246,9 @@ describe('license checkouts', () => {
       Object.assign(desktop.order, { selectedPriceIndex: 2, quantity: 5 });
       desktop.data.email = 'x@y.z';
       const opened = paddle.Checkout.open.mock.calls.length;
-      regular.resolve({ data: { currencyCode: 'EUR', details: { lineItems: ['pri_a', 'pri_b', 'pri_c'].map((id) => preview(id).data.details.lineItems[0]) } } });
+      regular.resolve({
+        data: { currencyCode: 'EUR', details: { lineItems: ['pri_a', 'pri_b', 'pri_c'].map((id) => preview(id).data.details.lineItems[0]) } },
+      });
       await settle();
       expect(paddle.Checkout.open.mock.calls.length).toBe(opened + 1);
       expect(paddle.Checkout.open.mock.calls.at(-1)![0]).toMatchObject({ items: [{ priceId: 'pri_a', quantity: 2 }], customer: { email: 'a@b.c' } });

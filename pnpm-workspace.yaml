@@ -2,7 +2,7 @@
 allowBuilds:
   # Sets up Tailwind v4's native Rust engine. Required for any
   # Tailwind build to produce CSS. Maintained by Tailwind Labs.
-  "@tailwindcss/oxide": true
+  '@tailwindcss/oxide': true
   # Copies node_modules/@ovx/svelte over node_modules/svelte — a
   # Svelte-packaging workaround on altcha's side. Irrelevant to our
   # usage (we only consume altcha/dist_external). Allowed so contributors
@@ -23,4 +23,4 @@ minimumReleaseAge: 4320
 # Font Awesome Pro lives on a private single-publisher registry, so
 # exclude it from the cooldown
 minimumReleaseAgeExclude:
-  - "@awesome.me/*"
+  - '@awesome.me/*'

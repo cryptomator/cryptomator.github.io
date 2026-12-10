@@ -19,7 +19,12 @@ const page = await pageOf(entry);
 const { lang } = page;
 const prefix = languagePrefix(lang);
 const faqs = async (name: string) =>
-  Promise.all((langData(lang, name) as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({ question: Question, answer: await markdownify(Answer, entry) })));
+  Promise.all(
+    (langData(lang, name) as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+      question: Question,
+      answer: await markdownify(Answer, entry),
+    })),
+  );
 const individualsFaq = await faqs('pricing_individuals_faq');
 const teamsFaq = await faqs('pricing_teams_faq');
 const faqSections = [
@@ -27,6 +32,7 @@ const faqSections = [
   { faq: teamsFaq, badge: 'pricing_faq_teams_badge', hub: true },
 ];
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
@@ -34,31 +40,67 @@ const faqSections = [
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="group/pricing py-12" data-pricing data-hosting="managed" data-billing="yearly" data-lang={lang} data-paddle-token={params.paddleToken} data-paddle-sandbox={String(params.paddleEnableSandbox)} data-self-hosted-yearly={params.paddleHubSelfHostedYearlyPriceId} data-self-hosted-monthly={params.paddleHubSelfHostedMonthlyPriceId} data-managed-yearly={params.paddleHubManagedYearlyPriceId} data-managed-monthly={params.paddleHubManagedMonthlyPriceId}>
+    <div
+      class="group/pricing py-12"
+      data-pricing
+      data-hosting="managed"
+      data-billing="yearly"
+      data-lang={lang}
+      data-paddle-token={params.paddleToken}
+      data-paddle-sandbox={String(params.paddleEnableSandbox)}
+      data-self-hosted-yearly={params.paddleHubSelfHostedYearlyPriceId}
+      data-self-hosted-monthly={params.paddleHubSelfHostedMonthlyPriceId}
+      data-managed-yearly={params.paddleHubManagedYearlyPriceId}
+      data-managed-monthly={params.paddleHubManagedMonthlyPriceId}
+    >
       <header class="text-center">
-        <h2 class="text-center font-h2 mb-4">
+        <h2 class="font-h2 mb-4 text-center">
           {t(lang, 'pricing_title')}
         </h2>
-        <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+        <div class="mb-8 flex flex-wrap items-center justify-center gap-4">
           <div class="flex">
-            <button type="button" class="group/toggle py-2 px-4 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:text-gray-800 aria-pressed:font-medium" aria-pressed="true" data-set-hosting="managed" data-umami-event="pricing-toggle-managed">
+            <button
+              type="button"
+              class="group/toggle rounded-l border border-gray-300 bg-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400 aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:font-medium aria-pressed:text-gray-800"
+              aria-pressed="true"
+              data-set-hosting="managed"
+              data-umami-event="pricing-toggle-managed"
+            >
               <i class="fa-solid fa-check hidden group-aria-pressed/toggle:inline-block"></i>
               {t(lang, 'pricing_hub_managed_title')}
             </button>
-            <button type="button" class="group/toggle py-2 px-4 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:text-gray-800 aria-pressed:font-medium" aria-pressed="false" data-set-hosting="self-hosted" data-umami-event="pricing-toggle-self-hosted">
+            <button
+              type="button"
+              class="group/toggle rounded-r border border-gray-300 bg-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400 aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:font-medium aria-pressed:text-gray-800"
+              aria-pressed="false"
+              data-set-hosting="self-hosted"
+              data-umami-event="pricing-toggle-self-hosted"
+            >
               <i class="fa-solid fa-check hidden group-aria-pressed/toggle:inline-block"></i>
               {t(lang, 'pricing_hub_self_hosted_title')}
             </button>
           </div>
           <div class="flex">
-            <button type="button" class="group/toggle py-2 px-4 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:text-gray-800 aria-pressed:font-medium" aria-pressed="false" data-set-billing="monthly" data-umami-event="pricing-toggle-monthly">
+            <button
+              type="button"
+              class="group/toggle rounded-l border border-gray-300 bg-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400 aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:font-medium aria-pressed:text-gray-800"
+              aria-pressed="false"
+              data-set-billing="monthly"
+              data-umami-event="pricing-toggle-monthly"
+            >
               <i class="fa-solid fa-check hidden group-aria-pressed/toggle:inline-block"></i>
               {t(lang, 'pricing_billing_monthly')}
             </button>
-            <button type="button" class="group/toggle inline-flex items-center gap-1 py-2 px-4 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:text-gray-800 aria-pressed:font-medium" aria-pressed="true" data-set-billing="yearly" data-umami-event="pricing-toggle-yearly">
+            <button
+              type="button"
+              class="group/toggle inline-flex items-center gap-1 rounded-r border border-gray-300 bg-gray-300 px-4 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400 aria-pressed:border-gray-400 aria-pressed:bg-gray-400 aria-pressed:font-medium aria-pressed:text-gray-800"
+              aria-pressed="true"
+              data-set-billing="yearly"
+              data-umami-event="pricing-toggle-yearly"
+            >
               <i class="fa-solid fa-check hidden group-aria-pressed/toggle:inline-block"></i>
               {t(lang, 'pricing_billing_yearly')}
-              <span hidden class="px-2 py-0.5 rounded-full text-xs font-medium bg-primary text-white leading-none" data-savings>
+              <span hidden class="rounded-full bg-primary px-2 py-0.5 text-xs leading-none font-medium text-white" data-savings>
                 {t(lang, 'pricing_billing_save')} <span data-savings-percent></span>%
               </span>
             </button>
@@ -67,36 +109,36 @@ const faqSections = [
       </header>
 
       {/* Pricing Grid */}
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+      <section class="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Individual Card */}
         <div class="white-box">
-          <div class="flex justify-between items-center p-4 border-b border-primary">
+          <div class="flex items-center justify-between border-b border-primary p-4">
             <h3>
               <div class="flex items-center">
-                <img src="/img/logo.svg" class="hidden md:block h-8 mr-2 aspect-1110/942" alt="" />
-                <span class="font-headline font-bold text-primary pb-px">CRYPTOMATOR</span>
+                <img src="/img/logo.svg" class="mr-2 hidden aspect-1110/942 h-8 md:block" alt="" />
+                <span class="pb-px font-headline font-bold text-primary">CRYPTOMATOR</span>
               </div>
             </h3>
-            <div class="inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-primary/10 text-primary">
+            <div class="inline-flex rounded-full bg-primary/10 px-4 py-1 text-xs font-medium tracking-wide text-primary uppercase lg:text-sm">
               {t(lang, 'pricing_individual_title')}
             </div>
           </div>
-          <div class="p-4 border-b border-gray-200">
+          <div class="border-b border-gray-200 p-4">
             <p class="font-p mb-6">
               {t(lang, 'pricing_individual_subtitle')}
             </p>
-            <p class="font-bold text-2xl md:text-3xl lg:text-4xl leading-relaxed">
+            <p class="text-2xl leading-relaxed font-bold md:text-3xl lg:text-4xl">
               {t(lang, 'pricing_free')}
             </p>
-            <p class="text-sm md:text-base lg:text-lg text-gray-500 mb-4">
+            <p class="mb-4 text-sm text-gray-500 md:text-base lg:text-lg">
               {t(lang, 'pricing_individual_price_description')}
             </p>
             <a href={`${prefix}/downloads/`} role="button" class="btn btn-primary w-full" data-umami-event="pricing-individual-cta">
               {t(lang, 'pricing_individual_cta')}
             </a>
           </div>
-          <div class="px-4 py-8 border-b border-gray-200">
-            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+          <div class="border-b border-gray-200 px-4 py-8">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
                 <span>{t(lang, 'pricing_individual_benefit_1')}</span>
@@ -106,7 +148,10 @@ const faqSections = [
                 <span>{t(lang, 'pricing_individual_benefit_2')}</span>
                 <div class="has-tooltip">
                   <i class="fa-solid fa-info-circle text-gray-600"></i>
-                  <div class="tooltip tooltip-center rounded-sm shadow-md bg-white text-xs w-40 p-2" set:html={t(lang, 'pricing_individual_benefit_2_tooltip')} />
+                  <div
+                    class="tooltip tooltip-center w-40 rounded-sm bg-white p-2 text-xs shadow-md"
+                    set:html={t(lang, 'pricing_individual_benefit_2_tooltip')}
+                  />
                 </div>
               </li>
               <li>
@@ -122,7 +167,9 @@ const faqSections = [
           <div class="p-4">
             <p class="label-uppercase mb-3">
               {t(lang, 'pricing_individual_mobile_upgrades_title')}
-              {params.paddleDesktopSalePriceId && <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white ml-1">{t(lang, 'for_individuals_header_kicker_sale')}</span>}
+              {params.paddleDesktopSalePriceId && <span class="ml-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-medium text-white"
+                >{t(lang, 'for_individuals_header_kicker_sale')}</span
+              >}
             </p>
             <div class="space-y-2">
               <a href={`${prefix}/supporter-cert/`} class="group btn btn-outline-primary flex items-center justify-between text-sm">
@@ -130,10 +177,12 @@ const faqSections = [
                 <span class="font-bold">
                   {params.paddleDesktopSalePriceId ? (
                     <Fragment>
-                      <span class="text-gray-500 group-hover:text-white/70 line-through decoration-red-600">{t(lang, 'pricing_supporter_cert_price')}</span>
+                      <span class="text-gray-500 line-through decoration-red-600 group-hover:text-white/70">{t(lang, 'pricing_supporter_cert_price')}</span>
                       <span class="text-green-600 group-hover:text-white">{t(lang, 'pricing_supporter_cert_price_discounted')}</span>
                     </Fragment>
-                  ) : t(lang, 'pricing_supporter_cert_price')}
+                  ) : (
+                    t(lang, 'pricing_supporter_cert_price')
+                  )}
                 </span>
               </a>
               <a href={`${prefix}/downloads/#android`} class="group btn btn-outline-primary flex items-center justify-between text-sm">
@@ -141,10 +190,12 @@ const faqSections = [
                 <span class="font-bold">
                   {params.paddleAndroidSalePriceId ? (
                     <Fragment>
-                      <span class="text-gray-500 group-hover:text-white/70 line-through decoration-red-600">{t(lang, 'pricing_android_price')}</span>
+                      <span class="text-gray-500 line-through decoration-red-600 group-hover:text-white/70">{t(lang, 'pricing_android_price')}</span>
                       <span class="text-green-600 group-hover:text-white">{t(lang, 'pricing_android_price_discounted')}</span>
                     </Fragment>
-                  ) : t(lang, 'pricing_android_price')}
+                  ) : (
+                    t(lang, 'pricing_android_price')
+                  )}
                 </span>
               </a>
               <a href={`${prefix}/downloads/#ios`} class="group btn btn-outline-primary flex items-center justify-between text-sm">
@@ -152,58 +203,66 @@ const faqSections = [
                 <span class="font-bold">
                   {params.paddleAndroidSalePriceId ? (
                     <Fragment>
-                      <span class="text-gray-500 group-hover:text-white/70 line-through decoration-red-600">{t(lang, 'pricing_ios_price')}</span>
+                      <span class="text-gray-500 line-through decoration-red-600 group-hover:text-white/70">{t(lang, 'pricing_ios_price')}</span>
                       <span class="text-green-600 group-hover:text-white">{t(lang, 'pricing_ios_price_discounted')}</span>
                     </Fragment>
-                  ) : t(lang, 'pricing_ios_price')}
+                  ) : (
+                    t(lang, 'pricing_ios_price')
+                  )}
                 </span>
               </a>
             </div>
-            <p class="text-xs text-gray-500 mt-2">
+            <p class="mt-2 text-xs text-gray-500">
               {t(lang, 'pricing_individual_upgrades_note')}
             </p>
-            {params.paddleDesktopSalePriceId && (
-              <p class="text-xs text-gray-500 mt-1">
-                * {t(lang, 'pricing_discount_note')}
-              </p>
-            )}
+            {params.paddleDesktopSalePriceId && <p class="mt-1 text-xs text-gray-500">* {t(lang, 'pricing_discount_note')}</p>}
           </div>
         </div>
 
         {/* Standard Card */}
         <div class="white-box group-data-[hosting=managed]/pricing:ring-2 group-data-[hosting=managed]/pricing:ring-secondary">
-          <div class="flex justify-between items-center p-4 border-b border-hub">
+          <div class="flex items-center justify-between border-b border-hub p-4">
             <h3>
               <div class="flex items-center">
                 <HubWordmark logoClass="hidden md:block h-8 mr-2" />
               </div>
             </h3>
-            <div class="inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub">
+            <div class="inline-flex rounded-full bg-hub/10 px-4 py-1 text-xs font-medium tracking-wide text-hub uppercase lg:text-sm">
               {t(lang, 'pricing_hub_standard_title')}
             </div>
           </div>
-          <div class="p-4 border-b border-gray-200">
+          <div class="border-b border-gray-200 p-4">
             <p class="font-p mb-6">
               {t(lang, 'pricing_hub_standard_subtitle')}
             </p>
             <p class="flex items-baseline gap-2">
-              <span class="font-bold text-2xl md:text-3xl lg:text-4xl leading-relaxed" data-price>…</span>
-              <span class="text-xs md:text-sm lg:text-base text-gray-700">
+              <span class="text-2xl leading-relaxed font-bold md:text-3xl lg:text-4xl" data-price>…</span>
+              <span class="text-xs text-gray-700 md:text-sm lg:text-base">
                 {t(lang, 'pricing_vat_excluded')}
               </span>
             </p>
-            <p class="text-sm md:text-base lg:text-lg text-gray-500 mb-4">
+            <p class="mb-4 text-sm text-gray-500 md:text-base lg:text-lg">
               {t(lang, 'pricing_hub_standard_price_description')}
             </p>
-            <a href={`${prefix}/hub/managed/`} role="button" class="btn btn-hub w-full group-data-[hosting=self-hosted]/pricing:hidden" data-umami-event="pricing-hub-standard-managed-cta">
+            <a
+              href={`${prefix}/hub/managed/`}
+              role="button"
+              class="btn btn-hub w-full group-data-[hosting=self-hosted]/pricing:hidden"
+              data-umami-event="pricing-hub-standard-managed-cta"
+            >
               {t(lang, 'pricing_hub_managed_cta')}
             </a>
-            <a href={`${prefix}/hub/self-hosted/`} role="button" class="btn btn-hub w-full hidden group-data-[hosting=self-hosted]/pricing:inline-block" data-umami-event="pricing-hub-standard-self-hosted-cta">
+            <a
+              href={`${prefix}/hub/self-hosted/`}
+              role="button"
+              class="btn btn-hub hidden w-full group-data-[hosting=self-hosted]/pricing:inline-block"
+              data-umami-event="pricing-hub-standard-self-hosted-cta"
+            >
               {t(lang, 'pricing_hub_self_hosted_cta')}
             </a>
           </div>
           <div class="px-4 py-8">
-            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-plus text-hub"></i></span>
                 <span>{t(lang, 'pricing_hub_standard_benefit_1')}</span>
@@ -225,11 +284,19 @@ const faqSections = [
                 <span>{t(lang, 'pricing_hub_standard_benefit_5')}</span>
               </li>
               <li>
-                <span class="fa-li"><i class="fa-solid fa-check text-hub group-data-[hosting=self-hosted]/pricing:hidden"></i><i class="fa-solid fa-times text-red-600 hidden group-data-[hosting=self-hosted]/pricing:inline-block"></i></span>
+                <span class="fa-li"
+                  ><i class="fa-solid fa-check text-hub group-data-[hosting=self-hosted]/pricing:hidden"></i><i
+                    class="fa-solid fa-times hidden text-red-600 group-data-[hosting=self-hosted]/pricing:inline-block"
+                  ></i></span
+                >
                 <span class="group-data-[hosting=self-hosted]/pricing:text-gray-500">{t(lang, 'pricing_hub_standard_managed_benefit_1')}</span>
               </li>
               <li>
-                <span class="fa-li"><i class="fa-solid fa-check text-hub group-data-[hosting=self-hosted]/pricing:hidden"></i><i class="fa-solid fa-times text-red-600 hidden group-data-[hosting=self-hosted]/pricing:inline-block"></i></span>
+                <span class="fa-li"
+                  ><i class="fa-solid fa-check text-hub group-data-[hosting=self-hosted]/pricing:hidden"></i><i
+                    class="fa-solid fa-times hidden text-red-600 group-data-[hosting=self-hosted]/pricing:inline-block"
+                  ></i></span
+                >
                 <span class="group-data-[hosting=self-hosted]/pricing:text-gray-500">{t(lang, 'pricing_hub_standard_managed_benefit_2')}</span>
               </li>
             </ul>
@@ -238,28 +305,33 @@ const faqSections = [
 
         {/* Enterprise Card */}
         <div class="white-box">
-          <div class="flex justify-between items-center p-4 border-b border-hub">
+          <div class="flex items-center justify-between border-b border-hub p-4">
             <h3>
               <div class="flex items-center">
                 <HubWordmark logoClass="hidden md:block h-8 mr-2" />
               </div>
             </h3>
-            <div class="inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub">
+            <div class="inline-flex rounded-full bg-hub/10 px-4 py-1 text-xs font-medium tracking-wide text-hub uppercase lg:text-sm">
               {t(lang, 'pricing_hub_enterprise_title')}
             </div>
           </div>
-          <div class="p-4 border-b border-gray-200">
+          <div class="border-b border-gray-200 p-4">
             <p class="font-p mb-6">
               {t(lang, 'pricing_hub_enterprise_subtitle')}
             </p>
             <p class="flex items-baseline gap-2">
               {/* The space after the prefix sits inside its span so it takes the label size, not the price size. */}
-              <span class="font-bold text-2xl md:text-3xl lg:text-4xl leading-relaxed"><span class="text-xs md:text-sm lg:text-base font-normal text-gray-700">{`${t(lang, 'pricing_hub_enterprise_price_prefix')} `}</span>{t(lang, 'pricing_hub_enterprise_price')}<span class="text-xs md:text-sm lg:text-base font-normal text-gray-700">{t(lang, 'pricing_hub_enterprise_price_period')}</span></span>
-              <span class="text-xs md:text-sm lg:text-base text-gray-700">
+              <span class="text-2xl leading-relaxed font-bold md:text-3xl lg:text-4xl"
+                ><span class="text-xs font-normal text-gray-700 md:text-sm lg:text-base">{`${t(lang, 'pricing_hub_enterprise_price_prefix')} `}</span
+                >{t(lang, 'pricing_hub_enterprise_price')}<span class="text-xs font-normal text-gray-700 md:text-sm lg:text-base"
+                  >{t(lang, 'pricing_hub_enterprise_price_period')}</span
+                ></span
+              >
+              <span class="text-xs text-gray-700 md:text-sm lg:text-base">
                 {t(lang, 'pricing_vat_excluded')}
               </span>
             </p>
-            <p class="text-sm md:text-base lg:text-lg text-gray-500 mb-4">
+            <p class="mb-4 text-sm text-gray-500 md:text-base lg:text-lg">
               {t(lang, 'pricing_hub_enterprise_price_description')}
             </p>
             <a href={`${prefix}/contact-sales/`} role="button" class="btn btn-hub w-full" data-umami-event="pricing-hub-enterprise-cta">
@@ -268,7 +340,7 @@ const faqSections = [
             </a>
           </div>
           <div class="px-4 py-8">
-            <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-plus text-hub"></i></span>
                 <span>{t(lang, 'pricing_hub_enterprise_benefit_1')}</span>
@@ -298,25 +370,30 @@ const faqSections = [
       <section class="mt-8 mb-4">
         <div class="white-box">
           {/* Mobile: card header (matches other pricing cards) */}
-          <div class="md:hidden flex justify-between items-center p-4 border-b border-hub">
+          <div class="flex items-center justify-between border-b border-hub p-4 md:hidden">
             <h3>
               <HubWordmark />
             </h3>
-            <div class="inline-flex px-4 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-hub/10 text-hub">
+            <div class="inline-flex rounded-full bg-hub/10 px-4 py-1 text-xs font-medium tracking-wide text-hub uppercase">
               {t(lang, 'pricing_hub_community_title')}
             </div>
           </div>
           {/* Mobile: price + CTA block (matches other pricing cards) */}
-          <div class="md:hidden p-4 border-b border-gray-200">
+          <div class="border-b border-gray-200 p-4 md:hidden">
             <p class="font-p mb-6">{t(lang, 'pricing_hub_community_subtitle')}</p>
-            <p class="font-bold text-2xl leading-relaxed">{t(lang, 'pricing_free')}</p>
-            <a href={`${prefix}/hub/self-hosted/`} role="button" class="btn btn-outline-hub w-full mt-4" data-umami-event="pricing-hub-community-self-hosted-cta">
+            <p class="text-2xl leading-relaxed font-bold">{t(lang, 'pricing_free')}</p>
+            <a
+              href={`${prefix}/hub/self-hosted/`}
+              role="button"
+              class="btn btn-outline-hub mt-4 w-full"
+              data-umami-event="pricing-hub-community-self-hosted-cta"
+            >
               {t(lang, 'pricing_hub_self_hosted_cta')}
             </a>
           </div>
           {/* Mobile: benefits block (matches other pricing cards) */}
-          <div class="md:hidden px-4 py-8">
-            <ul role="list" class="fa-ul text-sm ml-7 space-y-4">
+          <div class="px-4 py-8 md:hidden">
+            <ul role="list" class="fa-ul ml-7 space-y-4 text-sm">
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-hub"></i></span>
                 <span>{t(lang, 'pricing_hub_community_benefit_1')}</span>
@@ -328,13 +405,13 @@ const faqSections = [
             </ul>
           </div>
           {/* Desktop: horizontal layout */}
-          <div class="hidden md:flex p-4 items-center gap-8">
+          <div class="hidden items-center gap-8 p-4 md:flex">
             <div class="flex-1">
-              <div class="flex items-center gap-3 mb-3">
+              <div class="mb-3 flex items-center gap-3">
                 <div class="flex items-center">
                   <HubWordmark logoClass="h-8 mr-2" />
                 </div>
-                <div class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub">
+                <div class="inline-flex rounded-full bg-hub/10 px-4 py-1 text-sm font-medium tracking-wide text-hub uppercase">
                   {t(lang, 'pricing_hub_community_title')}
                 </div>
               </div>
@@ -350,9 +427,14 @@ const faqSections = [
                 </div>
               </div>
             </div>
-            <div class="shrink-0 flex flex-col items-end text-right">
-              <p class="font-bold text-3xl lg:text-4xl leading-relaxed">{t(lang, 'pricing_free')}</p>
-              <a href={`${prefix}/hub/self-hosted/`} role="button" class="btn btn-outline-hub px-8 mt-4" data-umami-event="pricing-hub-community-self-hosted-cta">
+            <div class="flex shrink-0 flex-col items-end text-right">
+              <p class="text-3xl leading-relaxed font-bold lg:text-4xl">{t(lang, 'pricing_free')}</p>
+              <a
+                href={`${prefix}/hub/self-hosted/`}
+                role="button"
+                class="btn btn-outline-hub mt-4 px-8"
+                data-umami-event="pricing-hub-community-self-hosted-cta"
+              >
                 {t(lang, 'pricing_hub_self_hosted_cta')}
               </a>
             </div>
@@ -363,7 +445,7 @@ const faqSections = [
       <Comparison lang={lang} />
 
       {/* Support Us Section */}
-      <section class="container text-center py-12">
+      <section class="container py-12 text-center">
         <h2 class="font-h2 mb-4">{t(lang, 'pricing_support_us_title')}</h2>
         <p class="font-p mb-4">{t(lang, 'pricing_support_us_description')}</p>
         <div class="flex flex-wrap justify-center gap-4">
@@ -378,31 +460,31 @@ const faqSections = [
 
       {/* FAQ Sections */}
       <section class="py-12">
-        <header class="text-center mb-8">
+        <header class="mb-8 text-center">
           <h2 class="font-h2">{t(lang, 'faq_title')}</h2>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {faqSections.map(({ faq, badge, hub }) => (
-            <div>
-              <h3 class="flex items-center gap-3 mb-4">
-                <div class="flex items-center">
-                  {hub ? (
-                    <HubWordmark logoClass="hidden md:block h-8 mr-2" />
-                  ) : (
-                    <Fragment>
-                      <img src="/img/logo.svg" class="hidden md:block h-8 mr-2 aspect-1110/942" alt="" />
-                      <span class="font-headline font-bold text-primary pb-px">CRYPTOMATOR</span>
-                    </Fragment>
-                  )}
-                </div>
-                <div class={`inline-flex px-4 py-1 rounded-full text-xs lg:text-sm font-medium tracking-wide uppercase ${hub ? 'bg-hub/10 text-hub' : 'bg-primary/10 text-primary'}`}>
-                  {t(lang, badge)}
-                </div>
-              </h3>
-              <Faq items={faq} />
-            </div>
-          ))}
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {faqSections.map(({ faq, badge, hub }) => <div>
+            <h3 class="mb-4 flex items-center gap-3">
+              <div class="flex items-center">
+                {hub ? (
+                  <HubWordmark logoClass="hidden md:block h-8 mr-2" />
+                ) : (
+                  <Fragment>
+                    <img src="/img/logo.svg" class="mr-2 hidden aspect-1110/942 h-8 md:block" alt="" />
+                    <span class="pb-px font-headline font-bold text-primary">CRYPTOMATOR</span>
+                  </Fragment>
+                )}
+              </div>
+              <div
+                class={`inline-flex rounded-full px-4 py-1 text-xs font-medium tracking-wide uppercase lg:text-sm ${hub ? 'bg-hub/10 text-hub' : 'bg-primary/10 text-primary'}`}
+              >
+                {t(lang, badge)}
+              </div>
+            </h3>
+            <Faq items={faq} />
+          </div>)}
         </div>
       </section>
     </div>

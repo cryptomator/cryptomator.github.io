@@ -1,35 +1,39 @@
 ---
 import { params } from '@/lib/params';
 ---
+
 {/* Body ported from content/downloads/android.en.html */}
-<div class="w-full md:w-1/2 lg:w-1/3 py-4 text-center">
+<div class="w-full py-4 text-center md:w-1/2 lg:w-1/3">
   <header class="mb-6">
     <h2 class="font-h2">Cryptomator for Android</h2>
   </header>
 
   <div class="white-box my-4">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">Google Play</h3>
     </div>
     <div class="p-4">
       <div class="mb-4">
-        <p class="font-p text-sm mb-4">Minimum: {params.releases['android'].requiredOS}</p>
+        <p class="font-p mb-4 text-sm">Minimum: {params.releases['android'].requiredOS}</p>
       </div>
       <a href="https://play.google.com/store/apps/details?id=org.cryptomator.freemium&hl=en" role="button" data-umami-event="downloads-android-googleplay">
-        <img class="h-10 mx-auto mb-4" src="/img/downloads/googleplay-badge.png" alt="Google Play">
+        <img class="mx-auto mb-4 h-10" src="/img/downloads/googleplay-badge.png" alt="Google Play" />
       </a>
-      <p class="font-p text-sm">A full version without in-app purchases is available <a class="text-link" href="https://play.google.com/store/apps/details?id=org.cryptomator&hl=en">on Google Play</a>.</p>
-      <p class="text-sm md:text-base leading-relaxed text-gray-700 rounded bg-primary-l2 p-2 mt-4">🎄 Lifetime license is 50%* off!</p>
+      <p class="font-p text-sm">
+        A full version without in-app purchases is available
+        <a class="text-link" href="https://play.google.com/store/apps/details?id=org.cryptomator&hl=en">on Google Play</a>.
+      </p>
+      <p class="mt-4 rounded bg-primary-l2 p-2 text-sm leading-relaxed text-gray-700 md:text-base">🎄 Lifetime license is 50%* off!</p>
     </div>
   </div>
   <p class="prose prose-sm max-w-none">*Note: The discount amount may vary by region.</p>
 
   <div class="white-box my-4">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">APK</h3>
     </div>
     <div class="p-4">
-      <p class="font-p text-sm mb-4">You can also purchase Cryptomator for Android without going through Google Play.</p>
+      <p class="font-p mb-4 text-sm">You can also purchase Cryptomator for Android without going through Google Play.</p>
       <a href="/android/" role="button" class="btn btn-primary w-full md:w-56" data-umami-event="downloads-android-apk">Get APK Version</a>
     </div>
   </div>

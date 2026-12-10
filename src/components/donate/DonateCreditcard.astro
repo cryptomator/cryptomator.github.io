@@ -13,8 +13,30 @@ interface Props {
 
 const { lang } = Astro.props;
 const m = messages(lang, [
-  'accept_privacy', 'donate_creditcard_amount', 'donate_creditcard_amount_placeholder', 'donate_creditcard_amount_suffix', 'donate_creditcard_currency', 'donate_creditcard_frequency', 'donate_creditcard_frequency_once', 'donate_creditcard_frequency_recurring',
-  'donate_creditcard_number', 'donate_creditcard_once_instruction', 'donate_creditcard_once_loading', 'donate_creditcard_once_paynow', 'donate_creditcard_recurring_calltoaction', 'donate_creditcard_recurring_instruction',
+  'accept_privacy',
+  'donate_creditcard_amount',
+  'donate_creditcard_amount_placeholder',
+  'donate_creditcard_amount_suffix',
+  'donate_creditcard_currency',
+  'donate_creditcard_frequency',
+  'donate_creditcard_frequency_once',
+  'donate_creditcard_frequency_recurring',
+  'donate_creditcard_number',
+  'donate_creditcard_once_instruction',
+  'donate_creditcard_once_loading',
+  'donate_creditcard_once_paynow',
+  'donate_creditcard_recurring_calltoaction',
+  'donate_creditcard_recurring_instruction',
 ]);
 ---
-<DonateCreditcard client:load lang={lang} apiBaseUrl={params.apiBaseUrl} stripePk={params.stripePk} m={m} successMessage={`${emojify(':+1:')} ${t(lang, 'donate_creditcard_once_success')}`} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl} />
+
+<DonateCreditcard
+  client:load
+  lang={lang}
+  apiBaseUrl={params.apiBaseUrl}
+  stripePk={params.stripePk}
+  m={m}
+  successMessage={`${emojify(':+1:')} ${t(lang, 'donate_creditcard_once_success')}`}
+  altchaStrings={messages(lang, ALTCHA_KEYS)}
+  workerUrl={workerUrl}
+/>

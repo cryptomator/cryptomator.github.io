@@ -18,13 +18,46 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const m = messages(lang, [
-  'accept_hub_managed_terms_and_privacy', 'accept_hub_newsletter_optional', 'hub_managed_low_quantity_description', 'hub_managed_low_quantity_description_1', 'hub_managed_low_quantity_description_2', 'hub_managed_low_quantity_submit', 'hub_managed_low_quantity_title',
-  'hub_managed_step_1_email_placeholder', 'hub_managed_step_1_nav_title', 'hub_managed_step_1_title', 'hub_managed_step_2_nav_title', 'hub_managed_step_2_subdomain_description', 'hub_managed_step_2_subdomain_placeholder', 'hub_managed_step_2_title',
-  'hub_managed_step_2_url_description', 'hub_managed_step_3_nav_title', 'hub_managed_step_3_quantity_description', 'hub_managed_step_3_quantity_placeholder', 'hub_managed_step_3_title', 'hub_managed_step_4_email', 'hub_managed_step_4_message',
-  'hub_managed_step_4_message_add', 'hub_managed_step_4_message_add_placeholder', 'hub_managed_step_4_nav_title', 'hub_managed_step_4_phone', 'hub_managed_step_4_phone_add', 'hub_managed_step_4_phone_placeholder', 'hub_managed_step_4_quantity',
-  'hub_managed_step_4_submit', 'hub_managed_step_4_title', 'hub_managed_step_4_url', 'hub_managed_steps_next', 'hub_managed_steps_title', 'hub_managed_success_description', 'hub_managed_success_title', 'hub_managed_trial_info', 'modal_cancel',
+  'accept_hub_managed_terms_and_privacy',
+  'accept_hub_newsletter_optional',
+  'hub_managed_low_quantity_description',
+  'hub_managed_low_quantity_description_1',
+  'hub_managed_low_quantity_description_2',
+  'hub_managed_low_quantity_submit',
+  'hub_managed_low_quantity_title',
+  'hub_managed_step_1_email_placeholder',
+  'hub_managed_step_1_nav_title',
+  'hub_managed_step_1_title',
+  'hub_managed_step_2_nav_title',
+  'hub_managed_step_2_subdomain_description',
+  'hub_managed_step_2_subdomain_placeholder',
+  'hub_managed_step_2_title',
+  'hub_managed_step_2_url_description',
+  'hub_managed_step_3_nav_title',
+  'hub_managed_step_3_quantity_description',
+  'hub_managed_step_3_quantity_placeholder',
+  'hub_managed_step_3_title',
+  'hub_managed_step_4_email',
+  'hub_managed_step_4_message',
+  'hub_managed_step_4_message_add',
+  'hub_managed_step_4_message_add_placeholder',
+  'hub_managed_step_4_nav_title',
+  'hub_managed_step_4_phone',
+  'hub_managed_step_4_phone_add',
+  'hub_managed_step_4_phone_placeholder',
+  'hub_managed_step_4_quantity',
+  'hub_managed_step_4_submit',
+  'hub_managed_step_4_title',
+  'hub_managed_step_4_url',
+  'hub_managed_steps_next',
+  'hub_managed_steps_title',
+  'hub_managed_success_description',
+  'hub_managed_success_title',
+  'hub_managed_trial_info',
+  'modal_cancel',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <section class="container py-12">
@@ -45,7 +78,7 @@ const m = messages(lang, [
     />
   </section>
 
-  <section class="container text-center pt-12 pb-24">
+  <section class="container pt-12 pb-24 text-center">
     <h2 class="font-h2 mb-4">{t(lang, 'hub_managed_contact_us_title')}</h2>
     <p class="font-p mb-4" set:html={t(lang, 'hub_managed_contact_us_description')} />
     <a href={`${languagePrefix(lang)}/contact-sales/`} role="button" class="btn btn-outline-hub px-8" data-umami-event="hub-managed-contact-us">

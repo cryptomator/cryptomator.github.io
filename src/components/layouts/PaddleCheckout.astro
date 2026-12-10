@@ -14,10 +14,17 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
-    <div class="rounded shadow bg-white" data-paddle-checkout data-lang={lang} data-paddle-token={params.paddleToken} data-paddle-sandbox={String(params.paddleEnableSandbox)}>
-      <div class="prose prose-sm max-w-none md:max-w-none px-4 py-2 border-b border-primary text-center">
+    <div
+      class="rounded bg-white shadow"
+      data-paddle-checkout
+      data-lang={lang}
+      data-paddle-token={params.paddleToken}
+      data-paddle-sandbox={String(params.paddleEnableSandbox)}
+    >
+      <div class="prose prose-sm max-w-none border-b border-primary px-4 py-2 text-center md:max-w-none">
         <h3>{page.title}</h3>
       </div>
 
@@ -25,14 +32,20 @@ const { lang } = page;
         <div class="text-center">
           {/* Disabled until the script takes over the checkout. */}
           <button type="button" disabled class="btn btn-primary w-full md:w-64" data-checkout-button>
-            <i class="fas fa-shopping-cart fa-fw" aria-hidden="true" data-icon-idle></i><i class="fas fa-spinner fa-spin fa-fw" aria-hidden="true" hidden data-icon-busy></i> {t(lang, 'paddle_checkout')}
+            <i class="fas fa-shopping-cart fa-fw" aria-hidden="true" data-icon-idle></i><i
+              class="fas fa-spinner fa-spin fa-fw"
+              aria-hidden="true"
+              hidden
+              data-icon-busy
+            ></i>
+            {t(lang, 'paddle_checkout')}
           </button>
-          <p class="text-sm text-red-600 mt-2 hidden" data-checkout-error></p>
+          <p class="mt-2 hidden text-sm text-red-600" data-checkout-error></p>
         </div>
       </div>
 
       <div class="px-4 py-8" hidden data-checkout-success>
-        <h3 class="font-headline text-lg md:text-xl leading-relaxed mb-4"><Fragment set:html={emojify(':+1:')} /> {t(lang, 'paddle_checkout_success')}</h3>
+        <h3 class="mb-4 font-headline text-lg leading-relaxed md:text-xl"><Fragment set:html={emojify(':+1:')} /> {t(lang, 'paddle_checkout_success')}</h3>
       </div>
     </div>
   </div>

@@ -14,7 +14,10 @@ export function blogPostPaths(lang: Lang) {
   return regularPages('blog', lang)
     .filter(isRendered)
     .map((entry: Entry) => {
-      const [year, month, day, slug] = routePath(entry).split('/').filter(Boolean).slice(lang === 'en' ? 1 : 2);
+      const [year, month, day, slug] = routePath(entry)
+        .split('/')
+        .filter(Boolean)
+        .slice(lang === 'en' ? 1 : 2);
       return { params: { year, month, day, slug }, props: { entry } };
     });
 }

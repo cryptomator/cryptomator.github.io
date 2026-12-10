@@ -17,6 +17,7 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container py-12">
@@ -25,23 +26,23 @@ const { lang } = page;
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="rounded-md bg-blue-100 p-4 mb-6">
+    <div class="mb-6 rounded-md bg-blue-100 p-4">
       <div class="flex items-center">
         <div class="shrink-0">
           <i class="fa-solid fa-info-circle text-blue-500"></i>
         </div>
         <div class="ml-3 text-sm text-dark">
-          <p set:html={page.params.hint}></p>
+          <p set:html={page.params.hint} />
         </div>
       </div>
     </div>
 
-    <div class="flex flex-col space-y-6 md:flex-row md:space-x-6 md:space-y-0">
+    <div class="flex flex-col space-y-6 md:flex-row md:space-y-0 md:space-x-6">
       <section class="w-full md:w-1/2">
         <AndroidGetkey lang={lang} />
       </section>
 
-      <div class="flex flex-col space-y-6 w-full md:w-1/2">
+      <div class="flex w-full flex-col space-y-6 md:w-1/2">
         <section>
           <AndroidDownload lang={lang} />
         </section>

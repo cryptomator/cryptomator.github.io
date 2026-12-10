@@ -6,4 +6,5 @@ export function getStaticPaths() {
   return blogPagerPaths('en');
 }
 ---
+
 <BlogList lang="en" pageNumber={Number(Astro.params.page)} />

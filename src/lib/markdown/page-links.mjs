@@ -16,7 +16,9 @@ function contentIndex() {
 
 // Hugo's `GetPage` by content path, in the given language.
 function pageUrl(path, lang) {
-  return pageIds(path, lang).map((id) => contentIndex().get(id)).find(Boolean);
+  return pageIds(path, lang)
+    .map((id) => contentIndex().get(id))
+    .find(Boolean);
 }
 
 function resolve(url, page) {

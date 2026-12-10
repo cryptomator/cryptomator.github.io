@@ -61,7 +61,15 @@ function loadOnce<T>(cached: Promise<T> | undefined, url: string, init: () => T,
 }
 
 /** Loads and initializes Paddle Billing once per document. Paddle takes one event callback, so the flow that owns Paddle on the page passes it. */
-export function loadPaddleBilling({ token, sandbox, eventCallback }: { token: string; sandbox: boolean; eventCallback?: (event: PaddleEvent) => void }): Promise<PaddleBilling> {
+export function loadPaddleBilling({
+  token,
+  sandbox,
+  eventCallback,
+}: {
+  token: string;
+  sandbox: boolean;
+  eventCallback?: (event: PaddleEvent) => void;
+}): Promise<PaddleBilling> {
   billing = loadOnce(
     billing,
     BILLING_URL,

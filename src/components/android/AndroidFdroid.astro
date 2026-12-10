@@ -11,42 +11,55 @@ interface Props {
 const { page } = Astro.props;
 const { lang } = page;
 ---
+
 <div class="text-center" itemscope itemtype="http://schema.org/SoftwareApplication">
   <AndroidMeta />
 
   <div class="group/fdroid white-box">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">{t(lang, 'android_fdroid_title')}</h3>
     </div>
 
     {/* The repository choice is a radio pair; each panel shows while its radio is checked. */}
     <div class="flex justify-center p-4">
-      <label class="w-1/2 p-2 border border-gray-300 bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-focus-visible:bg-gray-400 has-focus-visible:border-secondary has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:text-gray-800 has-checked:font-medium cursor-pointer rounded-l" data-umami-event="android-fdroid-cryptomator-repo-tab">
+      <label
+        class="w-1/2 cursor-pointer rounded-l border border-gray-300 bg-gray-300 p-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:font-medium has-checked:text-gray-800 has-focus-visible:border-secondary has-focus-visible:bg-gray-400"
+        data-umami-event="android-fdroid-cryptomator-repo-tab"
+      >
         <input type="radio" name="fdroid-variant" value="cryptomator-repo" class="sr-only" checked />
         Cryptomator Repository
       </label>
-      <label class="w-1/2 p-2 border border-gray-300 bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-focus-visible:bg-gray-400 has-focus-visible:border-secondary has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:text-gray-800 has-checked:font-medium cursor-pointer rounded-r" data-umami-event="android-fdroid-main-repo-tab">
+      <label
+        class="w-1/2 cursor-pointer rounded-r border border-gray-300 bg-gray-300 p-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 has-checked:border-gray-400 has-checked:bg-gray-400 has-checked:font-medium has-checked:text-gray-800 has-focus-visible:border-secondary has-focus-visible:bg-gray-400"
+        data-umami-event="android-fdroid-main-repo-tab"
+      >
         <input type="radio" name="fdroid-variant" value="main-repo" class="sr-only" />
         Main Repository
       </label>
     </div>
 
-    <div class="px-4 pt-4 pb-8 hidden group-has-[input[value=cryptomator-repo]:checked]/fdroid:block">
-      <p class="font-p text-sm mb-4" set:html={t(lang, 'android_fdroid_repo')}></p>
+    <div class="hidden px-4 pt-4 pb-8 group-has-[input[value=cryptomator-repo]:checked]/fdroid:block">
+      <p class="font-p mb-4 text-sm" set:html={t(lang, 'android_fdroid_repo')} />
       <details class="group mb-4">
-        <summary class="block text-link text-xs cursor-pointer list-none [&::-webkit-details-marker]:hidden" data-umami-event="android-fdroid-cryptomator-repo-qr-code"><i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i> {t(lang, 'android_fdroid_qr_code')}</summary>
+        <summary
+          class="text-link block cursor-pointer list-none text-xs [&::-webkit-details-marker]:hidden"
+          data-umami-event="android-fdroid-cryptomator-repo-qr-code"
+        >
+          <i class="fa-solid fa-eye group-open:hidden"></i><i class="fa-solid fa-eye-slash hidden group-open:inline-block"></i>
+          {t(lang, 'android_fdroid_qr_code')}
+        </summary>
         <div class="mt-4">
-          <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg" alt={t(lang, 'android_fdroid_qr_code')}/>
+          <img class="inline-block h-48" src="/img/android/fdroid-qr-code.svg" alt={t(lang, 'android_fdroid_qr_code')} />
         </div>
       </details>
-      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_cryptomator_cloud_exclusion')}`}></p>
+      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_cryptomator_cloud_exclusion')}`} />
     </div>
 
-    <div class="px-4 pt-4 pb-8 hidden group-has-[input[value=main-repo]:checked]/fdroid:block">
+    <div class="hidden px-4 pt-4 pb-8 group-has-[input[value=main-repo]:checked]/fdroid:block">
       <a href="https://f-droid.org/packages/org.cryptomator.lite" role="button" data-umami-event="android-fdroid-main-repo-link">
-        <img class="h-10 mx-auto mb-4" src={page.params.fdroidMainRepoImageUrl} alt="F-Droid" loading="lazy" decoding="async">
+        <img class="mx-auto mb-4 h-10" src={page.params.fdroidMainRepoImageUrl} alt="F-Droid" loading="lazy" decoding="async" />
       </a>
-      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_main_cloud_exclusion')}`}></p>
+      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_fdroid_main_cloud_exclusion')}`} />
     </div>
   </div>
 </div>

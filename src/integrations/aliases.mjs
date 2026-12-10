@@ -8,7 +8,20 @@ import { languagePrefix, languages, locales, permalinkOf, splitId } from '../lib
 import { rendered } from '../lib/publication.mjs';
 
 // Sections whose first list page Hugo also serves at page/1/.
-const PAGINATED_SECTIONS = ['blog', 'guides', 'comparisons', 'compliance', 'contact', 'coop', 'donate', 'downloads', 'presskit', 'solutions', 'success-stories', 'supporter-cert'];
+const PAGINATED_SECTIONS = [
+  'blog',
+  'guides',
+  'comparisons',
+  'compliance',
+  'contact',
+  'coop',
+  'donate',
+  'downloads',
+  'presskit',
+  'solutions',
+  'success-stories',
+  'supporter-cert',
+];
 
 function stub(target, lang) {
   return `<!doctype html><html lang=${locales[lang]}><head><title>${target}</title><link rel=canonical href=${target}><meta charset=utf-8><meta http-equiv=refresh content="0; url=${target}"></head></html>`;

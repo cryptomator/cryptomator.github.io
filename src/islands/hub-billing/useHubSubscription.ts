@@ -102,7 +102,10 @@ export function extractHubId(license: string): string | null {
   }
 }
 
-export function useHubSubscription(config: HubBillingConfig, refs: { form: Readonly<Ref<HTMLFormElement | null>>; cardCaptcha: Readonly<Ref<CaptchaWidget | null>>; invoiceCaptcha: Readonly<Ref<CaptchaWidget | null>> }) {
+export function useHubSubscription(
+  config: HubBillingConfig,
+  refs: { form: Readonly<Ref<HTMLFormElement | null>>; cardCaptcha: Readonly<Ref<CaptchaWidget | null>>; invoiceCaptcha: Readonly<Ref<CaptchaWidget | null>> },
+) {
   const billingSessionUrl = `${config.apiBaseUrl}/billing/session`;
   const billingCustomerUrl = `${config.apiBaseUrl}/billing/customers/by-hub-id`;
   const cardCheckoutUrl = `${config.apiBaseUrl}/billing/paddle/checkout`;
@@ -131,7 +134,13 @@ export function useHubSubscription(config: HubBillingConfig, refs: { form: Reado
     inProgress: false,
     restartModal: { open: false },
     invoiceCheckoutModal: { open: false },
-    changeSeatsModal: { open: false, confirmation: false, quoted: false, nextPayment: null as { date: string } | null, invoicePreview: null as InvoicePreview | null },
+    changeSeatsModal: {
+      open: false,
+      confirmation: false,
+      quoted: false,
+      nextPayment: null as { date: string } | null,
+      invoicePreview: null as InvoicePreview | null,
+    },
     token: null as string | null,
     details: null as SubscriptionDetails | null,
     quantity: 5 as number | string,
@@ -249,23 +258,26 @@ export function useHubSubscription(config: HubBillingConfig, refs: { form: Reado
   function loadManageSubscriptionDetails() {
     data.inProgress = true;
     data.errorMessage = '';
-    get<Omit<SubscriptionDetails, 'pauseScheduled'>>(`${manageSubscriptionUrl}/${data.hubId}`, undefined, authHeaders()).then(onLoadSubscriptionSucceeded, (error) => {
-      const status = statusOf(error);
-      if (status === 401) {
-        data.state = 'CREATE_SESSION';
-        data.errorMessage = '';
-        data.inProgress = false;
-      } else if (status === 404 && data.returnUrl) {
-        loadCheckoutPrerequisites();
-      } else if (status === 404) {
-        data.state = 'MISSING_PARAMS';
-        data.errorMessage = '';
-        data.inProgress = false;
-      } else {
-        // A transient fault leaves the session valid, so another confirmation link would change nothing.
-        onLoadFailed('Loading subscription failed.');
-      }
-    });
+    get<Omit<SubscriptionDetails, 'pauseScheduled'>>(`${manageSubscriptionUrl}/${data.hubId}`, undefined, authHeaders()).then(
+      onLoadSubscriptionSucceeded,
+      (error) => {
+        const status = statusOf(error);
+        if (status === 401) {
+          data.state = 'CREATE_SESSION';
+          data.errorMessage = '';
+          data.inProgress = false;
+        } else if (status === 404 && data.returnUrl) {
+          loadCheckoutPrerequisites();
+        } else if (status === 404) {
+          data.state = 'MISSING_PARAMS';
+          data.errorMessage = '';
+          data.inProgress = false;
+        } else {
+          // A transient fault leaves the session valid, so another confirmation link would change nothing.
+          onLoadFailed('Loading subscription failed.');
+        }
+      },
+    );
   }
 
   function onLoadSubscriptionSucceeded(subscription: Omit<SubscriptionDetails, 'pauseScheduled'>) {
@@ -288,7 +300,9 @@ export function useHubSubscription(config: HubBillingConfig, refs: { form: Reado
   function loadBillingSession() {
     data.inProgress = true;
     data.errorMessage = '';
-    get<{ hubId: string; email: string; returnUrl: string; tokenTransfer: string; billingId?: string | null }>(`${billingSessionUrl}/${encodeURIComponent(data.session!)}`).then(
+    get<{ hubId: string; email: string; returnUrl: string; tokenTransfer: string; billingId?: string | null }>(
+      `${billingSessionUrl}/${encodeURIComponent(data.session!)}`,
+    ).then(
       (session) => {
         data.hubId = session.hubId;
         data.email = session.email;
@@ -821,7 +835,12 @@ export function useHubSubscription(config: HubBillingConfig, refs: { form: Reado
     data.needsTokenRefresh = true;
     data.inProgress = true;
     data.errorMessage = '';
-    request<string>({ method: 'GET', url: getLicenseUrl, query: { session: data.session, legacy: data.tokenTransfer === 'queryParam' }, response: 'text' }).then(
+    request<string>({
+      method: 'GET',
+      url: getLicenseUrl,
+      query: { session: data.session, legacy: data.tokenTransfer === 'queryParam' },
+      response: 'text',
+    }).then(
       (token) => {
         data.token = token;
         data.needsTokenRefresh = false;

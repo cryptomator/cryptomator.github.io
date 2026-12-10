@@ -4,12 +4,12 @@ import { pageEntry } from '@/lib/content';
 
 const entry = pageEntry('enterprise.en');
 ---
+
 {/* Body ported from content/enterprise.en.html */}
 <Enterprise entry={entry}>
-
-  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-12">
+  <section class="mb-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
     <div class="white-box">
-      <div class="px-4 py-2 border-b border-primary">
+      <div class="border-b border-primary px-4 py-2">
         <h3 class="font-h3"><i class="fa-solid fa-adjust text-primary"></i> White Labeling</h3>
       </div>
       <div class="p-4">
@@ -18,16 +18,19 @@ const entry = pageEntry('enterprise.en');
     </div>
 
     <div class="white-box">
-      <div class="px-4 py-2 border-b border-primary">
+      <div class="border-b border-primary px-4 py-2">
         <h3 class="font-h3"><i class="fa-solid fa-book text-primary"></i> Crypto Libraries</h3>
       </div>
       <div class="p-4">
-        <p class="font-p">Secure your server applications, synchronization clients, and other systems with Cryptomator technology: Our libraries can be integrated into many applications.</p>
+        <p class="font-p">
+          Secure your server applications, synchronization clients, and other systems with Cryptomator technology: Our libraries can be integrated into many
+          applications.
+        </p>
       </div>
     </div>
 
     <div class="white-box">
-      <div class="px-4 py-2 border-b border-primary">
+      <div class="border-b border-primary px-4 py-2">
         <h3 class="font-h3"><i class="fa-solid fa-edit text-primary"></i> Custom Development</h3>
       </div>
       <div class="p-4">
@@ -39,15 +42,21 @@ const entry = pageEntry('enterprise.en');
   <section>
     <div class="mb-6">
       <h2 class="font-h2 mb-6">Open-Source Libraries Under AGPLv3</h2>
-      <p class="lead text-base">Cryptomator's libraries are dual-licensed under the AGPLv3 for FOSS projects as well as a commercial license derived from the LGPL for independent software vendors and resellers. If you want to use these libraries in applications that are not licensed under the AGPL, feel free to contact us.</p>
+      <p class="lead text-base">
+        Cryptomator's libraries are dual-licensed under the AGPLv3 for FOSS projects as well as a commercial license derived from the LGPL for independent
+        software vendors and resellers. If you want to use these libraries in applications that are not licensed under the AGPL, feel free to contact us.
+      </p>
     </div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/cryptolib" target="_blank" rel="noopener">CryptoLib</a></h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Use CryptoLib for encrypting and decrypting data according to <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a>.</p>
+          <p class="font-p mb-4 text-sm">
+            Use CryptoLib for encrypting and decrypting data according to
+            <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a>.
+          </p>
           <ul class="list-primary list-primary-sm">
             <li>Encrypt and decrypt Cryptomator vaults directly retrieved from the cloud</li>
             <li>Suitable for accessing the cloud directly without synchronization, e.g. in apps for Android</li>
@@ -56,13 +65,16 @@ const entry = pageEntry('enterprise.en');
           </ul>
         </div>
       </div>
-    
+
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/cryptofs" target="_blank" rel="noopener">CryptoFS</a></h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Use CryptoFS for encrypting and decrypting data according to <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a>.</p>
+          <p class="font-p mb-4 text-sm">
+            Use CryptoFS for encrypting and decrypting data according to
+            <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a>.
+          </p>
           <ul class="list-primary list-primary-sm">
             <li>Encrypt and decrypt Cryptomator vaults that are present on the local filesystem</li>
             <li>Suitable for accessing data synchronized to a local directory</li>
@@ -71,13 +83,15 @@ const entry = pageEntry('enterprise.en');
           </ul>
         </div>
       </div>
-    
+
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/webdav-nio-adapter-servlet" target="_blank" rel="noopener">WebDAV-NIO-Adapter-Servlet</a></h3>
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/webdav-nio-adapter-servlet" target="_blank" rel="noopener">WebDAV-NIO-Adapter-Servlet</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Add a WebDAV server to your Java application.</p>
+          <p class="font-p mb-4 text-sm">Add a WebDAV server to your Java application.</p>
           <ul class="list-primary list-primary-sm">
             <li>Make the contents of a local directory (any <code class="font-code text-xs">java.nio.file.Path</code>) available via WebDAV</li>
             <li>Provides a JEE servlet</li>
@@ -87,11 +101,13 @@ const entry = pageEntry('enterprise.en');
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/webdav-nio-adapter" target="_blank" rel="noopener">WebDAV-NIO-Adapter</a></h3>
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/webdav-nio-adapter" target="_blank" rel="noopener">WebDAV-NIO-Adapter</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Launch and mount a WebDAV server from within your Java application.</p>
+          <p class="font-p mb-4 text-sm">Launch and mount a WebDAV server from within your Java application.</p>
           <ul class="list-primary list-primary-sm">
             <li>Mounting support for Windows, macOS, and Linux</li>
             <li>Based on WebDAV-NIO-Adapter-Servlet</li>
@@ -99,13 +115,15 @@ const entry = pageEntry('enterprise.en');
           </ul>
         </div>
       </div>
-    
+
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/fuse-nio-adapter" target="_blank" rel="noopener">FUSE-NIO-Adapter</a></h3>
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/fuse-nio-adapter" target="_blank" rel="noopener">FUSE-NIO-Adapter</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Provide a FUSE drive from within your Java application.</p>
+          <p class="font-p mb-4 text-sm">Provide a FUSE drive from within your Java application.</p>
           <ul class="list-primary list-primary-sm">
             <li>Make the contents of a local directory (any <code class="font-code text-xs">java.nio.file.Path</code>) available via FUSE</li>
             <li>Based on jFUSE, mounting support for macOS, Linux, and Windows</li>
@@ -115,11 +133,11 @@ const entry = pageEntry('enterprise.en');
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/jfuse" target="_blank" rel="noopener">jFUSE</a></h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Zero-dependency Java bindings for FUSE using the Foreign Function &amp; Memory API.</p>
+          <p class="font-p mb-4 text-sm">Zero-dependency Java bindings for FUSE using the Foreign Function &amp; Memory API.</p>
           <ul class="list-primary list-primary-sm">
             <li>Supports macOS (macFUSE), Linux (libfuse3), and Windows (WinFsp)</li>
             <li>Uses JEP 454 (Foreign Function &amp; Memory API), no JNI required</li>
@@ -129,11 +147,11 @@ const entry = pageEntry('enterprise.en');
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/siv-mode" target="_blank" rel="noopener">SIV-Mode</a></h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">RFC 5297 SIV Authenticated Encryption for Java.</p>
+          <p class="font-p mb-4 text-sm">RFC 5297 SIV Authenticated Encryption for Java.</p>
           <ul class="list-primary list-primary-sm">
             <li>No dependencies, passes official RFC 5297 test vectors</li>
             <li>Constant-time authentication, audited by Cure53</li>
@@ -143,11 +161,17 @@ const entry = pageEntry('enterprise.en');
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/cryptolib-swift" target="_blank" rel="noopener">CryptoLib Swift</a></h3>
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/cryptolib-swift" target="_blank" rel="noopener">CryptoLib Swift</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Encrypt and decrypt data according to <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a> in Swift.</p>
+          <p class="font-p mb-4 text-sm">
+            Encrypt and decrypt data according to
+            <a class="text-link" href="https://docs.cryptomator.org/security/architecture/" target="_blank" rel="noopener">Cryptomator's encryption scheme</a>
+            in Swift.
+          </p>
           <ul class="list-primary list-primary-sm">
             <li>Swift counterpart to CryptoLib for iOS and macOS apps</li>
             <li>Available as Swift Package</li>
@@ -157,11 +181,13 @@ const entry = pageEntry('enterprise.en');
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/cloud-access-swift" target="_blank" rel="noopener">Cloud Access Swift</a></h3>
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/cloud-access-swift" target="_blank" rel="noopener">Cloud Access Swift</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p text-sm mb-4">Access various cloud storage providers from within your Swift application.</p>
+          <p class="font-p mb-4 text-sm">Access various cloud storage providers from within your Swift application.</p>
           <ul class="list-primary list-primary-sm">
             <li>Defines cloud access API used by Cryptomator for iOS</li>
             <li>Foundation for vault format decoration layers</li>

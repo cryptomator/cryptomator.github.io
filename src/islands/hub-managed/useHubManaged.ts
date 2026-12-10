@@ -74,7 +74,8 @@ export function useHubManaged(apiBaseUrl: string, lang: string, form: Readonly<R
       (error) => {
         feedback.success = false;
         feedback.inProgress = false;
-        feedback.errorMessage = error.status === 400 ? 'Your request could not be processed. Please check your details and try again.' : 'Requesting Hub Managed failed.';
+        feedback.errorMessage =
+          error.status === 400 ? 'Your request could not be processed. Please check your details and try again.' : 'Requesting Hub Managed failed.';
       },
     );
   }

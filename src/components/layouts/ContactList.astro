@@ -10,33 +10,40 @@ interface Props {
 
 const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`contact/_index.${lang}`));
-const groups = await Promise.all(subsections('contact', lang).filter(isListed).sort(byPrio).map(async (group) => ({
-  group,
-  items: await Promise.all(regularPages(dirOf(group), lang).filter(isListed).sort(byDefaultOrder).map(async (item) => ({ item, Content: (await render(item)).Content }))),
-})));
+const groups = await Promise.all(
+  subsections('contact', lang)
+    .filter(isListed)
+    .sort(byPrio)
+    .map(async (group) => ({
+      group,
+      items: await Promise.all(
+        regularPages(dirOf(group), lang)
+          .filter(isListed)
+          .sort(byDefaultOrder)
+          .map(async (item) => ({ item, Content: (await render(item)).Content })),
+      ),
+    })),
+);
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
       <h1 class="font-h1">{page.title}</h1>
     </header>
 
-    {groups.map(({ group, items }) => (
-      <section class="mb-12">
-        <h2 class="font-h2 mb-4"><i class={`${group.data.faIcon} text-primary`} aria-hidden="true"></i> {group.data.title}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {items.map(({ item, Content }) => (
-            <div class="white-box">
-              <div class="px-4 py-2 border-b border-primary">
-                <h3 class="font-h3"><i class={`${item.data.faIcon} text-primary`} aria-hidden="true"></i> {item.data.title}</h3>
-              </div>
-              <div class="prose prose-sm md:prose max-w-none md:max-w-none p-4">
-                <Content />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    ))}
+    {groups.map(({ group, items }) => <section class="mb-12">
+      <h2 class="font-h2 mb-4"><i class={`${group.data.faIcon} text-primary`} aria-hidden="true"></i> {group.data.title}</h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {items.map(({ item, Content }) => <div class="white-box">
+          <div class="border-b border-primary px-4 py-2">
+            <h3 class="font-h3"><i class={`${item.data.faIcon} text-primary`} aria-hidden="true"></i> {item.data.title}</h3>
+          </div>
+          <div class="prose prose-sm max-w-none p-4 md:prose md:max-w-none">
+            <Content />
+          </div>
+        </div>)}
+      </div>
+    </section>)}
   </div>
 </BaseLayout>

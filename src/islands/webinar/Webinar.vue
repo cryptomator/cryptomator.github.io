@@ -32,9 +32,28 @@ const props = defineProps<{
 
 const form = useTemplateRef<HTMLFormElement>('form');
 const captcha = useTemplateRef<InstanceType<typeof Captcha>>('captcha');
-const submitData = reactive({ webinarId: props.webinarId, firstName: '', lastName: '', email: '', company: '', captcha: null as string | null, acceptNewsletter: false });
+const submitData = reactive({
+  webinarId: props.webinarId,
+  firstName: '',
+  lastName: '',
+  email: '',
+  company: '',
+  captcha: null as string | null,
+  acceptNewsletter: false,
+});
 const { feedback, request } = useApiForm(form, `${props.apiBaseUrl}/connect/contact/register-webinar`, submitData);
-const webinar = reactive({ status: null as string | null, name: '', language: '', dateStart: null as string | null, lead: '', speakerName: '', speakerTitle: '', speakerImage: '', learnTitle: '', learnItems: [] as string[] });
+const webinar = reactive({
+  status: null as string | null,
+  name: '',
+  language: '',
+  dateStart: null as string | null,
+  lead: '',
+  speakerName: '',
+  speakerTitle: '',
+  speakerImage: '',
+  learnTitle: '',
+  learnItems: [] as string[],
+});
 const acceptTerms = ref(false);
 const captchaState = ref<string | null>(null);
 const languageNames: Localized = { en: props.m.webinar_language_en, de: props.m.webinar_language_de };
@@ -75,7 +94,7 @@ onMounted(() => {
       </header>
 
       <form ref="form" @submit.prevent="onSubmit">
-        <div v-show="!feedback.success" class="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
+        <div v-show="!feedback.success" class="grid grid-cols-1 items-start gap-6 md:grid-cols-5">
           <section class="white-box md:col-span-3">
             <div class="px-4 py-5 md:p-6">
               <div class="mb-6">
@@ -84,32 +103,85 @@ onMounted(() => {
               </div>
               <div class="grid grid-cols-2 gap-6">
                 <div class="col-span-2 md:col-span-1">
-                  <label for="firstName" class="label-uppercase mb-2">{{ m.webinar_first_name }} <span class="text-red-500" aria-label="required">*</span></label>
-                  <input id="firstName" v-model="submitData.firstName" type="text" name="firstName" class="block input-box w-full" maxlength="100" required aria-required="true" @blur="markInvalid" />
+                  <label for="firstName" class="label-uppercase mb-2"
+                    >{{ m.webinar_first_name }} <span class="text-red-500" aria-label="required">*</span></label
+                  >
+                  <input
+                    id="firstName"
+                    v-model="submitData.firstName"
+                    type="text"
+                    name="firstName"
+                    class="input-box block w-full"
+                    maxlength="100"
+                    required
+                    aria-required="true"
+                    @blur="markInvalid"
+                  />
                 </div>
                 <div class="col-span-2 md:col-span-1">
                   <label for="lastName" class="label-uppercase mb-2">{{ m.webinar_last_name }} <span class="text-red-500" aria-label="required">*</span></label>
-                  <input id="lastName" v-model="submitData.lastName" type="text" name="lastName" class="block input-box w-full" maxlength="100" required aria-required="true" @blur="markInvalid" />
+                  <input
+                    id="lastName"
+                    v-model="submitData.lastName"
+                    type="text"
+                    name="lastName"
+                    class="input-box block w-full"
+                    maxlength="100"
+                    required
+                    aria-required="true"
+                    @blur="markInvalid"
+                  />
                 </div>
                 <div class="col-span-2">
                   <label for="company" class="label-uppercase mb-2">{{ m.webinar_company }} <span class="text-red-500" aria-label="required">*</span></label>
-                  <input id="company" v-model="submitData.company" type="text" name="company" class="block input-box w-full" maxlength="200" required aria-required="true" @blur="markInvalid" />
+                  <input
+                    id="company"
+                    v-model="submitData.company"
+                    type="text"
+                    name="company"
+                    class="input-box block w-full"
+                    maxlength="200"
+                    required
+                    aria-required="true"
+                    @blur="markInvalid"
+                  />
                 </div>
                 <div class="col-span-2">
                   <label for="email" class="label-uppercase mb-2">{{ m.webinar_email }} <span class="text-red-500" aria-label="required">*</span></label>
-                  <input id="email" v-model="submitData.email" type="email" name="email" class="block input-box w-full" required aria-required="true" @blur="markInvalid" />
+                  <input
+                    id="email"
+                    v-model="submitData.email"
+                    type="email"
+                    name="email"
+                    class="input-box block w-full"
+                    required
+                    aria-required="true"
+                    @blur="markInvalid"
+                  />
                 </div>
                 <div class="col-span-2">
-                  <p class="font-p text-sm mb-2"><Checkbox v-model="acceptTerms" :label="m.webinar_accept_privacy" /></p>
-                  <p class="font-p text-sm mb-2"><Checkbox v-model="submitData.acceptNewsletter" :label="m.accept_hub_newsletter_optional" /></p>
+                  <p class="font-p mb-2 text-sm"><Checkbox v-model="acceptTerms" :label="m.webinar_accept_privacy" /></p>
+                  <p class="font-p mb-2 text-sm"><Checkbox v-model="submitData.acceptNewsletter" :label="m.accept_hub_newsletter_optional" /></p>
                 </div>
                 <div class="col-span-2">
-                  <p :class="{ hidden: !feedback.errorMessage }" class="text-sm text-red-600 mb-2">{{ feedback.errorMessage }}</p>
-                  <button :disabled="!captcha?.ready || feedback.inProgress || !acceptTerms || captchaState === 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="webinar-form">
+                  <p :class="{ hidden: !feedback.errorMessage }" class="mb-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
+                  <button
+                    :disabled="!captcha?.ready || feedback.inProgress || !acceptTerms || captchaState === 'verifying'"
+                    type="submit"
+                    class="btn btn-primary w-full md:w-64"
+                    data-umami-event="webinar-form"
+                  >
                     <i :class="feedback.inProgress ? 'fa-spinner fa-spin' : 'fa-paper-plane'" class="fa-solid" aria-hidden="true"></i>
                     {{ m.webinar_submit }}
                   </button>
-                  <Captcha ref="captcha" :challenge-url="`${apiBaseUrl}/connect/contact/challenge`" :worker-url="workerUrl" :strings="altchaStrings" @statechange="captchaState = $event" @verified="submitData.captcha = $event" />
+                  <Captcha
+                    ref="captcha"
+                    :challenge-url="`${apiBaseUrl}/connect/contact/challenge`"
+                    :worker-url="workerUrl"
+                    :strings="altchaStrings"
+                    @statechange="captchaState = $event"
+                    @verified="submitData.captcha = $event"
+                  />
                 </div>
               </div>
             </div>
@@ -122,30 +194,44 @@ onMounted(() => {
                   <h3 class="font-h3 mb-6">{{ m.webinar_details_title }}</h3>
                   <ul role="list" class="space-y-5">
                     <li class="flex items-start">
-                      <div class="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-calendar text-primary" aria-hidden="true"></i></div>
+                      <div class="mr-4 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                        <i class="fa-solid fa-calendar text-primary" aria-hidden="true"></i>
+                      </div>
                       <div>
-                        <div class="text-xs uppercase tracking-wide text-gray-500 mb-0.5">{{ m.webinar_date_label }}</div>
-                        <p class="font-medium text-gray-900"><time :datetime="webinar.dateStart ?? undefined">{{ webinar.dateStart ? formatBerlin(webinar.dateStart, lang, { dateStyle: 'long' }) : '' }}</time></p>
+                        <div class="mb-0.5 text-xs tracking-wide text-gray-500 uppercase">{{ m.webinar_date_label }}</div>
+                        <p class="font-medium text-gray-900">
+                          <time :datetime="webinar.dateStart ?? undefined">{{
+                            webinar.dateStart ? formatBerlin(webinar.dateStart, lang, { dateStyle: 'long' }) : ''
+                          }}</time>
+                        </p>
                       </div>
                     </li>
                     <li class="flex items-start">
-                      <div class="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-clock text-primary" aria-hidden="true"></i></div>
+                      <div class="mr-4 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                        <i class="fa-solid fa-clock text-primary" aria-hidden="true"></i>
+                      </div>
                       <div>
-                        <div class="text-xs uppercase tracking-wide text-gray-500 mb-0.5">{{ m.webinar_time_label }}</div>
-                        <p class="font-medium text-gray-900"><time :datetime="webinar.dateStart ?? undefined">{{ webinar.dateStart ? formatBerlin(webinar.dateStart, lang, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '' }}</time></p>
+                        <div class="mb-0.5 text-xs tracking-wide text-gray-500 uppercase">{{ m.webinar_time_label }}</div>
+                        <p class="font-medium text-gray-900">
+                          <time :datetime="webinar.dateStart ?? undefined">{{
+                            webinar.dateStart ? formatBerlin(webinar.dateStart, lang, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : ''
+                          }}</time>
+                        </p>
                       </div>
                     </li>
                     <li class="flex items-start">
-                      <div class="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4"><i class="fa-solid fa-globe text-primary" aria-hidden="true"></i></div>
+                      <div class="mr-4 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                        <i class="fa-solid fa-globe text-primary" aria-hidden="true"></i>
+                      </div>
                       <div>
-                        <div class="text-xs uppercase tracking-wide text-gray-500 mb-0.5">{{ m.webinar_language_label }}</div>
+                        <div class="mb-0.5 text-xs tracking-wide text-gray-500 uppercase">{{ m.webinar_language_label }}</div>
                         <p v-if="webinar.language" class="font-medium text-gray-900">{{ webinar.language }}</p>
                       </div>
                     </li>
                     <li v-if="webinar.speakerName && webinar.speakerImage" class="flex items-start">
-                      <img class="flex-shrink-0 w-10 h-10 rounded-full object-cover mr-4" :src="webinar.speakerImage" :alt="webinar.speakerName" />
+                      <img class="mr-4 h-10 w-10 flex-shrink-0 rounded-full object-cover" :src="webinar.speakerImage" :alt="webinar.speakerName" />
                       <div>
-                        <div class="text-xs uppercase tracking-wide text-gray-500 mb-0.5">{{ m.webinar_speaker_label }}</div>
+                        <div class="mb-0.5 text-xs tracking-wide text-gray-500 uppercase">{{ m.webinar_speaker_label }}</div>
                         <p class="font-medium text-gray-900">{{ webinar.speakerName }}</p>
                         <p v-if="webinar.speakerTitle" class="text-sm text-gray-500">{{ webinar.speakerTitle }}</p>
                       </div>
@@ -155,7 +241,7 @@ onMounted(() => {
                 <hr class="border-gray-200" />
                 <div v-if="webinar.learnItems.length">
                   <h3 class="font-h3 mb-6">{{ webinar.learnTitle }}</h3>
-                  <ul role="list" class="fa-ul text-sm lg:text-base ml-7 lg:ml-8 space-y-4">
+                  <ul role="list" class="fa-ul ml-7 space-y-4 text-sm lg:ml-8 lg:text-base">
                     <li v-for="item in webinar.learnItems" :key="item">
                       <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
                       <span>{{ item }}</span>
@@ -168,11 +254,13 @@ onMounted(() => {
         </div>
 
         <section v-show="feedback.success" class="white-box">
-          <div class="flex flex-col items-center justify-center gap-4 text-center md:min-h-110 px-4 py-5 md:p-6">
+          <div class="flex flex-col items-center justify-center gap-4 px-4 py-5 text-center md:min-h-110 md:p-6">
             <i class="fa-solid fa-check-circle text-7xl text-secondary" aria-hidden="true"></i>
             <h3 class="font-h3">{{ m.webinar_success_title }}</h3>
             <p class="font-p max-w-md text-gray-600">{{ m.webinar_success_message }}</p>
-            <p class="text-sm text-gray-500 inline-flex items-center gap-2"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.webinar_success_inbox_hint }}</p>
+            <p class="inline-flex items-center gap-2 text-sm text-gray-500">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.webinar_success_inbox_hint }}
+            </p>
           </div>
         </section>
       </form>
@@ -181,7 +269,7 @@ onMounted(() => {
     <section v-show="webinar.status && webinar.status !== 'Planned'" class="container py-12 text-center">
       <header class="mb-8">
         <h1 class="font-h1 mb-4">{{ m.webinar_none_title }}</h1>
-        <p class="lead max-w-2xl mx-auto">{{ m.webinar_none_lead }}</p>
+        <p class="lead mx-auto max-w-2xl">{{ m.webinar_none_lead }}</p>
       </header>
       <NewsletterForm
         :api-base-url="apiBaseUrl"

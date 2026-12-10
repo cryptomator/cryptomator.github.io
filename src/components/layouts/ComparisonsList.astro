@@ -13,6 +13,7 @@ const page = await pageOf(pageEntry(`comparisons/_index.${lang}`));
 const pages = regularPages('comparisons', lang).filter(isListed).sort(byDefaultOrder);
 const categories: Record<string, Data>[] = langData(lang, 'comparisons');
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
@@ -20,55 +21,58 @@ const categories: Record<string, Data>[] = langData(lang, 'comparisons');
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="flex overflow-x-auto -mx-4">
+    <div class="-mx-4 flex overflow-x-auto">
       <div class="grow px-4">
-        <table class="table-fixed divide-y divide-primary white-box w-full mb-1">
+        <table class="white-box mb-1 w-full table-fixed divide-y divide-primary">
           <thead>
             <tr class="py-2">
               <th class="w-44 lg:w-72"></th>
-                {pages.map((comparison) => (
-                  <th class="font-bold text-xs lg:text-sm leading-relaxed p-2 lg:p-4 w-36 lg:w-48" set:html={comparison.data.comparison?.header} />
-                ))}
+              {pages.map((comparison) => (
+                <th class="w-36 p-2 text-xs leading-relaxed font-bold lg:w-48 lg:p-4 lg:text-sm" set:html={comparison.data.comparison?.header} />
+              ))}
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            {categories.map((category) => (
-              <Fragment>
+            {categories.map((category) => <Fragment>
               <tr>
-                <td class="font-bold text-xs lg:text-sm leading-relaxed p-2 lg:p-4" colspan={pages.length + 1} set:html={category.Content} />
+                <td class="p-2 text-xs leading-relaxed font-bold lg:p-4 lg:text-sm" colspan={pages.length + 1} set:html={category.Content} />
               </tr>
-              {category.Features.map((feature: Record<string, string>) => (
-                <Fragment>
+              {category.Features.map((feature: Record<string, string>) => <Fragment>
                 <tr>
-                  <td class="text-xs lg:text-sm leading-relaxed p-2 lg:p-4">
+                  <td class="p-2 text-xs leading-relaxed lg:p-4 lg:text-sm">
                     {feature.Explanation ? (
-                      <a class="group flex items-center" href={`#explanation-${category.Key}-${feature.Key}`} role="button" aria-controls={`explanation-${category.Key}-${feature.Key}`} aria-expanded="false" data-disclosure>
-                        <i class="shrink-0 fa-solid fa-chevron-circle-right group-aria-expanded:hidden text-gray-600 mr-2"></i><i class="shrink-0 fa-solid fa-chevron-circle-down hidden group-aria-expanded:inline-block text-gray-600 mr-2"></i>
+                      <a
+                        class="group flex items-center"
+                        href={`#explanation-${category.Key}-${feature.Key}`}
+                        role="button"
+                        aria-controls={`explanation-${category.Key}-${feature.Key}`}
+                        aria-expanded="false"
+                        data-disclosure
+                      >
+                        <i class="fa-solid fa-chevron-circle-right mr-2 shrink-0 text-gray-600 group-aria-expanded:hidden"></i><i
+                          class="fa-solid fa-chevron-circle-down mr-2 hidden shrink-0 text-gray-600 group-aria-expanded:inline-block"
+                        ></i>
                         <span set:html={feature.Content} />
                       </a>
                     ) : (
                       <Fragment set:html={feature.Content} />
                     )}
-                    </td>
+                  </td>
                   {pages.map((comparison) => (
-                    <td class="text-center p-2 lg:p-4" set:html={comparison.data.comparison?.[category.Key]?.[feature.Key]} />
+                    <td class="p-2 text-center lg:p-4" set:html={comparison.data.comparison?.[category.Key]?.[feature.Key]} />
                   ))}
                 </tr>
-                {feature.Explanation && (
-                  <tr id={`explanation-${category.Key}-${feature.Key}`} hidden>
-                    <td class="text-xs lg:text-sm leading-relaxed p-4" set:html={feature.Explanation} />
-                  </tr>
-                )}
-                </Fragment>
-              ))}
-              </Fragment>
-            ))}
+                {feature.Explanation && <tr id={`explanation-${category.Key}-${feature.Key}`} hidden>
+                  <td class="p-4 text-xs leading-relaxed lg:text-sm" set:html={feature.Explanation} />
+                </tr>}
+              </Fragment>)}
+            </Fragment>)}
           </tbody>
           <tfoot>
             <tr>
               <td></td>
               {pages.map((comparison) => (
-                <td class="text-xs lg:text-sm leading-relaxed p-2 lg:p-4" set:html={comparison.data.comparison?.footer} />
+                <td class="p-2 text-xs leading-relaxed lg:p-4 lg:text-sm" set:html={comparison.data.comparison?.footer} />
               ))}
             </tr>
           </tfoot>

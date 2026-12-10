@@ -2,52 +2,92 @@
 import { absoluteUrl } from '@/lib/i18n';
 import { params } from '@/lib/params';
 ---
+
 {/* Body ported from content/downloads/linux.en.html */}
-<div class="w-full md:w-1/2 lg:w-1/3 py-4 text-center" itemscope itemtype="http://schema.org/SoftwareApplication">
-  <meta itemprop="name" content="Cryptomator"/>
-  <meta itemprop="description" content="A free software to encrypt your cloud files."/>
-  <meta itemprop="applicationCategory" content="Productivity"/>
-  <meta itemprop="softwareVersion" content={params.releases['appimage'].version}/>
-  <meta itemprop="applicationSubCategory" content="Encryption"/>
-  <meta itemprop="image" content={absoluteUrl('/img/logo.png', Astro.site!)}/>
-  <meta itemprop="operatingSystem" content="Mac"/>
+<div class="w-full py-4 text-center md:w-1/2 lg:w-1/3" itemscope itemtype="http://schema.org/SoftwareApplication">
+  <meta itemprop="name" content="Cryptomator" />
+  <meta itemprop="description" content="A free software to encrypt your cloud files." />
+  <meta itemprop="applicationCategory" content="Productivity" />
+  <meta itemprop="softwareVersion" content={params.releases['appimage'].version} />
+  <meta itemprop="applicationSubCategory" content="Encryption" />
+  <meta itemprop="image" content={absoluteUrl('/img/logo.png', Astro.site!)} />
+  <meta itemprop="operatingSystem" content="Mac" />
   <header class="mb-6">
     <h2 class="font-h2 mb-6">Cryptomator for Linux</h2>
-    <p class="font-p">Version {params.releases['appimage'].version} • <a class="text-link" href={`https://github.com/cryptomator/cryptomator/releases/tag/${params.releases['appimage'].version}`} target="_blank" rel="noopener">Changelog</a></p>
+    <p class="font-p">
+      Version {params.releases['appimage'].version} •
+      <a
+        class="text-link"
+        href={`https://github.com/cryptomator/cryptomator/releases/tag/${params.releases['appimage'].version}`}
+        target="_blank"
+        rel="noopener"
+        >Changelog</a
+      >
+    </p>
   </header>
 
   <div class="white-box my-4">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">AppImage</h3>
     </div>
     <div class="p-4" data-arch-detect="linux">
-      <p class="font-p text-sm mb-4">See <a class="text-link" href="https://www.oracle.com/java/technologies/javase/products-doc-jdk21certconfig.html" target="_blank" rel="noopener">System Requirements</a></p>
+      <p class="font-p mb-4 text-sm">
+        See
+        <a class="text-link" href="https://www.oracle.com/java/technologies/javase/products-doc-jdk21certconfig.html" target="_blank" rel="noopener"
+          >System Requirements</a
+        >
+      </p>
 
       {/* x86_64: Primary when detected or unknown */}
       <div data-arch-show="x86_64 unknown">
-        <a itemprop="downloadUrl" href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux">
+        <a
+          itemprop="downloadUrl"
+          href="/downloads/linux/thanks/"
+          rel="nofollow"
+          class="btn btn-primary mb-4 w-full md:w-56"
+          role="button"
+          data-umami-event="downloads-linux"
+        >
           <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span data-arch-show="unknown" class="text-xs"> (x86_64)</span>
         </a>
       </div>
 
       {/* AArch64: Primary when detected or unknown */}
       <div data-arch-show="aarch64 unknown">
-        <a itemprop="downloadUrl" href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-primary w-full mb-4 md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
+        <a
+          itemprop="downloadUrl"
+          href="/downloads/linux-aarch64/thanks/"
+          rel="nofollow"
+          class="btn btn-primary mb-4 w-full md:w-56"
+          role="button"
+          data-umami-event="downloads-linux-aarch64"
+        >
           <span class="fa-solid fa-download" aria-hidden="true"></span> Download<span data-arch-show="unknown" class="text-xs"> (AArch64)</span>
         </a>
       </div>
 
-      <p class="font-p text-sm">After downloading, make <a class="text-link" href="https://docs.appimage.org/introduction/quickstart.html#ref-how-to-run-appimage" target="_blank" rel="noopener">the AppImage executable</a>.</p>
+      <p class="font-p text-sm">
+        After downloading, make
+        <a class="text-link" href="https://docs.appimage.org/introduction/quickstart.html#ref-how-to-run-appimage" target="_blank" rel="noopener"
+          >the AppImage executable</a
+        >.
+      </p>
 
       {/* Secondary download option */}
-      <div class="mt-4 pt-4 border-t border-gray-200" data-arch-show="x86_64" hidden>
-        <p class="font-p text-sm mb-2">Looking for the AArch64 version?</p>
-        <a href="/downloads/linux-aarch64/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux-aarch64">
+      <div class="mt-4 border-t border-gray-200 pt-4" data-arch-show="x86_64" hidden>
+        <p class="font-p mb-2 text-sm">Looking for the AArch64 version?</p>
+        <a
+          href="/downloads/linux-aarch64/thanks/"
+          rel="nofollow"
+          class="btn btn-outline-primary w-full md:w-56"
+          role="button"
+          data-umami-event="downloads-linux-aarch64"
+        >
           <span class="fa-solid fa-download" aria-hidden="true"></span> Download
         </a>
       </div>
-      <div class="mt-4 pt-4 border-t border-gray-200" data-arch-show="aarch64" hidden>
-        <p class="font-p text-sm mb-2">Looking for the x86_64 version?</p>
+      <div class="mt-4 border-t border-gray-200 pt-4" data-arch-show="aarch64" hidden>
+        <p class="font-p mb-2 text-sm">Looking for the x86_64 version?</p>
         <a href="/downloads/linux/thanks/" rel="nofollow" class="btn btn-outline-primary w-full md:w-56" role="button" data-umami-event="downloads-linux">
           <span class="fa-solid fa-download" aria-hidden="true"></span> Download
         </a>
@@ -56,16 +96,50 @@ import { params } from '@/lib/params';
   </div>
 
   <div class="white-box my-4">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">Package Repositories</h3>
     </div>
     <div class="p-4">
-      <p class="font-p text-sm mb-4">You'll also find Cryptomator in the following repos:</p>
+      <p class="font-p mb-4 text-sm">You'll also find Cryptomator in the following repos:</p>
       <ul class="list-primary list-primary-sm text-left">
-        <li>PPA: <a href="https://launchpad.net/~sebastian-stenzel/+archive/ubuntu/cryptomator" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-ppa">sebastian-stenzel/cryptomator</a></li>
-        <li>AUR: <a href="https://aur.archlinux.org/packages/cryptomator/" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-aur">cryptomator</a> and <a href="https://aur.archlinux.org/packages/cryptomator-bin/" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-aur">cryptomator-bin</a></li>
-        <li>Flatpak: <a href="https://flathub.org/apps/details/org.cryptomator.Cryptomator" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-flatpak">org.cryptomator.Cryptomator</a></li>
-        <li>NixOS: <a href="https://search.nixos.org/packages?show=cryptomator" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-nixos">cryptomator</a></li>
+        <li>
+          PPA:
+          <a
+            href="https://launchpad.net/~sebastian-stenzel/+archive/ubuntu/cryptomator"
+            target="_blank"
+            rel="noopener"
+            class="text-link"
+            data-umami-event="downloads-linux-ppa"
+            >sebastian-stenzel/cryptomator</a
+          >
+        </li>
+        <li>
+          AUR:
+          <a href="https://aur.archlinux.org/packages/cryptomator/" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-aur"
+            >cryptomator</a
+          >
+          and
+          <a href="https://aur.archlinux.org/packages/cryptomator-bin/" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-aur"
+            >cryptomator-bin</a
+          >
+        </li>
+        <li>
+          Flatpak:
+          <a
+            href="https://flathub.org/apps/details/org.cryptomator.Cryptomator"
+            target="_blank"
+            rel="noopener"
+            class="text-link"
+            data-umami-event="downloads-linux-flatpak"
+            >org.cryptomator.Cryptomator</a
+          >
+        </li>
+        <li>
+          NixOS:
+          <a href="https://search.nixos.org/packages?show=cryptomator" target="_blank" rel="noopener" class="text-link" data-umami-event="downloads-linux-nixos"
+            >cryptomator</a
+          >
+        </li>
       </ul>
     </div>
   </div>

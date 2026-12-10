@@ -34,47 +34,100 @@ onMounted(start);
   <div>
     <form v-show="!data.success" ref="form" @submit.prevent="onSubmit">
       <div class="flex flex-wrap md:flex-nowrap">
-        <fieldset class="w-full mb-4 md:w-2/3 md:pr-3">
+        <fieldset class="mb-4 w-full md:w-2/3 md:pr-3">
           <legend class="label-uppercase mb-2">
             {{ m.supporter_cert_funder_price }}
             <span v-if="order.prices[order.selectedPriceIndex]?.currencyCode">(in {{ order.prices[order.selectedPriceIndex].currencyCode }})</span>
           </legend>
-          <div class="grid grid-cols-3 gap-2 mb-2">
+          <div class="mb-2 grid grid-cols-3 gap-2">
             <label
               v-for="(price, index) in order.prices"
               :key="price.priceId"
               :class="order.selectedPriceIndex === index ? 'border-primary bg-primary text-white' : 'border-gray-300 hover:border-primary'"
-              class="relative flex items-center justify-center rounded-sm px-3 py-2 cursor-pointer border focus:ring-0 focus:border-secondary"
+              class="relative flex cursor-pointer items-center justify-center rounded-sm border px-3 py-2 focus:border-secondary focus:ring-0"
             >
-              <input v-model="order.selectedPriceIndex" :value="index" type="radio" name="price-option" class="sr-only" :aria-labelledby="`price-option-${index}-label`" />
-              <span :id="`price-option-${index}-label`">{{ index === 0 && data.discountedPrice ? data.discountedPrice.formattedAmount : (price.formattedAmount ?? '…') }}</span>
-              <span v-if="index === 0 && data.discountedPrice && price.amount" class="absolute top-0 left-0 -translate-2 -rotate-5 px-1 rounded-xs text-xs text-white bg-red-600 z-10">-{{ discountPercent(price.amount) }}%</span>
+              <input
+                v-model="order.selectedPriceIndex"
+                :value="index"
+                type="radio"
+                name="price-option"
+                class="sr-only"
+                :aria-labelledby="`price-option-${index}-label`"
+              />
+              <span :id="`price-option-${index}-label`">{{
+                index === 0 && data.discountedPrice ? data.discountedPrice.formattedAmount : (price.formattedAmount ?? '…')
+              }}</span>
+              <span
+                v-if="index === 0 && data.discountedPrice && price.amount"
+                class="absolute top-0 left-0 z-10 -translate-2 -rotate-5 rounded-xs bg-red-600 px-1 text-xs text-white"
+                >-{{ discountPercent(price.amount) }}%</span
+              >
             </label>
           </div>
           <p class="text-xs text-gray-600">{{ m.supporter_cert_funder_price_help }}</p>
         </fieldset>
-        <div class="w-full mb-4 md:w-1/3 md:pl-3">
+        <div class="mb-4 w-full md:w-1/3 md:pl-3">
           <label class="label-uppercase mb-2" for="funder-quantity">{{ m.supporter_cert_funder_quantity }}</label>
-          <input id="funder-quantity" v-model="order.quantity" type="number" min="1" max="1000" step="1" class="input-box w-full mb-2" placeholder="min. 1" required @blur="markInvalid" />
+          <input
+            id="funder-quantity"
+            v-model="order.quantity"
+            type="number"
+            min="1"
+            max="1000"
+            step="1"
+            class="input-box mb-2 w-full"
+            placeholder="min. 1"
+            required
+            @blur="markInvalid"
+          />
         </div>
       </div>
       <div class="mb-4">
         <label class="label-uppercase mb-2" for="funder-email">{{ m.supporter_cert_common_email }}</label>
-        <input id="funder-email" v-model="data.email" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_placeholder" required @blur="markInvalid" />
+        <input
+          id="funder-email"
+          v-model="data.email"
+          type="email"
+          class="input-box w-full"
+          :placeholder="m.supporter_cert_common_email_placeholder"
+          required
+          @blur="markInvalid"
+        />
       </div>
       <div class="mb-4">
         <label class="label-uppercase mb-2" for="funder-email-confirm">{{ m.supporter_cert_common_email_confirm }}</label>
-        <input id="funder-email-confirm" v-model="data.emailConfirm" type="email" class="input-box w-full" :placeholder="m.supporter_cert_common_email_confirm_placeholder" required @blur="markInvalid" />
+        <input
+          id="funder-email-confirm"
+          v-model="data.emailConfirm"
+          type="email"
+          class="input-box w-full"
+          :placeholder="m.supporter_cert_common_email_confirm_placeholder"
+          required
+          @blur="markInvalid"
+        />
       </div>
-      <div class="text-center mt-8">
+      <div class="mt-8 text-center">
         <p class="font-p mb-4">{{ m.supporter_cert_funder_instruction }}</p>
         <p class="font-p mb-2"><Checkbox v-model="acceptTerms" :label="m.accept_terms_and_privacy" /></p>
         <p class="font-p mb-4"><Checkbox v-model="data.acceptNewsletter" :label="m.accept_newsletter_optional" /></p>
-        <button :disabled="!captcha?.ready || data.inProgress || !acceptTerms || captchaState === 'verifying'" type="submit" class="btn btn-primary w-full md:w-64" data-umami-event="supporter-cert-funder-checkout">
-          <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-shopping-cart'" class="fa-solid" aria-hidden="true"></i> {{ m.supporter_cert_funder_checkout }}
+        <button
+          :disabled="!captcha?.ready || data.inProgress || !acceptTerms || captchaState === 'verifying'"
+          type="submit"
+          class="btn btn-primary w-full md:w-64"
+          data-umami-event="supporter-cert-funder-checkout"
+        >
+          <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-shopping-cart'" class="fa-solid" aria-hidden="true"></i>
+          {{ m.supporter_cert_funder_checkout }}
         </button>
-        <Captcha ref="captcha" :challenge-url="`${apiBaseUrl}/connect/newsletter/challenge`" :worker-url="workerUrl" :strings="altchaStrings" @statechange="captchaState = $event" @verified="data.captcha = $event" />
-        <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+        <Captcha
+          ref="captcha"
+          :challenge-url="`${apiBaseUrl}/connect/newsletter/challenge`"
+          :worker-url="workerUrl"
+          :strings="altchaStrings"
+          @statechange="captchaState = $event"
+          @verified="data.captcha = $event"
+        />
+        <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
       </div>
     </form>
 

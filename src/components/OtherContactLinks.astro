@@ -8,16 +8,17 @@ interface Props {
 
 const { lang } = Astro.props;
 ---
+
 <div>
   <h3 class="font-h3 mb-6">{t(lang, 'other_contact_looking_for_title')}</h3>
 
   <ul class="space-y-6">
     <li>
-      <a href={`${languagePrefix(lang)}/contact/`} class="flex items-start group">
-        <i class="fa-solid fa-arrow-right text-primary group-hover:translate-x-1 transition-transform duration-200 mr-3 mt-1"></i>
+      <a href={`${languagePrefix(lang)}/contact/`} class="group flex items-start">
+        <i class="fa-solid fa-arrow-right mt-1 mr-3 text-primary transition-transform duration-200 group-hover:translate-x-1"></i>
         <div>
-          <div class="font-medium text-link group-hover:underline">{t(lang, 'other_contact_link_contact')}</div>
-          <p class="text-sm text-gray-600 mt-1">{t(lang, 'other_contact_link_contact_description')}</p>
+          <div class="text-link font-medium group-hover:underline">{t(lang, 'other_contact_link_contact')}</div>
+          <p class="mt-1 text-sm text-gray-600">{t(lang, 'other_contact_link_contact_description')}</p>
         </div>
       </a>
     </li>

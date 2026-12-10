@@ -26,14 +26,23 @@ for (const key of ['hosting', 'billing'] as const) {
 }
 
 loadPaddleBilling({ token: paddleToken, sandbox: paddleSandbox === 'true' })
-  .then((paddle) => paddle.PricePreview({ items: [selfHostedYearly, selfHostedMonthly, managedYearly, managedMonthly].map((priceId) => ({ priceId, quantity: HUB_MIN_SEATS })) }))
+  .then((paddle) =>
+    paddle.PricePreview({
+      items: [selfHostedYearly, selfHostedMonthly, managedYearly, managedMonthly].map((priceId) => ({ priceId, quantity: HUB_MIN_SEATS })),
+    }),
+  )
   .then((result) => {
     const currency = result.data.currencyCode;
     const unitPrice = (priceId: string) => {
       const item = result.data.details.lineItems.find((lineItem) => lineItem.price.id === priceId);
       return item ? parsePaddleAmount(item.unitTotals.subtotal, currency) : undefined;
     };
-    for (const [key, priceId, months] of [['self-hosted-yearly', selfHostedYearly, 12], ['self-hosted-monthly', selfHostedMonthly, 1], ['managed-yearly', managedYearly, 12], ['managed-monthly', managedMonthly, 1]] as const) {
+    for (const [key, priceId, months] of [
+      ['self-hosted-yearly', selfHostedYearly, 12],
+      ['self-hosted-monthly', selfHostedMonthly, 1],
+      ['managed-yearly', managedYearly, 12],
+      ['managed-monthly', managedMonthly, 1],
+    ] as const) {
       const amount = unitPrice(priceId);
       if (amount !== undefined) {
         monthlyPrices.set(key, { amount: amount / months, currency });

@@ -15,18 +15,17 @@ const { params } = page;
 const { Content } = await render(entry);
 const hasDisclosure = entry.body?.includes('data-disclosure');
 ---
+
 <BaseLayout page={page}>
   <div class="container-prose py-12">
-    <article class="prose prose-sm md:prose max-w-none md:max-w-none">
+    <article class="prose prose-sm max-w-none md:prose md:max-w-none">
       <Content />
     </article>
-    {params.ctatitle && params.ctatext && params.ctalink && params.ctabutton && (
-      <section class="text-center mx-auto py-12">
-        <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{params.ctatitle}</h3>
-        <p class="font-p mb-4">{params.ctatext}</p>
-        <a href={params.ctalink} role="button" class="btn btn-primary px-8">{params.ctabutton}</a>
-      </section>
-    )}
+    {params.ctatitle && params.ctatext && params.ctalink && params.ctabutton && <section class="mx-auto py-12 text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{params.ctatitle}</h3>
+      <p class="font-p mb-4">{params.ctatext}</p>
+      <a href={params.ctalink} role="button" class="btn btn-primary px-8">{params.ctabutton}</a>
+    </section>}
   </div>
   {hasDisclosure && <DisclosureScript slot="script" />}
 </BaseLayout>

@@ -21,7 +21,7 @@
   }
 
   .hero-split-header {
-    @apply text-center mb-12 md:mb-16 lg:mb-12 px-4;
+    @apply mb-12 px-4 text-center md:mb-16 lg:mb-12;
   }
 
   /* Backdrop — a soft green/teal glow per edition, anchoring the two panels
@@ -57,27 +57,28 @@
      cards' outer edges line up with the "Take the security…" section at every
      width (the `gap-*` matches the other multi-column sections). */
   .hero-split-panels {
-    @apply lg:container px-6 grid grid-cols-1 md:grid-cols-2 items-stretch gap-6 lg:gap-12;
+    @apply grid grid-cols-1 items-stretch gap-6 px-6 md:grid-cols-2 lg:container lg:gap-12;
   }
 
   .hero-panel {
-    @apply relative flex flex-col items-center text-center p-10 md:p-6 lg:p-16 pt-6 lg:pt-6 rounded-sm shadow-sm;
-    background:
-      linear-gradient(to bottom, transparent 60%, color-mix(in srgb, var(--accent, transparent) 4%, transparent)),
-      #fff;
+    @apply relative flex flex-col items-center rounded-sm p-10 pt-6 text-center shadow-sm md:p-6 lg:p-16 lg:pt-6;
+    background: linear-gradient(to bottom, transparent 60%, color-mix(in srgb, var(--accent, transparent) 4%, transparent)), #fff;
   }
 
-  .hero-panel-primary   { --accent: var(--color-primary); }
-  .hero-panel-secondary { --accent: var(--color-hub); }
+  .hero-panel-primary {
+    --accent: var(--color-primary);
+  }
+  .hero-panel-secondary {
+    --accent: var(--color-hub);
+  }
 
   .hero-panel-content {
-    @apply flex-1 flex flex-col items-center;
+    @apply flex flex-1 flex-col items-center;
   }
 
   .hero-panel-content h2 {
-    @apply font-headline font-bold text-xl uppercase tracking-wide mb-1;
+    @apply mb-1 font-headline text-xl font-bold tracking-wide uppercase;
   }
-
 
   .hero-panel-content .hero-panel-description {
     @apply flex-1 text-balance;
@@ -133,14 +134,20 @@
     opacity: 0.42;
   }
 
-  .anchor-backdrop { fill: white; }
+  .anchor-backdrop {
+    fill: white;
+  }
 
   /* Color logic per segment (identical across both scenes):
      - clear / decrypted data  → primary (green)  — the left segment
      - encrypted vault / key    → secondary (teal) — the right segment */
-  .hero-cryp-link   { stroke: var(--color-primary); }
+  .hero-cryp-link {
+    stroke: var(--color-primary);
+  }
 
-  .hero-hub-link { stroke: var(--color-hub); }
+  .hero-hub-link {
+    stroke: var(--color-hub);
+  }
 
   /* Anchor: the icon/logo is centered on its declared point so the connecting
      dashed lines (drawn to that point) pass through the disc's centre. The label
@@ -272,17 +279,31 @@
 
   /* ───── Cryptomator scene: horizontal flow You → Logo → Cloud ───── */
 
-  .hero-cryp-anchor-you   { top: 90px; left: 40px;  }
-  .hero-cryp-anchor-cloud { top: 90px; left: 280px; }
+  .hero-cryp-anchor-you {
+    top: 90px;
+    left: 40px;
+  }
+  .hero-cryp-anchor-cloud {
+    top: 90px;
+    left: 280px;
+  }
 
-  .hero-cryp-scene .hero-scene-logo-img { animation: hero-cryp-logo-wobble var(--scene-cycle) ease-in-out infinite; }
+  .hero-cryp-scene .hero-scene-logo-img {
+    animation: hero-cryp-logo-wobble var(--scene-cycle) ease-in-out infinite;
+  }
 
   /* Two faces of the travelling token: file on the User→Crypto leg, vault on the
      Crypto→Cloud leg. They hard-swap at 50%, hidden behind the Cryptomator bot —
      no fades. */
-  .hero-cryp-traveler       { animation: hero-cryp-travel var(--scene-cycle) ease-in-out infinite; }
-  .hero-cryp-traveler-file  { animation: hero-cryp-file-arc var(--scene-cycle) ease-in-out infinite; }
-  .hero-cryp-traveler-vault { animation: hero-cryp-vault-arc var(--scene-cycle) ease-in-out infinite; }
+  .hero-cryp-traveler {
+    animation: hero-cryp-travel var(--scene-cycle) ease-in-out infinite;
+  }
+  .hero-cryp-traveler-file {
+    animation: hero-cryp-file-arc var(--scene-cycle) ease-in-out infinite;
+  }
+  .hero-cryp-traveler-vault {
+    animation: hero-cryp-vault-arc var(--scene-cycle) ease-in-out infinite;
+  }
 
   /* Container path — translate3d legs between the anchor centres: User (40,90)
      → Cryptomator (160,90) → Cloud (280,90). No fades and no idle time: the
@@ -290,62 +311,134 @@
      for the file→vault swap, arrives behind the Cloud disc exactly at 100% and
      pops away with the loop's snap back to 0%. */
   @keyframes hero-cryp-travel {
-    0%       { transform: translate3d(0, 0, 0); }      /* User — file sets off immediately */
-    48%, 52% { transform: translate3d(120px, 0, 0); }  /* Cryptomator — file→vault swap behind the bot */
-    100%     { transform: translate3d(240px, 0, 0); }  /* Cloud — vault arrives, invisible snap-back on loop */
+    0% {
+      transform: translate3d(0, 0, 0);
+    } /* User — file sets off immediately */
+    48%,
+    52% {
+      transform: translate3d(120px, 0, 0);
+    } /* Cryptomator — file→vault swap behind the bot */
+    100% {
+      transform: translate3d(240px, 0, 0);
+    } /* Cloud — vault arrives, invisible snap-back on loop */
   }
 
   /* file — visible from 0% on its outbound User→Cryptomator leg; hard swap to the
      vault at 50%, mid-hold, while hidden behind the bot (no fades). */
   @keyframes hero-cryp-file-arc {
-    0%, 50%      { opacity: 1; } /* pops in at the User side, travels to the bot */
-    50.01%, 100% { opacity: 0; } /* swapped for the vault behind the bot */
+    0%,
+    50% {
+      opacity: 1;
+    } /* pops in at the User side, travels to the bot */
+    50.01%,
+    100% {
+      opacity: 0;
+    } /* swapped for the vault behind the bot */
   }
 
   /* vault — takes over from the file at 50% behind the bot and stays visible until
      the loop ends at the Cloud, where it vanishes with the 100%→0% snap. */
   @keyframes hero-cryp-vault-arc {
-    0%, 50%      { opacity: 0; } /* hidden while the file is en route */
-    50.01%, 100% { opacity: 1; } /* carries on to the cloud until the loop snaps */
+    0%,
+    50% {
+      opacity: 0;
+    } /* hidden while the file is en route */
+    50.01%,
+    100% {
+      opacity: 1;
+    } /* carries on to the cloud until the loop snaps */
   }
 
   /* Cryptomator reacts while the file is absorbed behind it (the 48–52% hold) —
      a slight ±1.5° rock (tilt around its base), signalling the encrypt. */
   @keyframes hero-cryp-logo-wobble {
-    0%, 47%   { transform: rotate(0deg); }
-    48%       { transform: rotate(-1.5deg); }
-    49%       { transform: rotate(1.5deg); }
-    50%       { transform: rotate(-1.5deg); }
-    51%       { transform: rotate(1.5deg); }
-    53%, 100% { transform: rotate(0deg); }
+    0%,
+    47% {
+      transform: rotate(0deg);
+    }
+    48% {
+      transform: rotate(-1.5deg);
+    }
+    49% {
+      transform: rotate(1.5deg);
+    }
+    50% {
+      transform: rotate(-1.5deg);
+    }
+    51% {
+      transform: rotate(1.5deg);
+    }
+    53%,
+    100% {
+      transform: rotate(0deg);
+    }
   }
 
   /* Cryptomator (top) wobble — the same quick ±1.5° rock as the Cryptomator
      card (0.5% steps ≈ the cryp scene's 1% steps on its half-length 5s clock),
      twice per sequence: when the file lands (25%) and when the key lands (75%). */
   @keyframes hero-hub-top-wobble {
-    0%, 25%   { transform: rotate(0deg); }
-    25.5%     { transform: rotate(-1.5deg); }
-    26%       { transform: rotate(1.5deg); }
-    26.5%     { transform: rotate(-1.5deg); }
-    27%       { transform: rotate(1.5deg); }
-    28%, 75%  { transform: rotate(0deg); }
-    75.5%     { transform: rotate(-1.5deg); }
-    76%       { transform: rotate(1.5deg); }
-    76.5%     { transform: rotate(-1.5deg); }
-    77%       { transform: rotate(1.5deg); }
-    78%, 100% { transform: rotate(0deg); }
+    0%,
+    25% {
+      transform: rotate(0deg);
+    }
+    25.5% {
+      transform: rotate(-1.5deg);
+    }
+    26% {
+      transform: rotate(1.5deg);
+    }
+    26.5% {
+      transform: rotate(-1.5deg);
+    }
+    27% {
+      transform: rotate(1.5deg);
+    }
+    28%,
+    75% {
+      transform: rotate(0deg);
+    }
+    75.5% {
+      transform: rotate(-1.5deg);
+    }
+    76% {
+      transform: rotate(1.5deg);
+    }
+    76.5% {
+      transform: rotate(-1.5deg);
+    }
+    77% {
+      transform: rotate(1.5deg);
+    }
+    78%,
+    100% {
+      transform: rotate(0deg);
+    }
   }
 
   /* Hub bot (bottom) wobble — same rock, once per sequence, when the
      fingerprint reaches it (50%). */
   @keyframes hero-hub-bot-wobble {
-    0%, 50%   { transform: rotate(0deg); }
-    50.5%     { transform: rotate(-1.5deg); }
-    51%       { transform: rotate(1.5deg); }
-    51.5%     { transform: rotate(-1.5deg); }
-    52%       { transform: rotate(1.5deg); }
-    53%, 100% { transform: rotate(0deg); }
+    0%,
+    50% {
+      transform: rotate(0deg);
+    }
+    50.5% {
+      transform: rotate(-1.5deg);
+    }
+    51% {
+      transform: rotate(1.5deg);
+    }
+    51.5% {
+      transform: rotate(-1.5deg);
+    }
+    52% {
+      transform: rotate(1.5deg);
+    }
+    53%,
+    100% {
+      transform: rotate(0deg);
+    }
   }
 
   /* ───── Hub scene: a diamond/prism of the four nodes ─────
@@ -355,9 +448,18 @@
      from the bottom, connected along the lower edges and the center axis, and
      issues the vault key up that axis to the Cryptomator bot. */
 
-  .hero-hub-anchor-team  { top: 90px;  left: 40px;  }
-  .hero-hub-anchor-cloud { top: 90px;  left: 280px; }
-  .hero-hub-anchor-cryp  { top: 30px;  left: 160px; }
+  .hero-hub-anchor-team {
+    top: 90px;
+    left: 40px;
+  }
+  .hero-hub-anchor-cloud {
+    top: 90px;
+    left: 280px;
+  }
+  .hero-hub-anchor-cryp {
+    top: 30px;
+    left: 160px;
+  }
 
   /* The Cryptomator bot sits above the center at a slightly reduced size so it
      stays balanced within the scene. */
@@ -387,20 +489,35 @@
      scene feels alive between travel cycles without ever drawing focus (applied
      in the shared .hero-scene-icon rule above). */
   @keyframes hero-scene-anchor-idle {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.025); }
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.025);
+    }
   }
 
-  .hero-hub-anchor-cloud  .hero-scene-icon { animation-delay: -2s; }
-  .hero-cryp-anchor-cloud .hero-scene-icon { animation-delay: -4s; }
+  .hero-hub-anchor-cloud .hero-scene-icon {
+    animation-delay: -2s;
+  }
+  .hero-cryp-anchor-cloud .hero-scene-icon {
+    animation-delay: -4s;
+  }
 
   /* Hub traveler — same shared scaffold as the Cryptomator card, mapped onto
      the upper V of the diamond: Team (40,90) → Cryptomator (160,30) → Cloud
      (280,90). Legs start and end exactly on the anchor centres, so the pops
      are hidden behind the discs/logos. */
-  .hero-hub-traveler       { animation: hero-hub-travel var(--scene-cycle) ease-in-out infinite; }
-  .hero-hub-traveler-file  { animation: hero-hub-file-arc var(--scene-cycle) ease-in-out infinite; }
-  .hero-hub-traveler-vault { animation: hero-hub-vault-arc var(--scene-cycle) ease-in-out infinite; }
+  .hero-hub-traveler {
+    animation: hero-hub-travel var(--scene-cycle) ease-in-out infinite;
+  }
+  .hero-hub-traveler-file {
+    animation: hero-hub-file-arc var(--scene-cycle) ease-in-out infinite;
+  }
+  .hero-hub-traveler-vault {
+    animation: hero-hub-vault-arc var(--scene-cycle) ease-in-out infinite;
+  }
 
   /* Sequential story — four back-to-back quarter legs, no pause: the container
      carries the file Team→Cryptomator (0–25%), HOLDS behind the Cryptomator
@@ -409,23 +526,42 @@
      Team happens while both faces are invisible behind the Cloud disc / Team
      disc. */
   @keyframes hero-hub-travel {
-    0%       { transform: translate3d(0, 0, 0); }         /* Team (40,90) — file sets off immediately */
-    25%, 75% { transform: translate3d(120px, -60px, 0); } /* Cryptomator (160,30) — hold through fingerprint + key */
-    100%     { transform: translate3d(240px, 0, 0); }     /* Cloud (280,90) — vault arrives, invisible snap-back */
+    0% {
+      transform: translate3d(0, 0, 0);
+    } /* Team (40,90) — file sets off immediately */
+    25%,
+    75% {
+      transform: translate3d(120px, -60px, 0);
+    } /* Cryptomator (160,30) — hold through fingerprint + key */
+    100% {
+      transform: translate3d(240px, 0, 0);
+    } /* Cloud (280,90) — vault arrives, invisible snap-back */
   }
 
   /* File face — visible from 0% on its Team→Cryptomator leg; pops away at 25%
      while hidden behind the Cryptomator logo (no fades). */
   @keyframes hero-hub-file-arc {
-    0%, 25%      { opacity: 1; } /* pops in behind the Team disc, travels to the Cryptomator logo */
-    25.01%, 100% { opacity: 0; } /* absorbed by the Cryptomator bot (encrypt) */
+    0%,
+    25% {
+      opacity: 1;
+    } /* pops in behind the Team disc, travels to the Cryptomator logo */
+    25.01%,
+    100% {
+      opacity: 0;
+    } /* absorbed by the Cryptomator bot (encrypt) */
   }
 
   /* Vault face — pops in behind the Cryptomator logo at 75%, after the key has
      landed, and stays visible until the loop ends behind the Cloud disc. */
   @keyframes hero-hub-vault-arc {
-    0%, 75%      { opacity: 0; } /* hidden through the file, fingerprint and key steps */
-    75.01%, 100% { opacity: 1; } /* carries on to the cloud until the loop snaps */
+    0%,
+    75% {
+      opacity: 0;
+    } /* hidden through the file, fingerprint and key steps */
+    75.01%,
+    100% {
+      opacity: 1;
+    } /* carries on to the cloud until the loop snaps */
   }
 
   /* Key and auth accents — standalone tokens with the same look as the traveler
@@ -465,10 +601,23 @@
     /* Step 3: only AFTER the fingerprint reaches the Hub does the key rise
        Hub (160,150) -> Cryptomator (160,30), 50-75%. Constant size, single
        eased climb. */
-    0%, 50%      { opacity: 0; transform: translate3d(0, 0, 0); }
-    50.01%       { opacity: 1; }
-    75%          { opacity: 1; transform: translate3d(0, -120px, 0); }
-    75.01%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    0%,
+    50% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    50.01% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+      transform: translate3d(0, -120px, 0);
+    }
+    75.01%,
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
   }
 
   /* Auth request — per the Hub security docs the member authenticates against
@@ -492,10 +641,23 @@
        fingerprint run Team (40,90) -> Hub (160,150), 25-50%. Pops in behind
        the Team disc, pops away behind the Hub bot. Constant size, single
        eased run. */
-    0%, 25%      { opacity: 0; transform: translate3d(0, 0, 0); }
-    25.01%       { opacity: 1; }
-    50%          { opacity: 1; transform: translate3d(120px, 60px, 0); }
-    50.01%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    0%,
+    25% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    25.01% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(120px, 60px, 0);
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
   }
 
   /* Calm at rest, alive on hover. One structural gate switches every scene
@@ -508,12 +670,16 @@
      users are covered by main.css's global reduced-motion kill switch; the
      traveler opacity is additionally gated below so they never see a parked
      token. */
-  .hero-panel:not(:hover) .hero-scene * { animation-name: none; }
+  .hero-panel:not(:hover) .hero-scene * {
+    animation-name: none;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     /* The traveler containers fade in/out (0.3s) so mouse-leave never pops a
        token away mid-leg. */
     .hero-panel:hover .hero-cryp-traveler,
-    .hero-panel:hover .hero-hub-traveler { opacity: 1; }
+    .hero-panel:hover .hero-hub-traveler {
+      opacity: 1;
+    }
   }
 }

@@ -12,14 +12,15 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { Content } = await render(entry);
 ---
+
 <BaseLayout page={page}>
-  <div class="container text-center py-12">
+  <div class="container py-12 text-center">
     <header class="mb-6">
-      <img src="/img/logo.svg" class="object-scale-down mx-auto w-1/4 mb-8 aspect-1110/942" alt="Cryptomator Logo"/>
+      <img src="/img/logo.svg" class="mx-auto mb-8 aspect-1110/942 w-1/4 object-scale-down" alt="Cryptomator Logo" />
       <h1 class="font-h1">{page.title}</h1>
     </header>
 
-    <div class="prose prose-sm md:prose max-w-none md:max-w-none">
+    <div class="prose prose-sm max-w-none md:prose md:max-w-none">
       <Content />
     </div>
   </div>
