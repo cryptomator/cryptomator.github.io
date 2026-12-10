@@ -27,14 +27,18 @@ const partials = {
 
 const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`donate/_index.${lang}`));
-const tabs = regularPages('donate', lang).filter(isListed).sort(byDefaultOrder).map((tab) => {
-  const Partial = partials[tab.data.partial as keyof typeof partials];
-  if (!Partial) {
-    throw new Error(`Donate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
-  }
-  return { tab, Partial };
-});
+const tabs = regularPages('donate', lang)
+  .filter(isListed)
+  .sort(byDefaultOrder)
+  .map((tab) => {
+    const Partial = partials[tab.data.partial as keyof typeof partials];
+    if (!Partial) {
+      throw new Error(`Donate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
+    }
+    return { tab, Partial };
+  });
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <div class="container py-12">
@@ -43,50 +47,52 @@ const tabs = regularPages('donate', lang).filter(isListed).sort(byDefaultOrder).
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="rounded-md bg-blue-100 p-4 mb-6">
+    <div class="mb-6 rounded-md bg-blue-100 p-4">
       <div class="flex items-center">
         <div class="shrink-0">
           <i class="fa-solid fa-info-circle text-blue-500"></i>
         </div>
         <div class="ml-3 text-sm text-dark">
-          <p set:html={page.params.hint}></p>
+          <p set:html={page.params.hint} />
         </div>
       </div>
     </div>
 
-    <div class="flex flex-col space-y-4 w-full relative lg:min-h-[402px]" data-tabs="#paypal">
+    <div class="relative flex w-full flex-col space-y-4 lg:min-h-[402px]" data-tabs="#paypal">
       {tabs.map(({ tab, Partial }) => {
         const tabHash = tab.data.tabHash;
-        return (
-          <div class="space-y-2 lg:space-y-0">
-            <div class="w-full lg:pr-3 lg:w-1/2">
-              <button data-tab-button={tabHash} class="group flex items-center justify-between bg-white border-l-4 border-white data-active:border-primary rounded-sm shadow-sm text-left p-4 w-full" data-umami-event={`donate-${tabHash.slice(1)}-tab`}>
-                <div class="flex items-center">
-                  <i class={`shrink-0 ${tab.data.faIcon} text-gray-600 group-data-active:text-primary text-2xl mr-4`} aria-hidden="true"></i>
-                  <h2 class="group-data-active:text-primary font-headline font-medium text-xl lg:text-2xl leading-snug">{tab.data.title}</h2>
-                </div>
-                <div class="ml-3">
-                  <i class="text-gray-500 group-data-active:text-primary fa-solid fa-chevron-right hidden lg:block"></i>
-                  <span class="lg:hidden">
-                    <i class="fa-chevron-right text-gray-500 group-data-active:hidden fa-solid"></i>
-                    <i class="fa-chevron-down text-primary hidden group-data-active:inline-block fa-solid"></i>
-                  </span>
-                </div>
-              </button>
-            </div>
-            <div data-tab={tabHash} hidden class="w-full lg:absolute lg:top-0 lg:right-0 lg:pl-3 lg:w-1/2">
-              <div class="white-box p-4">
-                <Partial lang={lang} pageParams={page.params} />
+        return <div class="space-y-2 lg:space-y-0">
+          <div class="w-full lg:w-1/2 lg:pr-3">
+            <button
+              data-tab-button={tabHash}
+              class="group flex w-full items-center justify-between rounded-sm border-l-4 border-white bg-white p-4 text-left shadow-sm data-active:border-primary"
+              data-umami-event={`donate-${tabHash.slice(1)}-tab`}
+            >
+              <div class="flex items-center">
+                <i class={`shrink-0 ${tab.data.faIcon} mr-4 text-2xl text-gray-600 group-data-active:text-primary`} aria-hidden="true"></i>
+                <h2 class="font-headline text-xl leading-snug font-medium group-data-active:text-primary lg:text-2xl">{tab.data.title}</h2>
               </div>
+              <div class="ml-3">
+                <i class="fa-solid fa-chevron-right hidden text-gray-500 group-data-active:text-primary lg:block"></i>
+                <span class="lg:hidden">
+                  <i class="fa-chevron-right fa-solid text-gray-500 group-data-active:hidden"></i>
+                  <i class="fa-chevron-down fa-solid hidden text-primary group-data-active:inline-block"></i>
+                </span>
+              </div>
+            </button>
+          </div>
+          <div data-tab={tabHash} hidden class="w-full lg:absolute lg:top-0 lg:right-0 lg:w-1/2 lg:pl-3">
+            <div class="white-box p-4">
+              <Partial lang={lang} pageParams={page.params} />
             </div>
           </div>
-        );
+        </div>;
       })}
     </div>
   </div>
 
-  <section class="container text-center py-12">
-    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'donate_customer_portal_title')}</h3>
+  <section class="container py-12 text-center">
+    <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{t(lang, 'donate_customer_portal_title')}</h3>
     <CustomerPortal
       client:load
       apiBaseUrl={params.apiBaseUrl}
@@ -96,8 +102,8 @@ const tabs = regularPages('donate', lang).filter(isListed).sort(byDefaultOrder).
     />
   </section>
 
-  <section class="container text-center pt-12 pb-24">
-    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'donate_become_sponsor_title')}</h3>
+  <section class="container pt-12 pb-24 text-center">
+    <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{t(lang, 'donate_become_sponsor_title')}</h3>
     <a href={`${languagePrefix(lang)}/sponsors/`} role="button" class="btn btn-outline-primary px-8">
       <i class="fa-solid fa-heart"></i> {t(lang, 'donate_become_sponsor_button')}
     </a>

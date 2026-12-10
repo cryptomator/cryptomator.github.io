@@ -12,10 +12,34 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const config = { paddleToken: params.paddleToken, paddleSandbox: params.paddleEnableSandbox, priceId: params.paddleAndroidPriceId, salePriceId: params.paddleAndroidSalePriceId };
+const config = {
+  paddleToken: params.paddleToken,
+  paddleSandbox: params.paddleEnableSandbox,
+  priceId: params.paddleAndroidPriceId,
+  salePriceId: params.paddleAndroidSalePriceId,
+};
 const m = messages(lang, [
-  'accept_newsletter_optional', 'accept_terms_and_privacy', 'android_getkey_checkout', 'android_getkey_email', 'android_getkey_email_confirm', 'android_getkey_email_confirm_placeholder', 'android_getkey_email_placeholder',
-  'android_getkey_instruction', 'android_getkey_price', 'android_getkey_success_description', 'android_getkey_title',
+  'accept_newsletter_optional',
+  'accept_terms_and_privacy',
+  'android_getkey_checkout',
+  'android_getkey_email',
+  'android_getkey_email_confirm',
+  'android_getkey_email_confirm_placeholder',
+  'android_getkey_email_placeholder',
+  'android_getkey_instruction',
+  'android_getkey_price',
+  'android_getkey_success_description',
+  'android_getkey_title',
 ]);
 ---
-<AndroidGetkey client:load lang={lang} apiBaseUrl={params.apiBaseUrl} config={config} m={m} successTitle={`${emojify(':+1:')} ${t(lang, 'android_getkey_success_title')}`} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl} />
+
+<AndroidGetkey
+  client:load
+  lang={lang}
+  apiBaseUrl={params.apiBaseUrl}
+  config={config}
+  m={m}
+  successTitle={`${emojify(':+1:')} ${t(lang, 'android_getkey_success_title')}`}
+  altchaStrings={messages(lang, ALTCHA_KEYS)}
+  workerUrl={workerUrl}
+/>

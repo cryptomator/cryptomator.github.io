@@ -27,7 +27,10 @@ interface PaddingOptions {
 }
 
 const tokens = (classes: string) => classes.split(' ');
-const without = (classes: string, removed: string) => tokens(classes).filter((token) => !tokens(removed).includes(token)).join(' ');
+const without = (classes: string, removed: string) =>
+  tokens(classes)
+    .filter((token) => !tokens(removed).includes(token))
+    .join(' ');
 
 /**
  * The attributes that give an element the top padding clearing the fixed nav and the active
@@ -35,7 +38,10 @@ const without = (classes: string, removed: string) => tokens(classes).filter((to
  * assumes the strip, and the site script swaps the expanded tokens for the collapsed ones once
  * the banner reports none. Only the differing tokens are swapped, so a shared token stays.
  */
-export function bannerPadding(banners: Banners, { classes, base, thinStrip = 'pt-28 md:pt-28', anniversary = 'pt-40 md:pt-32', both = 'pt-40 md:pt-40' }: PaddingOptions): Record<string, string> {
+export function bannerPadding(
+  banners: Banners,
+  { classes, base, thinStrip = 'pt-28 md:pt-28', anniversary = 'pt-40 md:pt-32', both = 'pt-40 md:pt-40' }: PaddingOptions,
+): Record<string, string> {
   const thinStripShown = banners.webinar || banners.sale;
   let padding = base;
   if (thinStripShown && banners.anniversary) {

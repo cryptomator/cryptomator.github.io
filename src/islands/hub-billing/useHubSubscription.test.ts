@@ -41,7 +41,9 @@ async function onInvoiceDialog(api: ReturnType<typeof fakeApi>) {
   api.routes[SESSION] = { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } };
   api.routes[TERMS] = { body: { self_service: true, managed: false, seats: null } };
   api.routes[CONTEXT] = { body: context };
-  api.routes[PRICE] = ({ url }) => ({ body: { total: Number(url.searchParams.get('quantity')) * 10, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 } });
+  api.routes[PRICE] = ({ url }) => ({
+    body: { total: Number(url.searchParams.get('quantity')) * 10, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 },
+  });
   const subject = await start('session=s1');
   subject.data.paymentMethod = 'invoice';
   subject.hub.openInvoiceCheckoutModal();
@@ -267,8 +269,14 @@ describe('useHubSubscription', () => {
       data.billingInterval = 'monthly';
       hub.checkout('de');
       await settle();
-      expect(new URLSearchParams(api.callsTo('POST', '/billing/paddle/checkout')[0].body)).toEqual(new URLSearchParams({ captcha: 'card-solution', hub_id: 'hub1', price_id: 'pri_m_m', quantity: '5', session: 's1' }));
-      expect(paddle.Checkout.open).toHaveBeenCalledWith({ settings: { locale: 'de', allowLogout: false }, transactionId: 'txn_1', customer: { email: 'a@b.c' } });
+      expect(new URLSearchParams(api.callsTo('POST', '/billing/paddle/checkout')[0].body)).toEqual(
+        new URLSearchParams({ captcha: 'card-solution', hub_id: 'hub1', price_id: 'pri_m_m', quantity: '5', session: 's1' }),
+      );
+      expect(paddle.Checkout.open).toHaveBeenCalledWith({
+        settings: { locale: 'de', allowLogout: false },
+        transactionId: 'txn_1',
+        customer: { email: 'a@b.c' },
+      });
     });
 
     it("returns a paid card checkout's license to the Hub once it is issued", async () => {
@@ -327,7 +335,9 @@ describe('useHubSubscription', () => {
       let answerFive!: () => void;
       api.routes[PRICE] = ({ url }) =>
         url.searchParams.get('quantity') === '6'
-          ? new Promise((resolve) => (answerFive = () => resolve({ body: { total: 60, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 } })))
+          ? new Promise(
+              (resolve) => (answerFive = () => resolve({ body: { total: 60, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 } })),
+            )
           : { body: { total: 70, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 } };
       hub.changeInvoiceQuantity(1);
       await vi.advanceTimersByTimeAsync(INVOICE_PRICE_DEBOUNCE_MS);
@@ -380,7 +390,8 @@ describe('useHubSubscription', () => {
     });
 
     describe('committing the seat field', () => {
-      const priceCalls = (api: ReturnType<typeof fakeApi>) => api.callsTo('GET', '/billing/espocrm/checkout/price').map((call) => call.url.searchParams.get('quantity'));
+      const priceCalls = (api: ReturnType<typeof fakeApi>) =>
+        api.callsTo('GET', '/billing/espocrm/checkout/price').map((call) => call.url.searchParams.get('quantity'));
 
       /** Types a quantity into the field, as its input event does. */
       function type(subject: Awaited<ReturnType<typeof onInvoiceDialog>>, quantity: number | string) {

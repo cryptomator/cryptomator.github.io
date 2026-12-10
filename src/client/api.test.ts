@@ -51,7 +51,10 @@ describe('api', () => {
   });
 
   it('reports a request that got no answer as status 0', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    );
     await expect(get('https://api.test/x')).rejects.toMatchObject({ status: 0 });
   });
 

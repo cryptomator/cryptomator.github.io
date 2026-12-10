@@ -10,19 +10,20 @@ interface Props {
 
 const { lang } = Astro.props;
 ---
+
 <div class="text-center" itemscope itemtype="http://schema.org/SoftwareApplication">
   <AndroidMeta />
 
   <div class="white-box">
-    <div class="px-4 py-2 border-b border-primary">
+    <div class="border-b border-primary px-4 py-2">
       <h3 class="font-h3 text-lg">Accrescent</h3>
     </div>
     <div class="p-4">
-      <p class="font-p text-sm mb-4">Minimum: Android 8.0</p>
+      <p class="font-p mb-4 text-sm">Minimum: Android 8.0</p>
       <a href="https://accrescent.app/app/org.cryptomator" role="button" data-umami-event="downloads-android-accrescent">
-        <img class="h-10 mx-auto mb-4" src="/img/downloads/accrescent-badge.png" loading="lazy" decoding="async">
+        <img class="mx-auto mb-4 h-10" src="/img/downloads/accrescent-badge.png" alt="Accrescent" loading="lazy" decoding="async" />
       </a>
-      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_accrescent_exclusion')}`}></p>
+      <p class="font-p text-sm" set:html={`${emojify(':x:')} ${t(lang, 'android_accrescent_exclusion')}`} />
     </div>
   </div>
 </div>

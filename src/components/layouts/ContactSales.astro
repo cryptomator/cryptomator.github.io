@@ -19,11 +19,28 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const m = messages(lang, [
-  'accept_hub_newsletter_optional', 'accept_privacy', 'contact_sales_email', 'contact_sales_first_name', 'contact_sales_last_name', 'contact_sales_message', 'contact_sales_message_placeholder', 'contact_sales_phone',
-  'contact_sales_phone_placeholder', 'contact_sales_submit', 'contact_sales_success_message', 'contact_sales_success_title', 'contact_sales_topic', 'contact_sales_topic_compliance', 'contact_sales_topic_other',
-  'contact_sales_topic_placeholder', 'contact_sales_topic_pricing', 'contact_sales_topic_technical', 'contact_sales_website',
+  'accept_hub_newsletter_optional',
+  'accept_privacy',
+  'contact_sales_email',
+  'contact_sales_first_name',
+  'contact_sales_last_name',
+  'contact_sales_message',
+  'contact_sales_message_placeholder',
+  'contact_sales_phone',
+  'contact_sales_phone_placeholder',
+  'contact_sales_submit',
+  'contact_sales_success_message',
+  'contact_sales_success_title',
+  'contact_sales_topic',
+  'contact_sales_topic_compliance',
+  'contact_sales_topic_other',
+  'contact_sales_topic_placeholder',
+  'contact_sales_topic_pricing',
+  'contact_sales_topic_technical',
+  'contact_sales_website',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
   <section class="container py-12">
@@ -53,21 +70,21 @@ const m = messages(lang, [
               */}
 
               <li class="flex items-start">
-                <div class="flex-shrink-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-0.5">
-                  <i class="fa-solid fa-check text-white text-xs"></i>
+                <div class="mt-0.5 mr-3 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary">
+                  <i class="fa-solid fa-check text-xs text-white"></i>
                 </div>
                 <div>
-                  <h4 class="font-medium text-gray-900 mb-1">{t(lang, 'contact_sales_step_2_title')}</h4>
+                  <h4 class="mb-1 font-medium text-gray-900">{t(lang, 'contact_sales_step_2_title')}</h4>
                   <p class="text-sm text-gray-600">{t(lang, 'contact_sales_step_2_description')}</p>
                 </div>
               </li>
 
               <li class="flex items-start">
-                <div class="flex-shrink-0 w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-0.5">
-                  <i class="fa-solid fa-check text-white text-xs"></i>
+                <div class="mt-0.5 mr-3 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary">
+                  <i class="fa-solid fa-check text-xs text-white"></i>
                 </div>
                 <div>
-                  <h4 class="font-medium text-gray-900 mb-1">{t(lang, 'contact_sales_step_3_title')}</h4>
+                  <h4 class="mb-1 font-medium text-gray-900">{t(lang, 'contact_sales_step_3_title')}</h4>
                   <p class="text-sm text-gray-600">{t(lang, 'contact_sales_step_3_description')}</p>
                 </div>
               </li>
@@ -75,7 +92,7 @@ const m = messages(lang, [
           </div>
 
           {/* Divider */}
-          <hr class="border-gray-200">
+          <hr class="border-gray-200" />
 
           <OtherContactLinks lang={lang} />
         </div>

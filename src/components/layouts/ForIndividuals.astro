@@ -33,139 +33,183 @@ const finderFiles = [
   { key: 'for_individuals_finder_file_6', name: 'X9AT4CJ1WQ6ZK3RB8MV2N5.c9r', folder: false, icon: 'fa-file-word text-hub' },
 ];
 const faq = await Promise.all(
-  (langData(lang, 'for_individuals_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({ question: Question, answer: await markdownify(Answer, entry) })),
+  (langData(lang, 'for_individuals_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+    question: Question,
+    answer: await markdownify(Answer, entry),
+  })),
 );
 ---
+
 <BaseLayout page={page}>
   <Fragment slot="preloads">
-    <link rel="prefetch" href={`${prefix}/downloads/`}>
-    <link rel="preload" fetchpriority="high" as="image" href="/img/home/header-background.avif" type="image/avif">
+    <link rel="prefetch" href={`${prefix}/downloads/`} />
+    <link rel="preload" fetchpriority="high" as="image" href="/img/home/header-background.avif" type="image/avif" />
     {/* Rotation icons for the finder hero; google-drive.svg is the initial src in the markup. */}
-    <link rel="prefetch" href="/img/clouds/icloud.svg">
-    <link rel="prefetch" href="/img/clouds/onedrive.svg">
-    <link rel="prefetch" href="/img/clouds/dropbox.svg">
+    <link rel="prefetch" href="/img/clouds/icloud.svg" />
+    <link rel="prefetch" href="/img/clouds/onedrive.svg" />
+    <link rel="prefetch" href="/img/clouds/dropbox.svg" />
     <AltchaStylesheet />
   </Fragment>
 
   {/* BaseLayout emits no padding for flush heroes, so the hero self-clears the fixed nav + banners. */}
   <header {...bannerPadding(activeBanners(page.path), { classes: 'header-bg bg-dark bg-center bg-repeat-x relative', base: 'pt-16' })}>
-    <div class="container flex flex-col items-center text-center text-white pt-6 md:pt-8">
-    <h1 class="font-headline font-medium text-4xl md:text-5xl leading-tight tracking-tight text-balance mb-5" set:html={t(lang, 'for_individuals_header_title')} />
-    <p class="text-lg leading-relaxed text-balance text-gray-300 max-w-2xl mb-6" set:html={t(lang, 'for_individuals_header_description')} />
-    <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 mb-4">
-      <a href={`${prefix}/downloads/`} role="button" class="btn btn-primary text-lg min-w-[16rem] py-3" data-umami-event="for-individuals-header-cta">{t(lang, 'for_individuals_header_cta')}</a>
-      <a href="#how-it-works" class="group inline-flex items-center gap-1.5 text-sm text-gray-300 no-underline hover:text-white" data-umami-event="for-individuals-header-how-it-works">
-        {t(lang, 'for_individuals_header_link')}
-        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true"></i>
-      </a>
-    </div>
-    <p class="text-sm text-gray-400" set:html={t(lang, 'for_individuals_header_cta_description')} />
-    {params.paddleDesktopSalePriceId && (
-      <p class="text-sm text-gray-400 mt-2">* {t(lang, 'pricing_discount_note')}</p>
-    )}
+    <div class="container flex flex-col items-center pt-6 text-center text-white md:pt-8">
+      <h1
+        class="mb-5 font-headline text-4xl leading-tight font-medium tracking-tight text-balance md:text-5xl"
+        set:html={t(lang, 'for_individuals_header_title')}
+      />
+      <p class="mb-6 max-w-2xl text-lg leading-relaxed text-balance text-gray-300" set:html={t(lang, 'for_individuals_header_description')} />
+      <div class="mb-4 flex flex-col items-center gap-4 md:flex-row md:gap-6">
+        <a href={`${prefix}/downloads/`} role="button" class="btn btn-primary min-w-[16rem] py-3 text-lg" data-umami-event="for-individuals-header-cta"
+          >{t(lang, 'for_individuals_header_cta')}</a
+        >
+        <a
+          href="#how-it-works"
+          class="group inline-flex items-center gap-1.5 text-sm text-gray-300 no-underline hover:text-white"
+          data-umami-event="for-individuals-header-how-it-works"
+        >
+          {t(lang, 'for_individuals_header_link')}
+          <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"></i>
+        </a>
+      </div>
+      <p class="text-sm text-gray-400" set:html={t(lang, 'for_individuals_header_cta_description')} />
+      {params.paddleDesktopSalePriceId && <p class="mt-2 text-sm text-gray-400">* {t(lang, 'pricing_discount_note')}</p>}
     </div>
 
     <HeroWave />
-    <div class="finder-hero is-locked relative z-10 mt-16 md:mt-20 -mb-20 md:-mb-24 w-full max-w-xl mx-auto px-4 md:px-0">
+    <div class="finder-hero is-locked relative z-10 mx-auto mt-16 -mb-20 w-full max-w-xl px-4 md:mt-20 md:-mb-24 md:px-0">
       <div class="relative text-left">
-        <div class="absolute inset-x-0 -top-12 flex justify-center gap-10 translate-x-12 pointer-events-none" aria-hidden="true">
-          <div class="relative w-20 h-24 rounded-md bg-white shadow-md ring-1 ring-black/5 -rotate-6 p-2.5 [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]">
-            <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-gray-200 rounded-bl-md"></span>
-            <div class="h-1.5 w-9 rounded bg-gray-200 mb-2 mt-1"></div>
-            <div class="h-1.5 w-12 rounded bg-gray-100 mb-2"></div>
-            <div class="h-1.5 w-7 rounded bg-gray-100 mb-2"></div>
+        <div class="pointer-events-none absolute inset-x-0 -top-12 flex translate-x-12 justify-center gap-10" aria-hidden="true">
+          <div
+            class="relative h-24 w-20 -rotate-6 rounded-md bg-white p-2.5 shadow-md ring-1 ring-black/5 [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]"
+          >
+            <span class="absolute top-0 right-0 h-3.5 w-3.5 rounded-bl-md bg-gray-200"></span>
+            <div class="mt-1 mb-2 h-1.5 w-9 rounded bg-gray-200"></div>
+            <div class="mb-2 h-1.5 w-12 rounded bg-gray-100"></div>
+            <div class="mb-2 h-1.5 w-7 rounded bg-gray-100"></div>
             <div class="h-1.5 w-10 rounded bg-gray-100"></div>
           </div>
-          <div class="relative w-20 h-24 rounded-md bg-white shadow-md ring-1 ring-black/5 rotate-3 mt-1.5 p-2.5">
-            <span class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white text-[9px] ring-2 ring-white" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
-            <p class="font-mono text-[7px] leading-[1.8] tracking-wide break-all text-center m-0 mt-1"><span class="text-gray-500">Zk5r7q.c9r</span><br/><span class="text-gray-400">9M3t8J1cRw</span><br/><span class="text-gray-400">4xA6vB_pZk</span></p>
+          <div class="relative mt-1.5 h-24 w-20 rotate-3 rounded-md bg-white p-2.5 shadow-md ring-1 ring-black/5">
+            <span
+              class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[9px] text-white ring-2 ring-white"
+              aria-hidden="true"
+              ><i class="fa-solid fa-lock"></i></span
+            >
+            <p class="m-0 mt-1 text-center font-mono text-[7px] leading-[1.8] tracking-wide break-all">
+              <span class="text-gray-500">Zk5r7q.c9r</span><br /><span class="text-gray-400">9M3t8J1cRw</span
+              ><br /><span class="text-gray-400">4xA6vB_pZk</span>
+            </p>
           </div>
         </div>
 
-        <div class="relative z-10 rounded-2xl bg-white shadow-xl ring-1 ring-black/5 overflow-hidden">
+        <div class="relative z-10 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
           <div class="flex items-center gap-1.5 px-5 pt-4" aria-hidden="true">
             <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
           </div>
-          <div class="flex items-center gap-3 px-5 pt-3 pb-3.5 border-b border-gray-100">
+          <div class="flex items-center gap-3 border-b border-gray-100 px-5 pt-3 pb-3.5">
             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100">
-              <span class="finder-swap-icon"><img src="/img/clouds/google-drive.svg" class="finder-when-locked" data-finder-provider-icon alt="" aria-hidden="true"/><img src="/img/logo.svg" class="finder-when-unlocked" alt="" aria-hidden="true"/></span>
+              <span class="finder-swap-icon"
+                ><img src="/img/clouds/google-drive.svg" class="finder-when-locked" data-finder-provider-icon alt="" aria-hidden="true" /><img
+                  src="/img/logo.svg"
+                  class="finder-when-unlocked"
+                  alt=""
+                  aria-hidden="true"
+              /></span>
             </span>
             <div class="min-w-0">
-              <span class="finder-path font-headline font-medium text-gray-800 leading-tight">
+              <span class="finder-path font-headline leading-tight font-medium text-gray-800">
                 <span class="finder-path-inner inline-grid">
-                  <span class="finder-path-front col-start-1 row-start-1 truncate"><span data-finder-provider-name>Google Drive</span>{t(lang, 'for_individuals_finder_locked_path_suffix')}</span>
+                  <span class="finder-path-front col-start-1 row-start-1 truncate"
+                    ><span data-finder-provider-name>Google Drive</span>{t(lang, 'for_individuals_finder_locked_path_suffix')}</span
+                  >
                   <span class="finder-path-back col-start-1 row-start-1 truncate">{t(lang, 'for_individuals_finder_unlocked_path')}</span>
                 </span>
               </span>
-              <p class="text-xs text-gray-500 leading-tight">{t(lang, 'for_individuals_finder_items')}</p>
+              <p class="text-xs leading-tight text-gray-500">{t(lang, 'for_individuals_finder_items')}</p>
             </div>
-            <span class="finder-swap-icon ml-auto text-gray-400"><i class="fa-solid fa-lock finder-when-locked" aria-hidden="true"></i><i class="fa-solid fa-lock-open finder-when-unlocked" aria-hidden="true"></i></span>
+            <span class="finder-swap-icon ml-auto text-gray-400"
+              ><i class="fa-solid fa-lock finder-when-locked" aria-hidden="true"></i><i
+                class="fa-solid fa-lock-open finder-when-unlocked"
+                aria-hidden="true"
+              ></i></span
+            >
           </div>
-          <div class={`${finderRow} py-1.5 text-xs text-gray-500 border-b border-gray-100`}>
+          <div class={`${finderRow} border-b border-gray-100 py-1.5 text-xs text-gray-500`}>
             <span>{t(lang, 'for_individuals_finder_col_name')}</span>
             <span class="text-right">{t(lang, 'for_individuals_finder_col_size')}</span>
             <span>{t(lang, 'for_individuals_finder_col_modified')}</span>
           </div>
-          <ul class="divide-y divide-gray-100 text-sm text-gray-700 pb-4">
-            {finderFiles.map((file) => (
-              <li class={`${finderRow} py-2.5`}>
-                <span class="flex items-center gap-2.5 min-w-0">
-                  <span class="finder-swap-icon"><i class={`fa-solid ${file.folder ? 'fa-folder' : 'fa-file'} text-gray-400 finder-when-locked`} aria-hidden="true"></i><i class={`fa-solid ${file.icon} finder-when-unlocked`} aria-hidden="true"></i></span>
-                  <span class="finder-flap finder-flap-name truncate" data-locked={file.name} data-unlocked={t(lang, `${file.key}_name`)}>{file.name}</span>
-                </span>
-                {file.folder ? (
-                  <span class="text-right text-gray-500">&mdash;</span>
-                ) : (
-                  <span class="finder-flap text-right text-gray-500" data-locked="&mdash;" data-unlocked={t(lang, `${file.key}_size`)}>&mdash;</span>
-                )}
-                <span class="finder-flap text-gray-500 truncate" data-locked="&mdash;" data-unlocked={t(lang, `${file.key}_modified`)}>&mdash;</span>
-              </li>
-            ))}
+          <ul class="divide-y divide-gray-100 pb-4 text-sm text-gray-700">
+            {finderFiles.map((file) => <li class={`${finderRow} py-2.5`}>
+              <span class="flex min-w-0 items-center gap-2.5">
+                <span class="finder-swap-icon"
+                  ><i class={`fa-solid ${file.folder ? 'fa-folder' : 'fa-file'} finder-when-locked text-gray-400`} aria-hidden="true"></i><i
+                    class={`fa-solid ${file.icon} finder-when-unlocked`}
+                    aria-hidden="true"
+                  ></i></span
+                >
+                <span class="finder-flap finder-flap-name truncate" data-locked={file.name} data-unlocked={t(lang, `${file.key}_name`)}>{file.name}</span>
+              </span>
+              {file.folder ? (
+                <span class="text-right text-gray-500">&mdash;</span>
+              ) : (
+                <span class="finder-flap text-right text-gray-500" data-locked="&mdash;" data-unlocked={t(lang, `${file.key}_size`)}>&mdash;</span>
+              )}
+              <span class="finder-flap truncate text-gray-500" data-locked="&mdash;" data-unlocked={t(lang, `${file.key}_modified`)}>&mdash;</span>
+            </li>)}
           </ul>
         </div>
 
-        <div class="absolute z-20 -bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 w-max max-w-[calc(100vw-2.5rem)] justify-center text-center md:whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-700 shadow-lg ring-1 ring-black/5">
+        <div
+          class="absolute -bottom-4 left-1/2 z-20 inline-flex w-max max-w-[calc(100vw-2.5rem)] -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-center text-xs font-medium text-gray-700 shadow-lg ring-1 ring-black/5 md:whitespace-nowrap"
+        >
           <i class="fa-solid fa-key text-primary" aria-hidden="true"></i> {t(lang, 'for_individuals_hero_pill')}
         </div>
       </div>
     </div>
   </header>
 
-  <section class="container pt-32 md:pt-40 pb-16 md:pb-20 text-center">
-    <h2 class="text-sm font-medium uppercase tracking-widest text-gray-500 mb-10">{t(lang, 'for_individuals_stats_title')}</h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+  <section class="container pt-32 pb-16 text-center md:pt-40 md:pb-20">
+    <h2 class="mb-10 text-sm font-medium tracking-widest text-gray-500 uppercase">{t(lang, 'for_individuals_stats_title')}</h2>
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
       <div>
-        <h2 class="font-bold text-2xl lg:text-3xl leading-relaxed">{t(lang, 'for_individuals_downloads_title')}</h2>
-        <p class="text-sm lg:text-base leading-relaxed text-gray-700 mb-2">{t(lang, 'for_individuals_downloads_description')}</p>
-        <i class="fa-solid fa-download text-primary text-4xl"></i>
+        <h2 class="text-2xl leading-relaxed font-bold lg:text-3xl">{t(lang, 'for_individuals_downloads_title')}</h2>
+        <p class="mb-2 text-sm leading-relaxed text-gray-700 lg:text-base">{t(lang, 'for_individuals_downloads_description')}</p>
+        <i class="fa-solid fa-download text-4xl text-primary"></i>
       </div>
       <div>
-        <h2 class="font-bold text-2xl lg:text-3xl leading-relaxed">{t(lang, 'for_individuals_expertise_title')}</h2>
-        <p class="text-sm lg:text-base leading-relaxed text-gray-700 mb-2">{t(lang, 'for_individuals_expertise_description')}</p>
-        <i class="fa-solid fa-award text-primary text-4xl"></i>
+        <h2 class="text-2xl leading-relaxed font-bold lg:text-3xl">{t(lang, 'for_individuals_expertise_title')}</h2>
+        <p class="mb-2 text-sm leading-relaxed text-gray-700 lg:text-base">{t(lang, 'for_individuals_expertise_description')}</p>
+        <i class="fa-solid fa-award text-4xl text-primary"></i>
       </div>
       <div>
-        <h2 class="font-bold text-2xl lg:text-3xl leading-relaxed">{t(lang, 'for_individuals_open_source_title')}</h2>
-        <p class="text-sm lg:text-base leading-relaxed text-gray-700 mb-2">{t(lang, 'for_individuals_open_source_description')}</p>
-        <i class="fa-solid fa-code text-primary text-4xl"></i>
+        <h2 class="text-2xl leading-relaxed font-bold lg:text-3xl">{t(lang, 'for_individuals_open_source_title')}</h2>
+        <p class="mb-2 text-sm leading-relaxed text-gray-700 lg:text-base">{t(lang, 'for_individuals_open_source_description')}</p>
+        <i class="fa-solid fa-code text-4xl text-primary"></i>
       </div>
       <div>
-        <h2 class="font-bold text-2xl lg:text-3xl leading-relaxed">{t(lang, 'for_individuals_dau_title')}</h2>
-        <p class="text-sm lg:text-base leading-relaxed text-gray-700 mb-2">{t(lang, 'for_individuals_dau_description')}</p>
-        <i class="fa-solid fa-globe text-primary text-4xl"></i>
+        <h2 class="text-2xl leading-relaxed font-bold lg:text-3xl">{t(lang, 'for_individuals_dau_title')}</h2>
+        <p class="mb-2 text-sm leading-relaxed text-gray-700 lg:text-base">{t(lang, 'for_individuals_dau_description')}</p>
+        <i class="fa-solid fa-globe text-4xl text-primary"></i>
       </div>
     </div>
   </section>
 
-  <section id="how-it-works" class="mt-10 md:mt-12 scroll-mt-24">
-    <div class="h-12 md:h-16 bg-linear-to-b from-gray-100 to-white" aria-hidden="true"></div>
+  <section id="how-it-works" class="mt-10 scroll-mt-24 md:mt-12">
+    <div class="h-12 bg-linear-to-b from-gray-100 to-white md:h-16" aria-hidden="true"></div>
     <div class="bg-white">
       <div class="container pb-16 md:pb-20">
-        <div class="flex flex-wrap mb-24">
-          <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-            <img src="/img/for-individuals/screenshot-1.png" class="w-full h-auto" alt={t(lang, 'for_individuals_workflow_step_1_alt')} loading="lazy" decoding="async" />
+        <div class="mb-24 flex flex-wrap">
+          <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
+            <img
+              src="/img/for-individuals/screenshot-1.png"
+              class="h-auto w-full"
+              alt={t(lang, 'for_individuals_workflow_step_1_alt')}
+              loading="lazy"
+              decoding="async"
+            />
           </figure>
           <div class="w-full md:w-1/2 md:pl-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_1_title')}</h2>
@@ -173,9 +217,15 @@ const faq = await Promise.all(
           </div>
         </div>
 
-        <div class="flex flex-wrap mb-24 md:flex-row-reverse">
-          <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pl-6">
-            <img src="/img/for-individuals/screenshot-2.png" class="w-full h-auto" alt={t(lang, 'for_individuals_workflow_step_2_alt')} loading="lazy" decoding="async" />
+        <div class="mb-24 flex flex-wrap md:flex-row-reverse">
+          <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
+            <img
+              src="/img/for-individuals/screenshot-2.png"
+              class="h-auto w-full"
+              alt={t(lang, 'for_individuals_workflow_step_2_alt')}
+              loading="lazy"
+              decoding="async"
+            />
           </figure>
           <div class="w-full md:w-1/2 md:pr-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_2_title')}</h2>
@@ -184,8 +234,14 @@ const faq = await Promise.all(
         </div>
 
         <div class="flex flex-wrap">
-          <figure class="w-full mb-12 md:w-1/2 md:mb-0 md:pr-6">
-            <img src="/img/for-individuals/screenshot-3.png" class="w-full h-auto" alt={t(lang, 'for_individuals_workflow_step_3_alt')} loading="lazy" decoding="async" />
+          <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
+            <img
+              src="/img/for-individuals/screenshot-3.png"
+              class="h-auto w-full"
+              alt={t(lang, 'for_individuals_workflow_step_3_alt')}
+              loading="lazy"
+              decoding="async"
+            />
           </figure>
           <div class="w-full md:w-1/2 md:pl-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_3_title')}</h2>
@@ -194,7 +250,7 @@ const faq = await Promise.all(
         </div>
       </div>
     </div>
-    <div class="h-16 md:h-24 bg-linear-to-t from-gray-100 to-white" aria-hidden="true"></div>
+    <div class="h-16 bg-linear-to-t from-gray-100 to-white md:h-24" aria-hidden="true"></div>
   </section>
 
   <section class="container py-12">
@@ -203,9 +259,9 @@ const faq = await Promise.all(
       <p class="font-p mb-4">{t(lang, 'for_individuals_features_subtitle')}</p>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-lock-alt text-primary"></i> {t(lang, 'for_individuals_features_feature_1_title')}</h3>
         </div>
         <div class="p-4">
@@ -214,7 +270,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-cloud text-primary"></i> {t(lang, 'for_individuals_features_feature_2_title')}</h3>
         </div>
         <div class="p-4">
@@ -223,7 +279,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-phone-laptop text-primary"></i> {t(lang, 'for_individuals_features_feature_3_title')}</h3>
         </div>
         <div class="p-4">
@@ -232,7 +288,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-mouse-pointer text-primary"></i> {t(lang, 'for_individuals_features_feature_4_title')}</h3>
         </div>
         <div class="p-4">
@@ -241,7 +297,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-code text-primary"></i> {t(lang, 'for_individuals_features_feature_5_title')}</h3>
         </div>
         <div class="p-4">
@@ -250,7 +306,7 @@ const faq = await Promise.all(
       </div>
 
       <div class="white-box">
-        <div class="px-4 py-2 border-b border-primary">
+        <div class="border-b border-primary px-4 py-2">
           <h3 class="font-h3"><i class="fa-solid fa-shield-alt text-primary"></i> {t(lang, 'for_individuals_features_feature_6_title')}</h3>
         </div>
         <div class="p-4">
@@ -265,10 +321,10 @@ const faq = await Promise.all(
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq} class="max-w-3xl mx-auto" />
+    <Faq items={faq} class="mx-auto max-w-3xl" />
   </section>
 
-  <section class="container text-center py-12">
+  <section class="container py-12 text-center">
     <h2 id="contact" class="font-h2 mb-4">{t(lang, 'for_individuals_join_community_title')}</h2>
     <p class="font-p mb-4" set:html={t(lang, 'for_individuals_join_community_description')} />
     <a href="https://community.cryptomator.org/" role="button" class="btn btn-outline-primary px-8" data-umami-event="for-individuals-join-community">
@@ -276,7 +332,7 @@ const faq = await Promise.all(
     </a>
   </section>
 
-  <section class="container text-center pt-12 pb-24">
+  <section class="container pt-12 pb-24 text-center">
     <h2 id="newsletter" class="font-h2 mb-4">{t(lang, 'home_newsletter_title')}</h2>
 
     <NewsletterForm
@@ -297,8 +353,24 @@ const faq = await Promise.all(
     />
 
     <div class="flex justify-center gap-2">
-      <a class="text-gray-600 hover:text-primary" href="https://mastodon.online/@cryptomator" aria-label="Cryptomator on Mastodon" target="_blank" rel="noopener" data-umami-event="for-individuals-mastodon"><i class="fa-brands fa-mastodon text-2xl"></i></a>
-      <a class="text-gray-600 hover:text-primary" href="https://www.linkedin.com/company/skymatic/" aria-label="Skymatic on LinkedIn" target="_blank" rel="noopener" data-umami-event="for-individuals-linkedin"><i class="fa-brands fa-linkedin text-2xl"></i></a>
+      <a
+        class="text-gray-600 hover:text-primary"
+        href="https://mastodon.online/@cryptomator"
+        aria-label="Cryptomator on Mastodon"
+        target="_blank"
+        rel="noopener"
+        data-umami-event="for-individuals-mastodon"
+        ><i class="fa-brands fa-mastodon text-2xl"></i></a
+      >
+      <a
+        class="text-gray-600 hover:text-primary"
+        href="https://www.linkedin.com/company/skymatic/"
+        aria-label="Skymatic on LinkedIn"
+        target="_blank"
+        rel="noopener"
+        data-umami-event="for-individuals-linkedin"
+        ><i class="fa-brands fa-linkedin text-2xl"></i></a
+      >
     </div>
   </section>
 

@@ -52,17 +52,30 @@ function subscribe() {
 
 <template>
   <div>
-    <form v-show="!data.success" ref="form" class="max-w-xl mx-auto mb-4" @submit.prevent="subscribe">
+    <form v-show="!data.success" ref="form" class="mx-auto mb-4 max-w-xl" @submit.prevent="subscribe">
       <p class="font-p mb-4" v-html="instruction"></p>
-      <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-        <input v-model="data.email" type="email" :class="inputClass" :placeholder="placeholder" required @blur="markInvalid" />
-        <button :disabled="!captcha?.ready || data.inProgress || !data.acceptTerms || captchaState === 'verifying'" type="submit" :class="buttonClass" class="shrink-0 flex items-center gap-1 btn rounded-l-none px-4" :data-umami-event="umamiEvent">
+      <div class="mb-4 flex items-center justify-center rounded-sm bg-gray-300">
+        <input v-model="data.email" type="email" :class="inputClass" :placeholder="placeholder" :aria-label="placeholder" required @blur="markInvalid" />
+        <button
+          :disabled="!captcha?.ready || data.inProgress || !data.acceptTerms || captchaState === 'verifying'"
+          type="submit"
+          :class="buttonClass"
+          class="btn flex shrink-0 items-center gap-1 rounded-l-none px-4"
+          :data-umami-event="umamiEvent"
+        >
           <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-envelope'" class="fa-solid" aria-hidden="true"></i> {{ subscribeLabel }}
         </button>
-        <Captcha ref="captcha" :challenge-url="`${apiBaseUrl}/connect/newsletter/challenge`" :worker-url="workerUrl" :strings="altchaStrings" @statechange="captchaState = $event" @verified="data.captcha = $event" />
+        <Captcha
+          ref="captcha"
+          :challenge-url="`${apiBaseUrl}/connect/newsletter/challenge`"
+          :worker-url="workerUrl"
+          :strings="altchaStrings"
+          @statechange="captchaState = $event"
+          @verified="data.captcha = $event"
+        />
       </div>
       <p class="font-p"><Checkbox v-model="data.acceptTerms" :label="acceptLabel" /></p>
-      <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+      <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
     </form>
 
     <div v-show="data.success" class="mb-4">

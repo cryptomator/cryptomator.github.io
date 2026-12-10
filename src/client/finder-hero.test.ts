@@ -10,7 +10,11 @@ function render() {
     </div>`;
 }
 
-const reducedMotion = (matches: boolean) => vi.stubGlobal('matchMedia', vi.fn(() => ({ matches })));
+const reducedMotion = (matches: boolean) =>
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn(() => ({ matches })),
+  );
 
 describe('finder hero', () => {
   beforeEach(() => {

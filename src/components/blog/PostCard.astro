@@ -26,16 +26,17 @@ const figureClass = {
 }[variant];
 const logoClass = variant === 'featured' ? 'absolute inset-0 size-full object-contain p-6 md:p-12' : 'absolute inset-0 size-full object-contain p-6';
 ---
+
 <article class={articleClass}>
   <figure class={figureClass}>
     <a href={href}>
-      {image ? <img class="absolute inset-0 size-full object-cover" src={image} alt={title}> : <img class={logoClass} src="/img/logo.svg" alt={title}>}
+      {image ? <img class="absolute inset-0 size-full object-cover" src={image} alt={title} /> : <img class={logoClass} src="/img/logo.svg" alt={title} />}
     </a>
   </figure>
   <div class={variant === 'featured' ? 'p-4 md:p-8' : 'p-4'}>
-    <p class="text-xs md:text-sm leading-relaxed text-gray-600 mb-1">{isoDay(post)}</p>
+    <p class="mb-1 text-xs leading-relaxed text-gray-600 md:text-sm">{isoDay(post)}</p>
     {variant === 'featured' ? (
-      <h2 class="font-headline font-medium text-xl md:text-4xl leading-snug md:leading-tight mb-6">
+      <h2 class="mb-6 font-headline text-xl leading-snug font-medium md:text-4xl md:leading-tight">
         <a class="text-link" href={href}>{title}</a>
       </h2>
     ) : (
@@ -43,6 +44,6 @@ const logoClass = variant === 'featured' ? 'absolute inset-0 size-full object-co
         <a class="text-link" href={href}>{title}</a>
       </h2>
     )}
-    <p class={variant === 'featured' ? 'text-sm md:text-xl leading-relaxed' : 'font-p'} set:html={summary}></p>
+    <p class={variant === 'featured' ? 'text-sm leading-relaxed md:text-xl' : 'font-p'} set:html={summary} />
   </div>
 </article>

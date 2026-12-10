@@ -63,6 +63,8 @@ export async function request<T = unknown>({ method, url, query, json, form, hea
 
 export const get = <T = unknown>(url: string, query?: Params, headers?: Record<string, string>) => request<T>({ method: 'GET', url, query, headers });
 
-export const postJson = <T = unknown>(url: string, json: unknown, response: RequestOptions['response'] = 'none') => request<T>({ method: 'POST', url, json, response });
+export const postJson = <T = unknown>(url: string, json: unknown, response: RequestOptions['response'] = 'none') =>
+  request<T>({ method: 'POST', url, json, response });
 
-export const postForm = <T = unknown>(url: string, form: Params, { headers, response = 'none' }: Pick<RequestOptions, 'headers' | 'response'> = {}) => request<T>({ method: 'POST', url, form, headers, response });
+export const postForm = <T = unknown>(url: string, form: Params, { headers, response = 'none' }: Pick<RequestOptions, 'headers' | 'response'> = {}) =>
+  request<T>({ method: 'POST', url, form, headers, response });

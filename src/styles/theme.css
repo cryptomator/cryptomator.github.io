@@ -119,7 +119,7 @@
   --font-*: initial;
   --font-headline: Quicksand, sans-serif;
   --font-body: Open Sans, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   --text-*: initial;
   --text-xs: 0.75rem;
@@ -146,14 +146,14 @@
   --width-fit: fit-content;
 
   @keyframes hover {
-    0%, 100% {
+    0%,
+    100% {
       transform: rotate(0deg) translateY(0);
     }
     50% {
       transform: rotate(-3deg) translateY(-10px);
     }
   }
-
 }
 
 @utility container {

@@ -13,7 +13,10 @@ const PricePreview = vi.fn(async () => ({
     },
   },
 }));
-vi.mock('./paddle', async (importOriginal) => ({ ...(await importOriginal<typeof import('./paddle')>()), loadPaddleBilling: vi.fn(async () => ({ PricePreview })) }));
+vi.mock('./paddle', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./paddle')>()),
+  loadPaddleBilling: vi.fn(async () => ({ PricePreview })),
+}));
 
 describe('pricing', () => {
   it("fills the Standard price for the chosen hosting and billing from Paddle's smallest-unit amounts", async () => {

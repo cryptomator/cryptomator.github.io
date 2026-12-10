@@ -10,7 +10,9 @@ async function mount(webinar: object) {
   fakeApi({ 'GET /connect/contact/webinar/w1': { body: webinar } });
   const root = document.createElement('div');
   document.body.replaceChildren(root);
-  createApp(Webinar, { apiBaseUrl: 'https://api.test', webinarId: 'w1', lang: 'en', m, successEmoji: '', altchaStrings: {}, workerUrl: '/worker.js' }).mount(root);
+  createApp(Webinar, { apiBaseUrl: 'https://api.test', webinarId: 'w1', lang: 'en', m, successEmoji: '', altchaStrings: {}, workerUrl: '/worker.js' }).mount(
+    root,
+  );
   await settle();
   await nextTick();
   return [...root.querySelectorAll<HTMLElement>(':scope > div > section')];
@@ -28,7 +30,14 @@ describe('Webinar', () => {
   });
 
   it('offers the newsletter for a webinar that is not planned', async () => {
-    const [registration, fallback] = await mount({ name: 'Hub 101', status: 'Held', language: 'en', dateStart: '2020-01-01 10:00:00', speaker: null, metadata: null });
+    const [registration, fallback] = await mount({
+      name: 'Hub 101',
+      status: 'Held',
+      language: 'en',
+      dateStart: '2020-01-01 10:00:00',
+      speaker: null,
+      metadata: null,
+    });
     expect(registration.style.display).toBe('none');
     expect(fallback.style.display).toBe('');
   });

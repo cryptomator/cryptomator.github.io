@@ -46,7 +46,16 @@ async function mount(routes: Parameters<typeof fakeApi>[0], search = '?session=s
   const api = fakeApi(routes);
   const root = document.createElement('div');
   document.body.replaceChildren(root);
-  createApp(HubBilling, { lang: 'en', pageTitle: 'Billing', config, m, altchaStrings: {}, workerUrl: '/worker.js', euCountries: [{ code: 'DE', name: 'Germany' }], contactSalesUrl: '/contact-sales/' }).mount(root);
+  createApp(HubBilling, {
+    lang: 'en',
+    pageTitle: 'Billing',
+    config,
+    m,
+    altchaStrings: {},
+    workerUrl: '/worker.js',
+    euCountries: [{ code: 'DE', name: 'Germany' }],
+    contactSalesUrl: '/contact-sales/',
+  }).mount(root);
   await settle();
   await nextTick();
   return api;
@@ -61,7 +70,9 @@ async function onInvoiceDialog() {
     [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } },
     'GET /billing/hub-terms': { body: { self_service: true, managed: false } },
     'GET /billing/espocrm/checkout/context': { body: context },
-    'GET /billing/espocrm/checkout/price': ({ url }) => ({ body: { total: Number(url.searchParams.get('quantity')) * 10, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 } }),
+    'GET /billing/espocrm/checkout/price': ({ url }) => ({
+      body: { total: Number(url.searchParams.get('quantity')) * 10, currency: 'EUR', product_name: 'Hub', unit_price: 10, list_unit_price: 10 },
+    }),
     [CHECKOUT]: { status: 200 },
   });
   byText('hub_billing_checkout_payment_method_invoice').click();
@@ -92,7 +103,18 @@ describe('HubBilling', () => {
   });
 
   it('renders the loading state on the server, with no other state or form control', async () => {
-    const html = await renderToString(createSSRApp(HubBilling, { lang: 'en', pageTitle: 'Billing', config, m, altchaStrings: {}, workerUrl: '/worker.js', euCountries: [], contactSalesUrl: '/' }));
+    const html = await renderToString(
+      createSSRApp(HubBilling, {
+        lang: 'en',
+        pageTitle: 'Billing',
+        config,
+        m,
+        altchaStrings: {},
+        workerUrl: '/worker.js',
+        euCountries: [],
+        contactSalesUrl: '/',
+      }),
+    );
     expect(html).toContain('hub_billing_loading_description');
     expect(html).not.toContain('hub_billing_missingparams_description');
     expect(html).not.toMatch(/<(input|button|select)\b/);
@@ -190,7 +212,9 @@ describe('HubBilling', () => {
 
     it("restores the subscription's seats when the seat edit is cancelled", async () => {
       const input = await onChangeSeats();
-      [...document.querySelectorAll<HTMLButtonElement>('dialog[aria-labelledby=change-seats-modal-title] button')].find((button) => button.textContent!.trim() === 'modal_cancel')!.click();
+      [...document.querySelectorAll<HTMLButtonElement>('dialog[aria-labelledby=change-seats-modal-title] button')]
+        .find((button) => button.textContent!.trim() === 'modal_cancel')!
+        .click();
       await nextTick();
       expect(input.value).toBe('7');
     });

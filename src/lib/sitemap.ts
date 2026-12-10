@@ -14,7 +14,10 @@ function modifiedAt(entry: Entry): string | undefined {
 }
 
 function newest(pages: Entry[]): string | undefined {
-  return pages.map(modifiedAt).filter((date): date is string => date !== undefined).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  return pages
+    .map(modifiedAt)
+    .filter((date): date is string => date !== undefined)
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
 }
 
 /** Hugo's sitemap `lastmod`: the page's own, else for a list page its newest descendant's, else none. */
@@ -41,10 +44,17 @@ export function languageSitemap(lang: Lang, site: URL): Response {
   const urls = listed.map((entry) => {
     const lastmod = lastmodOf(entry, listed);
     const versions = [entry, ...translationsOf(entry)].sort((a, b) => byLanguage(langOf(a), langOf(b)));
-    const alternates = versions.length > 1 ? versions.map((version) => `<xhtml:link rel="alternate" hreflang="${locales[langOf(version)]}" href="${escapeXml(absoluteUrl(permalink(version), site))}"/>`).join('') : '';
+    const alternates =
+      versions.length > 1
+        ? versions
+            .map((version) => `<xhtml:link rel="alternate" hreflang="${locales[langOf(version)]}" href="${escapeXml(absoluteUrl(permalink(version), site))}"/>`)
+            .join('')
+        : '';
     return `<url><loc>${escapeXml(absoluteUrl(permalink(entry), site))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alternates}</url>`;
   });
-  return response(`${XML_DECLARATION}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`);
+  return response(
+    `${XML_DECLARATION}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}</urlset>`,
+  );
 }
 
 export function sitemapIndex(site: URL): Response {

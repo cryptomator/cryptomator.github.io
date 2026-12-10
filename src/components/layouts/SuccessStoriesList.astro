@@ -11,6 +11,7 @@ const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`success-stories/_index.${lang}`));
 const stories = regularPages('success-stories', lang).filter(isListed).sort(byDefaultOrder);
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
@@ -18,26 +19,24 @@ const stories = regularPages('success-stories', lang).filter(isListed).sort(byDe
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {stories.map((story) => (
-        <article class="white-box">
-          <figure class="border-b border-primary h-48 w-full">
-            <a href={permalink(story)}>
-              {story.data.cardimage ? (
-                <img class="size-full object-cover" src={story.data.cardimage} alt={story.data.title} />
-              ) : (
-                <img class="size-full object-contain p-6" src="/img/logo.svg" alt={story.data.title} />
-              )}
-            </a>
-          </figure>
-          <div class="p-4">
-            <h2 class="font-h2 mb-4">
-              <a class="text-link" href={permalink(story)}>{story.data.cardtitle}</a>
-            </h2>
-            <p class="font-p">{story.data.cardtext}</p>
-          </div>
-        </article>
-      ))}
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {stories.map((story) => <article class="white-box">
+        <figure class="h-48 w-full border-b border-primary">
+          <a href={permalink(story)}>
+            {story.data.cardimage ? (
+              <img class="size-full object-cover" src={story.data.cardimage} alt={story.data.title} />
+            ) : (
+              <img class="size-full object-contain p-6" src="/img/logo.svg" alt={story.data.title} />
+            )}
+          </a>
+        </figure>
+        <div class="p-4">
+          <h2 class="font-h2 mb-4">
+            <a class="text-link" href={permalink(story)}>{story.data.cardtitle}</a>
+          </h2>
+          <p class="font-p">{story.data.cardtext}</p>
+        </div>
+      </article>)}
     </div>
   </div>
 </BaseLayout>

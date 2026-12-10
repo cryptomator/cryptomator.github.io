@@ -30,7 +30,9 @@ export function permalink(entry: Entry): string {
 
 /** Hugo's `.Site.GetPage`: a page or section by its content path, in one language. */
 export function getPage(path: string, lang: Lang): Entry | undefined {
-  const entry = pageIds(path, lang).map((id) => byId.get(id)).find(Boolean);
+  const entry = pageIds(path, lang)
+    .map((id) => byId.get(id))
+    .find(Boolean);
   return entry && isPublished(entry) ? entry : undefined;
 }
 

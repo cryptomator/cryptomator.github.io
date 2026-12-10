@@ -11,6 +11,7 @@ interface Props {
 
 const { lang, pageParams } = Astro.props;
 ---
+
 <div class="text-center">
   <p class="font-p mb-4">{t(lang, 'donate_paypal_instruction')}</p>
   <form class="group" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
@@ -19,12 +20,23 @@ const { lang, pageParams } = Astro.props;
     <input type="hidden" name="amount" value="15" />
     <p class="font-p mb-4">
       <label class="inline-block pl-6 -indent-6 [&_*]:indent-0" for="donate-paypal-accept-privacy">
-        <input class="mr-2 rounded-sm text-primary focus:ring-0 focus:ring-offset-0 focus:border-secondary" type="checkbox" id="donate-paypal-accept-privacy" required /><Fragment set:html={t(lang, 'accept_privacy')} />
+        <input
+          class="mr-2 rounded-sm text-primary focus:border-secondary focus:ring-0 focus:ring-offset-0"
+          type="checkbox"
+          id="donate-paypal-accept-privacy"
+          required
+        /><Fragment set:html={t(lang, 'accept_privacy')} />
       </label>
     </p>
     {/* While consent is missing the button takes no clicks, as a disabled one would, so umami counts only real hand-offs. */}
-    <span class="inline-block w-full md:w-64 group-has-[:invalid]:cursor-not-allowed">
-      <button type="submit" class="btn btn-primary w-full group-has-[:invalid]:pointer-events-none group-has-[:invalid]:border-gray-300 group-has-[:invalid]:bg-gray-300 group-has-[:invalid]:shadow-none group-has-[:invalid]:translate-y-0" data-umami-event="donate-paypal-link"><i class="fa-solid fa-external-link" aria-hidden="true"></i> {t(lang, 'donate_paypal_calltoaction')}</button>
+    <span class="inline-block w-full group-has-[:invalid]:cursor-not-allowed md:w-64">
+      <button
+        type="submit"
+        class="btn btn-primary w-full group-has-[:invalid]:pointer-events-none group-has-[:invalid]:translate-y-0 group-has-[:invalid]:border-gray-300 group-has-[:invalid]:bg-gray-300 group-has-[:invalid]:shadow-none"
+        data-umami-event="donate-paypal-link"
+      >
+        <i class="fa-solid fa-external-link" aria-hidden="true"></i> {t(lang, 'donate_paypal_calltoaction')}
+      </button>
     </span>
   </form>
 </div>

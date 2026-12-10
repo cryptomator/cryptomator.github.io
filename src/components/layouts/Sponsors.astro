@@ -10,6 +10,7 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">

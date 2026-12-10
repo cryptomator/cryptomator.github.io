@@ -19,13 +19,46 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const m = messages(lang, [
-  'accept_hub_newsletter_optional', 'accept_hub_newsletter_privacy', 'hub_newsletter_email_placeholder', 'hub_newsletter_subscribe', 'hub_newsletter_success', 'webinar_accept_privacy', 'webinar_company', 'webinar_date_label',
-  'webinar_details_title', 'webinar_email', 'webinar_first_name', 'webinar_form_subtitle', 'webinar_form_title', 'webinar_language_de', 'webinar_language_en', 'webinar_language_label', 'webinar_last_name',
-  'webinar_none_lead', 'webinar_none_newsletter_instruction', 'webinar_none_title', 'webinar_speaker_label', 'webinar_submit', 'webinar_success_inbox_hint', 'webinar_success_message', 'webinar_success_title', 'webinar_time_label',
+  'accept_hub_newsletter_optional',
+  'accept_hub_newsletter_privacy',
+  'hub_newsletter_email_placeholder',
+  'hub_newsletter_subscribe',
+  'hub_newsletter_success',
+  'webinar_accept_privacy',
+  'webinar_company',
+  'webinar_date_label',
+  'webinar_details_title',
+  'webinar_email',
+  'webinar_first_name',
+  'webinar_form_subtitle',
+  'webinar_form_title',
+  'webinar_language_de',
+  'webinar_language_en',
+  'webinar_language_label',
+  'webinar_last_name',
+  'webinar_none_lead',
+  'webinar_none_newsletter_instruction',
+  'webinar_none_title',
+  'webinar_speaker_label',
+  'webinar_submit',
+  'webinar_success_inbox_hint',
+  'webinar_success_message',
+  'webinar_success_title',
+  'webinar_time_label',
 ]);
 ---
+
 <BaseLayout page={page}>
   <AltchaStylesheet slot="preloads" />
-  <Webinar client:load apiBaseUrl={params.apiBaseUrl} webinarId={params.webinar.webinarId} lang={lang} m={m} successEmoji={emojify(':love_letter:')} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl} />
+  <Webinar
+    client:load
+    apiBaseUrl={params.apiBaseUrl}
+    webinarId={params.webinar.webinarId}
+    lang={lang}
+    m={m}
+    successEmoji={emojify(':love_letter:')}
+    altchaStrings={messages(lang, ALTCHA_KEYS)}
+    workerUrl={workerUrl}
+  />
   <AltchaScripts slot="script" />
 </BaseLayout>

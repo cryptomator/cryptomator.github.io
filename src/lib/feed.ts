@@ -3,12 +3,14 @@ import { rfc822Date } from './dates';
 import { escapeXml } from './escape.mjs';
 import { absoluteUrl, languagePrefix } from './i18n';
 
-
 // Hugo's RSS output makes root-relative `href`, `src` and `srcset` URLs absolute.
 function absolutizeUrls(html: string, site: URL): string {
   return html
     .replace(/\b(href|src)="(\/(?!\/)[^"]*)"/g, (_, attribute, path) => `${attribute}="${absoluteUrl(path, site)}"`)
-    .replace(/\bsrcset="([^"]*)"/g, (_, srcset: string) => `srcset="${srcset.replace(/(^|,\s*)(\/(?!\/)[^\s,]+)/g, (__, separator, path) => `${separator}${absoluteUrl(path, site)}`)}"`);
+    .replace(
+      /\bsrcset="([^"]*)"/g,
+      (_, srcset: string) => `srcset="${srcset.replace(/(^|,\s*)(\/(?!\/)[^\s,]+)/g, (__, separator, path) => `${separator}${absoluteUrl(path, site)}`)}"`,
+    );
 }
 
 // Go's `Mon, 02 Jan 2006 15:04:05 -0700`, in UTC.

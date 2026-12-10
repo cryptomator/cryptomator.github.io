@@ -11,7 +11,8 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 ---
+
 <BaseLayout page={page}>
-  <link slot="preloads" rel="dns-prefetch" href="https://github.com">
+  <link slot="preloads" rel="dns-prefetch" href="https://github.com" />
   <PlatformSection entry={entry} />
 </BaseLayout>

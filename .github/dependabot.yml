@@ -21,6 +21,11 @@ updates:
     # Dependabot does not propose versions pnpm would refuse to install.
     cooldown:
       default-days: 3
+    ignore:
+      # Pinned to a prerelease: 0.8.1 does not sort classes in .astro files
+      # (tailwindlabs/prettier-plugin-tailwindcss#451); unpin once a stable
+      # release ships the fix.
+      - dependency-name: prettier-plugin-tailwindcss
     groups:
       minor-and-patch:
         update-types:
@@ -34,4 +39,4 @@ updates:
     groups:
       github-actions:
         patterns:
-          - "*"
+          - '*'

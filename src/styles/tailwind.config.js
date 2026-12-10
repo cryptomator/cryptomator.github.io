@@ -2,7 +2,7 @@
 module.exports = {
   theme: {
     extend: {
-      typography: (theme) => ({
+      typography: () => ({
         DEFAULT: {
           css: {
             a: {
@@ -54,8 +54,8 @@ module.exports = {
               margin: '0 16px 0 -32px !important',
             },
           },
-        }
+        },
       }),
     },
-  }
-}
+  },
+};

@@ -14,7 +14,15 @@ import { markdownOptions } from './src/lib/markdown/options.mjs';
 // Sources and directives both policies share: the production <meta> (`security.csp`) and the dev/preview header. Kept
 // in one place so a host reaches both. connect-src differs on purpose: production gets the build mode's api and Paddle
 // API origins from BaseLayout, while the dev header allows every cryptomator.org and Paddle host plus the local apis.
-const scriptSources = ['https://umami.skymatic.de/', 'https://community.cryptomator.org/', 'https://js.stripe.com/', 'https://*.js.stripe.com/', 'https://*.paddle.com/', 'https://www.google.com/', 'https://www.gstatic.com/'];
+const scriptSources = [
+  'https://umami.skymatic.de/',
+  'https://community.cryptomator.org/',
+  'https://js.stripe.com/',
+  'https://*.js.stripe.com/',
+  'https://*.paddle.com/',
+  'https://www.google.com/',
+  'https://www.gstatic.com/',
+];
 const styleSources = ["'unsafe-inline'", 'https://*.paddle.com/'];
 const sharedDirectives = /** @type {const} */ ([
   "img-src 'self' data: https://static.cryptomator.org/ https://*.paddle.com/ https://paddle.s3.amazonaws.com/ https://avatars.githubusercontent.com/",
@@ -56,7 +64,12 @@ export default defineConfig({
   security: {
     csp: {
       algorithm: 'SHA-384',
-      directives: ["default-src 'none'", "connect-src 'self' https://umami.skymatic.de/ https://api.stripe.com/", ...sharedDirectives, 'upgrade-insecure-requests'],
+      directives: [
+        "default-src 'none'",
+        "connect-src 'self' https://umami.skymatic.de/ https://api.stripe.com/",
+        ...sharedDirectives,
+        'upgrade-insecure-requests',
+      ],
       scriptDirective: {
         resources: ["'self'", ...scriptSources],
       },
@@ -78,7 +91,11 @@ export default defineConfig({
   ],
   markdown: {
     syntaxHighlight: markdownOptions.syntaxHighlight,
-    processor: unified({ smartypants: markdownOptions.smartypants, remarkPlugins: markdownOptions.remarkPlugins, rehypePlugins: markdownOptions.rehypePlugins }),
+    processor: unified({
+      smartypants: markdownOptions.smartypants,
+      remarkPlugins: markdownOptions.remarkPlugins,
+      rehypePlugins: markdownOptions.rehypePlugins,
+    }),
   },
   vite: {
     plugins: [tailwindcss()],

@@ -6,8 +6,14 @@ import { ALTCHA_KEYS } from './altcha-strings';
 import Captcha from './Captcha.vue';
 
 async function stringsAttribute(lang: 'en' | 'de') {
-  const html = await renderToString(createSSRApp({ render: () => h(Captcha, { challengeUrl: '/challenge', workerUrl: '/worker.js', strings: messages(lang, ALTCHA_KEYS) }) }));
-  const value = /strings="([^"]*)"/.exec(html)![1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const html = await renderToString(
+    createSSRApp({ render: () => h(Captcha, { challengeUrl: '/challenge', workerUrl: '/worker.js', strings: messages(lang, ALTCHA_KEYS) }) }),
+  );
+  const value = /strings="([^"]*)"/
+    .exec(html)![1]
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
   return JSON.parse(value);
 }
 

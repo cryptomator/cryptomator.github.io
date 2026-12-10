@@ -1,6 +1,6 @@
 ---
 import { byDefaultOrder, dirOf, getPage, isListed, permalink, regularPages, type Entry } from '@/lib/content';
-import { sharedData } from '@/lib/data';
+import { sharedData, type Data } from '@/lib/data';
 import { labels, languagePrefix, paginatedPath, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { isHubNav, type Page } from '@/lib/page';
@@ -25,7 +25,7 @@ const prefix = languagePrefix(lang);
 const webinarPath = `${prefix}/webinar/`;
 const umamiName = (path: string) => path.replace(/^.*\/([^/]+)\/?$/, '$1');
 
-const navItems = (sharedData('nav') as any[]).map((item) => {
+const navItems = (sharedData('nav') as Data[]).map((item) => {
   if (item.DropdownFromSection) {
     const section = getPage(item.Path, lang);
     const children = section
@@ -37,7 +37,14 @@ const navItems = (sharedData('nav') as any[]).map((item) => {
     return { kind: 'section', section, children };
   }
   if (item.Dropdown) {
-    return { kind: 'dropdown', title: item.Title, items: item.Dropdown.map((dropdownItem: Record<string, unknown>) => ({ ...dropdownItem, target: dropdownItem.Path ? getPage(dropdownItem.Path as string, lang) : undefined })) };
+    return {
+      kind: 'dropdown',
+      title: item.Title,
+      items: item.Dropdown.map((dropdownItem: Record<string, unknown>) => ({
+        ...dropdownItem,
+        target: dropdownItem.Path ? getPage(dropdownItem.Path as string, lang) : undefined,
+      })),
+    };
   }
   return { kind: 'page', target: item.Path ? getPage(item.Path, lang) : undefined };
 });
@@ -47,109 +54,119 @@ const navLinkClass = 'flex items-center px-4 py-2 text-gray-800 hover:bg-seconda
 const mobileLinkClass = 'flex items-center py-2 mx-2 hover:text-secondary hover:no-underline';
 const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary-l2 text-dark ml-2';
 ---
-<nav class={`w-full max-h-screen ${textColor} fixed ${backgroundColor} shadow-sm z-50`}>
+
+<nav class={`max-h-screen w-full ${textColor} fixed ${backgroundColor} z-50 shadow-sm`}>
   {banners.sale ? (
-    <div class="nav-promo-strip w-full bg-primary text-center text-sm text-white p-0.5">
-      <p set:html={emojify(t(lang, 'nav_promotion'))}></p>
+    <div class="nav-promo-strip w-full bg-primary p-0.5 text-center text-sm text-white">
+      <p set:html={emojify(t(lang, 'nav_promotion'))} />
     </div>
-  ) : banners.webinar && (
-    <div class="nav-promo-strip w-full bg-primary text-center text-sm text-white p-0.5" data-webinar-strip>
+  ) : (
+    banners.webinar && <div class="nav-promo-strip w-full bg-primary p-0.5 text-center text-sm text-white" data-webinar-strip>
       <p>
-        <span data-webinar-state="loading" set:html={t(lang, 'webinar_banner')}></span>
+        <span data-webinar-state="loading" set:html={t(lang, 'webinar_banner')} />
         <span data-webinar-state="upcoming" hidden>
           <span data-webinar-label></span>
           <span aria-hidden="true"> – </span>
-          <a class="whitespace-nowrap font-bold" href={webinarPath}>{t(lang, 'webinar_banner_cta')}<i class="fa-regular fa-arrow-right ml-1" aria-hidden="true"></i></a>
+          <a class="font-bold whitespace-nowrap" href={webinarPath}
+            >{t(lang, 'webinar_banner_cta')}<i class="fa-regular fa-arrow-right ml-1" aria-hidden="true"></i></a
+          >
         </span>
         <span data-webinar-state="live" hidden>
-          <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse align-middle" aria-hidden="true"></span>
+          <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-red-500 align-middle" aria-hidden="true"></span>
           <span class="ml-1" data-webinar-label></span>
           <span aria-hidden="true"> – </span>
-          <a class="whitespace-nowrap font-bold" href={webinarPath}>{t(lang, 'webinar_banner_cta_live')}<i class="fa-regular fa-arrow-right ml-1" aria-hidden="true"></i></a>
+          <a class="font-bold whitespace-nowrap" href={webinarPath}
+            >{t(lang, 'webinar_banner_cta_live')}<i class="fa-regular fa-arrow-right ml-1" aria-hidden="true"></i></a
+          >
         </span>
       </p>
     </div>
   )}
-  <div class="flex justify-between items-stretch w-full lg:px-8">
+  <div class="flex w-full items-stretch justify-between lg:px-8">
     {/* Regular Navigation */}
     <div class="flex items-stretch">
       {/* Toggle Button for Smartphone Navigation */}
-      <button type="button" class={`group self-center lg:hidden border ${borderColor} rounded-sm px-2 py-1 mx-2`} aria-label="Toggle Navigation" aria-controls="mobile-nav" aria-expanded="false" data-nav-toggle>
+      <button
+        type="button"
+        class={`group self-center border lg:hidden ${borderColor} mx-2 rounded-sm px-2 py-1`}
+        aria-label="Toggle Navigation"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-nav-toggle
+      >
         <i class="fa-solid fa-times hidden group-aria-expanded:inline-block"></i>
         <i class="fa-solid fa-bars group-aria-expanded:hidden"></i>
       </button>
 
-      <a class="flex items-center hover:no-underline p-2 lg:mr-2" href={`${prefix}/`}>
-        {hubNav ? <img src="/img/zero-knowledge-bot.svg" class="h-8 aspect-988/877" alt="" /> : <img src="/img/logo.svg" class="h-8 aspect-1110/942" alt="" />}
-        <span class={`${wordmarkOnMobile ? '' : 'sr-only md:not-sr-only md:ml-2 '}font-headline font-bold${hubNav && !darkNav ? ' text-hub' : ''} ml-2 pb-px`}>CRYPTOMATOR{hubNav && ' HUB'}</span>
+      <a class="flex items-center p-2 hover:no-underline lg:mr-2" href={`${prefix}/`}>
+        {hubNav ? <img src="/img/zero-knowledge-bot.svg" class="aspect-988/877 h-8" alt="" /> : <img src="/img/logo.svg" class="aspect-1110/942 h-8" alt="" />}
+        <span class={`${wordmarkOnMobile ? '' : 'sr-only md:not-sr-only md:ml-2 '}font-headline font-bold${hubNav && !darkNav ? ' text-hub' : ''} ml-2 pb-px`}
+          >CRYPTOMATOR{hubNav && ' HUB'}</span
+        >
       </a>
 
-      <ul class="hidden lg:flex items-stretch list-none m-0">
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
         {navItems.map((item) => {
           if (item.kind === 'section') {
-            return item.section && (
-              <li class="flex items-center mx-2 border-b-2 border-transparent" data-dropdown>
-                <button class="whitespace-nowrap p-2" aria-expanded="false" data-dropdown-toggle>
+            return (
+              item.section && <li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+                <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
                   <span>{item.section.data.title}</span>
                   <i class="fa-solid fa-chevron-down text-xs"></i>
                 </button>
                 <div class="absolute">
-                  <ul class="absolute mt-6 py-2 whitespace-nowrap bg-white rounded-sm shadow-md z-50" hidden data-dropdown-menu>
-                    {item.children.map((child) => (
-                      <li>
-                        <a href={permalink(child)} class={navLinkClass} data-umami-event={`nav-${umamiName(permalink(child))}`}>
-                          <span>{child.data.cardtitle || child.data.title}</span>
-                        </a>
-                      </li>
-                    ))}
+                  <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                    {item.children.map((child) => <li>
+                      <a href={permalink(child)} class={navLinkClass} data-umami-event={`nav-${umamiName(permalink(child))}`}>
+                        <span>{child.data.cardtitle || child.data.title}</span>
+                      </a>
+                    </li>)}
                   </ul>
                 </div>
               </li>
             );
           }
           if (item.kind === 'dropdown') {
-            return (
-              <li class="flex items-center mx-2 border-b-2 border-transparent" data-dropdown>
-                <button class="whitespace-nowrap p-2" aria-expanded="false" data-dropdown-toggle>
-                  <span>{t(lang, item.title)}</span>
-                  <i class="fa-solid fa-chevron-down text-xs"></i>
-                </button>
-                <div class="absolute">
-                  <ul class="absolute mt-6 py-2 whitespace-nowrap bg-white rounded-sm shadow-md z-50" hidden data-dropdown-menu>
-                    {item.items.map((dropdownItem: Record<string, any>) => {
-                      if (dropdownItem.Path) {
-                        return dropdownItem.target && (
-                          <li>
-                            <a href={permalink(dropdownItem.target)} class={navLinkClass} data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}>
-                              <span>{dropdownItem.target.data.title}</span>
-                              {dropdownItem.Badge && <span class={badgeClass}>{t(lang, dropdownItem.Badge)}</span>}
-                            </a>
-                          </li>
-                        );
-                      }
-                      if (dropdownItem.URL) {
-                        return (
-                          <li>
-                            <a href={dropdownItem.URL} target="_blank" rel="noopener" class={navLinkClass} data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
-                              <span>{t(lang, dropdownItem.Title)}</span>
-                              <i class="fa-solid fa-external-link ml-2"></i>
-                            </a>
-                          </li>
-                        );
-                      }
-                      return dropdownItem.Separator && (
-                        <li>
-                          <hr class="border-gray-200 my-2" />
+            return <li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+              <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+                <span>{t(lang, item.title)}</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute">
+                <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                  {item.items.map((dropdownItem: Record<string, Data>) => {
+                    if (dropdownItem.Path) {
+                      return (
+                        dropdownItem.target && <li>
+                          <a href={permalink(dropdownItem.target)} class={navLinkClass} data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}>
+                            <span>{dropdownItem.target.data.title}</span>
+                            {dropdownItem.Badge && <span class={badgeClass}>{t(lang, dropdownItem.Badge)}</span>}
+                          </a>
                         </li>
                       );
-                    })}
-                  </ul>
-                </div>
-              </li>
-            );
+                    }
+                    if (dropdownItem.URL) {
+                      return <li>
+                        <a href={dropdownItem.URL} target="_blank" rel="noopener" class={navLinkClass} data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
+                          <span>{t(lang, dropdownItem.Title)}</span>
+                          <i class="fa-solid fa-external-link ml-2"></i>
+                        </a>
+                      </li>;
+                    }
+                    return (
+                      dropdownItem.Separator && <li>
+                        <hr class="my-2 border-gray-200" />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </li>;
           }
-          return item.target && (
-            <li class={`flex items-center mx-2 border-b-2 ${page.path.startsWith(permalink(item.target)) ? borderColor : 'border-transparent'} ${hoverBorderColor}`}>
+          return (
+            item.target && <li
+              class={`mx-2 flex items-center border-b-2 ${page.path.startsWith(permalink(item.target)) ? borderColor : 'border-transparent'} ${hoverBorderColor}`}
+            >
               <a class="p-2 hover:no-underline" href={permalink(item.target)} data-umami-event={`nav-${umamiName(permalink(item.target))}`}>
                 {item.target.data.title}
               </a>
@@ -160,37 +177,40 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
     </div>
 
     <div class="flex items-stretch">
-      <ul class="hidden lg:flex items-stretch list-none m-0">
-        <li class="flex items-center mx-2">
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
+        <li class="mx-2 flex items-center">
           <a class="flex items-center hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="nav-github">
-            <i class="fa-brands fa-github text-2xl mr-1" aria-label="GitHub"></i>
+            <i class="fa-brands fa-github mr-1 text-2xl" aria-label="GitHub"></i>
             <span data-global="githubStargazers"></span>
           </a>
         </li>
       </ul>
 
-      {!productPage && (
-        <ul class="flex items-stretch list-none m-0">
-          <li class="flex items-center mx-2">
-            <a href={`${prefix}/#get-started`} role="button" class="self-center btn btn-primary py-1" data-umami-event="nav-cta">{t(lang, 'nav_cta')}</a>
-          </li>
-        </ul>
-      )}
+      {!productPage && <ul class="m-0 flex list-none items-stretch">
+        <li class="mx-2 flex items-center">
+          <a href={`${prefix}/#get-started`} role="button" class="btn btn-primary self-center py-1" data-umami-event="nav-cta">{t(lang, 'nav_cta')}</a>
+        </li>
+      </ul>}
 
-      <ul class="hidden lg:flex items-stretch list-none m-0">
-        <li class={`flex items-center m-3 border-l ${borderColor}`}></li>
-        <li class="flex items-center mx-2" data-dropdown>
-          <button class="whitespace-nowrap p-2" aria-expanded="false" data-dropdown-toggle>
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
+        <li class={`m-3 flex items-center border-l ${borderColor}`}></li>
+        <li class="mx-2 flex items-center" data-dropdown>
+          <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
             <span>{lang.toUpperCase()}</span>
             <i class="fa-solid fa-chevron-down text-xs"></i>
           </button>
           <div class="relative">
-            <ul class="absolute right-0 mt-6 py-2 w-48 bg-white rounded-sm shadow-md z-50" hidden data-dropdown-menu>
-              {translations.map((translation) => (
-                <li>
-                  <a href={translation.url} lang={translation.lang} data-keep-search class="block px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event={`nav-lang-${translation.lang}`}>{labels[translation.lang]}</a>
-                </li>
-              ))}
+            <ul class="absolute right-0 z-50 mt-6 w-48 rounded-sm bg-white py-2 shadow-md" hidden data-dropdown-menu>
+              {translations.map((translation) => <li>
+                <a
+                  href={translation.url}
+                  lang={translation.lang}
+                  data-keep-search
+                  class="block px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline"
+                  data-umami-event={`nav-lang-${translation.lang}`}
+                  >{labels[translation.lang]}</a
+                >
+              </li>)}
             </ul>
           </div>
         </li>
@@ -202,71 +222,82 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
   <div id="mobile-nav" hidden class={`lg:hidden ${banners.sale || banners.webinar ? 'max-h-[calc(100vh-72px)]' : 'max-h-[calc(100vh-48px)]'} overflow-y-auto`}>
     {navItems.map((item) => {
       if (item.kind === 'section') {
-        return item.section && (
-          <Fragment>
-            <div class="uppercase tracking-wide text-gray-500 text-xs font-bold p-2">
+        return (
+          item.section && <Fragment>
+            <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
               {item.section.data.title}
             </div>
-            {item.children.map((child) => (
-              <a class={mobileLinkClass} href={permalink(child)} data-umami-event={`nav-${umamiName(permalink(child))}`}>
-                <span>{child.data.cardtitle || child.data.title}</span>
-              </a>
-            ))}
-            <hr class="border-primary my-2" />
+            {item.children.map((child) => <a class={mobileLinkClass} href={permalink(child)} data-umami-event={`nav-${umamiName(permalink(child))}`}>
+              <span>{child.data.cardtitle || child.data.title}</span>
+            </a>)}
+            <hr class="my-2 border-primary" />
           </Fragment>
         );
       }
       if (item.kind === 'dropdown') {
-        return (
-          <Fragment>
-            <div class="uppercase tracking-wide text-gray-500 text-xs font-bold p-2">
-              {t(lang, item.title)}
-            </div>
-            {item.items.map((dropdownItem: Record<string, any>) => {
-              if (dropdownItem.Path) {
-                return dropdownItem.target && (
-                  <a class={mobileLinkClass} href={permalink(dropdownItem.target)} data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}>
-                    <span>{dropdownItem.target.data.title}</span>
-                    {dropdownItem.Badge && <span class={badgeClass}>{t(lang, dropdownItem.Badge)}</span>}
-                  </a>
-                );
-              }
-              if (dropdownItem.URL) {
-                return (
-                  <a class={mobileLinkClass} href={dropdownItem.URL} target="_blank" rel="noopener" data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
-                    <span>{t(lang, dropdownItem.Title)}</span>
-                    <i class="fa-solid fa-external-link ml-2"></i>
-                  </a>
-                );
-              }
-              return dropdownItem.Separator && <hr class="border-primary my-2" />;
-            })}
-            <hr class="border-primary my-2" />
-          </Fragment>
-        );
+        return <Fragment>
+          <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
+            {t(lang, item.title)}
+          </div>
+          {item.items.map((dropdownItem: Record<string, Data>) => {
+            if (dropdownItem.Path) {
+              return (
+                dropdownItem.target && <a
+                  class={mobileLinkClass}
+                  href={permalink(dropdownItem.target)}
+                  data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}
+                >
+                  <span>{dropdownItem.target.data.title}</span>
+                  {dropdownItem.Badge && <span class={badgeClass}>{t(lang, dropdownItem.Badge)}</span>}
+                </a>
+              );
+            }
+            if (dropdownItem.URL) {
+              return <a class={mobileLinkClass} href={dropdownItem.URL} target="_blank" rel="noopener" data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
+                <span>{t(lang, dropdownItem.Title)}</span>
+                <i class="fa-solid fa-external-link ml-2"></i>
+              </a>;
+            }
+            return dropdownItem.Separator && <hr class="my-2 border-primary" />;
+          })}
+          <hr class="my-2 border-primary" />
+        </Fragment>;
       }
-      return item.target && (
-        <Fragment>
-          <a class="block py-2 mx-2 hover:text-secondary hover:no-underline" href={permalink(item.target)} data-umami-event={`nav-${umamiName(permalink(item.target))}`}>
+      return (
+        item.target && <Fragment>
+          <a
+            class="mx-2 block py-2 hover:text-secondary hover:no-underline"
+            href={permalink(item.target)}
+            data-umami-event={`nav-${umamiName(permalink(item.target))}`}
+          >
             {item.target.data.title}
           </a>
-          <hr class="border-primary my-2" />
+          <hr class="my-2 border-primary" />
         </Fragment>
       );
     })}
 
-    <div class="uppercase tracking-wide text-gray-500 text-xs font-bold p-2">
-      <i class="fa-solid fa-globe"></i> {lang.toUpperCase()}
-    </div>
+    <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase"><i class="fa-solid fa-globe"></i> {lang.toUpperCase()}</div>
     <div class="mt-1">
-      {translations.map((translation) => (
-        <a href={translation.url} lang={translation.lang} data-keep-search class="block px-2 py-1 hover:text-secondary hover:no-underline" data-umami-event={`nav-lang-${translation.lang}`}>{labels[translation.lang]}</a>
-      ))}
+      {translations.map((translation) => <a
+        href={translation.url}
+        lang={translation.lang}
+        data-keep-search
+        class="block px-2 py-1 hover:text-secondary hover:no-underline"
+        data-umami-event={`nav-lang-${translation.lang}`}
+        >{labels[translation.lang]}</a
+      >)}
     </div>
 
-    <hr class="border-primary my-2" />
+    <hr class="my-2 border-primary" />
 
-    <a class="block p-2 hover:text-secondary hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="nav-github">
+    <a
+      class="block p-2 hover:text-secondary hover:no-underline"
+      href="https://github.com/cryptomator"
+      target="_blank"
+      rel="noopener"
+      data-umami-event="nav-github"
+    >
       <i class="fa-brands fa-github"></i>
       <span>{t(lang, 'nav_github')}</span>
     </a>

@@ -35,7 +35,8 @@ const audience = ref<'business' | 'consumer'>('business');
 const planPrice = computed(() => (data.billingInterval === 'monthly' ? data.monthlyPlanPrice : data.yearlyPlanPrice));
 const invoicePreview = computed(() => data.changeSeatsModal.invoicePreview);
 
-const money = (amount: number | string | null | undefined, currency: string | undefined) => (currency ? Number(amount).toLocaleString(props.lang, { style: 'currency', currency }) : '');
+const money = (amount: number | string | null | undefined, currency: string | undefined) =>
+  currency ? Number(amount).toLocaleString(props.lang, { style: 'currency', currency }) : '';
 const day = (iso: string) => new Date(iso).toLocaleDateString(props.lang);
 
 function onSubmit() {
@@ -129,24 +130,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
 
 <template>
   <form ref="form" @submit.prevent="onSubmit">
-    <div v-if="data.state === 'MISSING_PARAMS'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-if="data.state === 'MISSING_PARAMS'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-info-circle"></i>
         {{ m.hub_billing_missingparams_description }}
       </p>
     </div>
 
-    <div v-else-if="data.state === 'LOADING'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'LOADING'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-spinner fa-spin"></i>
         {{ m.hub_billing_loading_description }}
       </p>
     </div>
 
-    <div v-else-if="data.state === 'CREATE_SESSION'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'CREATE_SESSION'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <div v-if="!data.lookupDone">
         <p class="font-p mb-4">
           <i class="fa-solid fa-spinner fa-spin"></i>
@@ -155,9 +156,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <!-- The challenge solves itself on load, so the widget stays hidden behind the spinner above. It shows only on
              error, so the customer sees altcha's own message. -->
         <div v-show="captchaState === 'error'">
-          <Captcha :challenge-url="`${config.apiBaseUrl}/billing/customers/challenge`" :worker-url="workerUrl" :strings="altchaStrings" auto="onload" @statechange="captchaState = $event" @verified="onLookupCaptchaVerified" />
+          <Captcha
+            :challenge-url="`${config.apiBaseUrl}/billing/customers/challenge`"
+            :worker-url="workerUrl"
+            :strings="altchaStrings"
+            auto="onload"
+            @statechange="captchaState = $event"
+            @verified="onLookupCaptchaVerified"
+          />
         </div>
-        <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+        <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
       </div>
       <div v-else>
         <div v-if="!data.needsEmail">
@@ -176,42 +184,60 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
             <i class="fa-solid fa-envelope"></i>
             {{ m.hub_billing_createsession_email_description }}
           </p>
-          <div class="flex justify-center items-center rounded-sm bg-gray-300 mb-4">
-            <input v-model="data.email" required type="email" class="grow rounded-l border-gray-300 focus:ring-0 focus:border-secondary" :placeholder="m.hub_billing_createsession_email_placeholder" />
-            <button :disabled="!sessionCaptcha?.ready || data.inProgress || captchaState === 'verifying'" type="submit" class="shrink-0 flex items-center gap-1 btn btn-hub rounded-l-none px-4">
+          <div class="mb-4 flex items-center justify-center rounded-sm bg-gray-300">
+            <input
+              v-model="data.email"
+              required
+              type="email"
+              class="grow rounded-l border-gray-300 focus:border-secondary focus:ring-0"
+              :placeholder="m.hub_billing_createsession_email_placeholder"
+              :aria-label="m.hub_billing_createsession_email_placeholder"
+            />
+            <button
+              :disabled="!sessionCaptcha?.ready || data.inProgress || captchaState === 'verifying'"
+              type="submit"
+              class="btn btn-hub flex shrink-0 items-center gap-1 rounded-l-none px-4"
+            >
               <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-paper-plane'" class="fa-solid" aria-hidden="true"></i>
               {{ m.hub_billing_createsession_submit }}
             </button>
           </div>
         </div>
-        <Captcha ref="sessionCaptcha" :challenge-url="`${config.apiBaseUrl}/billing/session/challenge`" :worker-url="workerUrl" :strings="altchaStrings" @statechange="captchaState = $event" @verified="data.captcha = $event" />
-        <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+        <Captcha
+          ref="sessionCaptcha"
+          :challenge-url="`${config.apiBaseUrl}/billing/session/challenge`"
+          :worker-url="workerUrl"
+          :strings="altchaStrings"
+          @statechange="captchaState = $event"
+          @verified="data.captcha = $event"
+        />
+        <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
       </div>
     </div>
 
-    <div v-else-if="data.state === 'CREATE_SESSION_SUCCESS'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'CREATE_SESSION_SUCCESS'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-envelope"></i>
         {{ m.hub_billing_createsession_success_description }}
       </p>
     </div>
 
-    <div v-else-if="data.state === 'LINK_EXPIRED'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'LINK_EXPIRED'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-link-slash"></i>
         {{ m.hub_billing_linkexpired_description }}
       </p>
     </div>
 
-    <div v-else-if="data.state === 'LOAD_FAILED'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'LOAD_FAILED'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
         {{ m.hub_billing_loadfailed_description }}
       </p>
-      <p class="text-sm text-red-600 mb-4">{{ data.errorMessage }}</p>
+      <p class="mb-4 text-sm text-red-600">{{ data.errorMessage }}</p>
       <a :href="contactSalesUrl" role="button" class="btn btn-outline-hub px-8"><i class="fa-solid fa-envelope"></i> {{ m.hub_contact_us_button }}</a>
     </div>
 
@@ -219,33 +245,38 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
       <header class="mb-6">
         <h1 class="font-h1">{{ pageTitle }}</h1>
       </header>
-      <dl class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <dl class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div class="white-box p-4">
           <dt class="label-uppercase mb-2">{{ m.hub_billing_manage_status_title }}</dt>
           <dd>
-            <p v-if="data.details.status === 'ACTIVE'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+            <p v-if="data.details.status === 'ACTIVE'" class="text-2xl font-bold md:text-3xl lg:text-4xl">
               {{ m.hub_billing_manage_status_active }}
               <i class="fa-solid fa-check text-primary"></i>
             </p>
-            <p v-if="data.details.status === 'TRIAL'" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+            <p v-if="data.details.status === 'TRIAL'" class="text-2xl font-bold md:text-3xl lg:text-4xl">
               {{ m.hub_billing_manage_status_trialing }}
               <i class="fa-solid fa-check text-primary"></i>
             </p>
-            <p v-if="data.details.status === 'PAUSED' && !data.details.pauseScheduled" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+            <p v-if="data.details.status === 'PAUSED' && !data.details.pauseScheduled" class="text-2xl font-bold md:text-3xl lg:text-4xl">
               {{ m.hub_billing_manage_status_paused }}
               <i class="fa-solid fa-pause text-yellow-500"></i>
             </p>
-            <p v-if="data.details.pauseScheduled" class="font-bold text-2xl md:text-3xl lg:text-4xl">
+            <p v-if="data.details.pauseScheduled" class="text-2xl font-bold md:text-3xl lg:text-4xl">
               {{ m.hub_billing_manage_status_pause_scheduled }}
               <i class="fa-solid fa-pause text-yellow-500"></i>
             </p>
-            <p v-if="data.details.status === 'CANCELLED'" class="text-red-600 font-bold text-2xl md:text-3xl lg:text-4xl">
+            <p v-if="data.details.status === 'CANCELLED'" class="text-2xl font-bold text-red-600 md:text-3xl lg:text-4xl">
               {{ m.hub_billing_manage_status_deleted }}
               <i class="fa-solid fa-times text-red-600"></i>
             </p>
-            <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_manage_status_quantity_description }}: {{ data.details.seats }}</p>
+            <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_status_quantity_description }}: {{ data.details.seats }}</p>
             <p v-if="data.terms?.self_service !== false" class="mt-2">
-              <button type="button" :disabled="data.details.status === 'CANCELLED' || data.inProgress" class="text-xs text-btn text-hub" @click="hub.openChangeSeatsModal()">
+              <button
+                type="button"
+                :disabled="data.details.status === 'CANCELLED' || data.inProgress"
+                class="text-btn text-xs text-hub"
+                @click="hub.openChangeSeatsModal()"
+              >
                 <i class="fa-solid fa-arrows-v"></i>
                 {{ m.hub_billing_manage_status_quantity_action }}
               </button>
@@ -260,25 +291,40 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
           <dt class="label-uppercase mb-2">{{ m.hub_billing_manage_next_payment_title }}</dt>
           <dd>
             <div v-if="data.details.current_period_end">
-              <p class="font-bold text-2xl md:text-3xl lg:text-4xl">{{ day(data.details.current_period_end) }}</p>
-              <p v-if="!data.details.pauseScheduled" class="text-xs text-gray-600 mt-1">{{ m.hub_billing_manage_next_payment_date_description }}</p>
-              <p v-else class="text-xs text-gray-600 mt-1">{{ m.hub_billing_manage_next_payment_pause_date_description }}</p>
+              <p class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ day(data.details.current_period_end) }}</p>
+              <p v-if="!data.details.pauseScheduled" class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_date_description }}</p>
+              <p v-else class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_pause_date_description }}</p>
             </div>
             <div v-else>
-              <p class="font-bold text-2xl md:text-3xl lg:text-4xl">–</p>
-              <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_manage_next_payment_date_description }}</p>
+              <p class="text-2xl font-bold md:text-3xl lg:text-4xl">–</p>
+              <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_date_description }}</p>
             </div>
             <p v-if="data.details.processor !== 'ESPOCRM'" class="mt-2">
-              <button v-if="data.details.status === 'ACTIVE' || data.details.status === 'TRIAL'" type="button" :disabled="data.inProgress" class="text-xs text-btn text-hub" @click="hub.pause()">
+              <button
+                v-if="data.details.status === 'ACTIVE' || data.details.status === 'TRIAL'"
+                type="button"
+                :disabled="data.inProgress"
+                class="text-btn text-xs text-hub"
+                @click="hub.pause()"
+              >
                 <i class="fa-solid fa-pause"></i>
                 {{ m.hub_billing_manage_next_payment_pause_action }}
               </button>
-              <button v-if="data.details.status === 'PAUSED' && (data.details.processor === 'PADDLE_CLASSIC' || data.details.pauseScheduled)" type="button" :disabled="data.inProgress" class="text-xs text-btn text-hub" @click="data.restartModal.open = true">
+              <button
+                v-if="data.details.status === 'PAUSED' && (data.details.processor === 'PADDLE_CLASSIC' || data.details.pauseScheduled)"
+                type="button"
+                :disabled="data.inProgress"
+                class="text-btn text-xs text-hub"
+                @click="data.restartModal.open = true"
+              >
                 <i class="fa-solid fa-play"></i>
                 {{ m.hub_billing_manage_next_payment_restart_action }}
               </button>
             </p>
-            <p v-if="data.details.processor === 'PADDLE' && data.details.status === 'PAUSED' && !data.details.pauseScheduled" class="mt-2 text-xs text-gray-600">
+            <p
+              v-if="data.details.processor === 'PADDLE' && data.details.status === 'PAUSED' && !data.details.pauseScheduled"
+              class="mt-2 text-xs text-gray-600"
+            >
               {{ m.hub_billing_manage_next_payment_paused_description }}
               <a href="mailto:hub@cryptomator.org" class="text-link-hub"><i class="fa-solid fa-envelope"></i> {{ m.hub_contact_us_button }}</a>
             </p>
@@ -287,10 +333,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <div class="white-box p-4">
           <dt class="label-uppercase mb-2">{{ m.hub_billing_manage_payment_info_title }}</dt>
           <dd>
-            <p v-if="data.details.processor !== 'ESPOCRM'" class="font-bold text-2xl md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_card }}</p>
-            <p v-else class="font-bold text-2xl md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_invoice }}</p>
+            <p v-if="data.details.processor !== 'ESPOCRM'" class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_card }}</p>
+            <p v-else class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_invoice }}</p>
             <p v-if="data.details.processor !== 'ESPOCRM'" class="mt-2">
-              <button type="button" :disabled="data.inProgress || data.details.status === 'CANCELLED'" class="text-xs text-btn text-hub" @click="hub.updatePaymentMethod(lang)">
+              <button
+                type="button"
+                :disabled="data.inProgress || data.details.status === 'CANCELLED'"
+                class="text-btn text-xs text-hub"
+                @click="hub.updatePaymentMethod(lang)"
+              >
                 <i class="fa-solid fa-external-link"></i>
                 {{ m.hub_billing_manage_payment_info_update_action }}
               </button>
@@ -298,12 +349,27 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
           </dd>
         </div>
       </dl>
-      <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mb-4">{{ data.errorMessage }}</p>
-      <HubLicenseBlock v-if="data.session" :token="data.token" :return-url="data.returnUrl" :needs-token-refresh="data.needsTokenRefresh" :in-progress="data.inProgress" :m="m" @retry="retryLicense" @transfer="hub.transferTokenToHub()" />
+      <p :class="{ hidden: !data.errorMessage }" class="mb-4 text-sm text-red-600">{{ data.errorMessage }}</p>
+      <HubLicenseBlock
+        v-if="data.session"
+        :token="data.token"
+        :return-url="data.returnUrl"
+        :needs-token-refresh="data.needsTokenRefresh"
+        :in-progress="data.inProgress"
+        :m="m"
+        @retry="retryLicense"
+        @transfer="hub.transferTokenToHub()"
+      />
 
-      <dialog ref="restartDialog" class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75" aria-labelledby="restart-modal-title" @cancel="holdDialogWhileInProgress" @close="data.restartModal.open = false">
-        <div class="flex items-end md:items-center justify-center min-h-full p-4 text-center md:p-0">
-          <div class="relative white-box text-left overflow-hidden md:my-8 md:max-w-lg md:w-full">
+      <dialog
+        ref="restartDialog"
+        class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75"
+        aria-labelledby="restart-modal-title"
+        @cancel="holdDialogWhileInProgress"
+        @close="data.restartModal.open = false"
+      >
+        <div class="flex min-h-full items-end justify-center p-4 text-center md:items-center md:p-0">
+          <div class="white-box relative overflow-hidden text-left md:my-8 md:w-full md:max-w-lg">
             <div class="p-4">
               <div class="md:flex md:items-start">
                 <div class="shrink-0 text-center">
@@ -313,7 +379,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                   </div>
                 </div>
                 <div class="mt-3 text-center md:mt-0 md:ml-4 md:text-left">
-                  <h3 id="restart-modal-title" class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_manage_restart_subscription_title }}</h3>
+                  <h3 id="restart-modal-title" class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">
+                    {{ m.hub_billing_manage_restart_subscription_title }}
+                  </h3>
                   <p v-if="!data.details.pauseScheduled" class="font-p mb-4">
                     <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
                     {{ m.hub_billing_manage_restart_subscription_warning }}
@@ -326,20 +394,33 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
               </div>
             </div>
             <div class="border-t border-hub p-4 md:flex md:flex-row-reverse md:items-center">
-              <button :disabled="data.inProgress" type="button" class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0" @click="hub.restart()">
+              <button :disabled="data.inProgress" type="button" class="btn btn-hub mb-4 w-full shrink-0 md:mb-0 md:ml-3 md:w-auto" @click="hub.restart()">
                 <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-check'" class="fa-solid" aria-hidden="true"></i>
                 {{ m.hub_billing_manage_modal_confirm }}
               </button>
-              <button :disabled="data.inProgress" type="button" class="btn btn-outline-gray-500 shrink-0 w-full md:w-auto" @click="data.restartModal.open = false">{{ m.modal_cancel }}</button>
-              <p v-if="data.errorMessage" class="text-center text-sm text-red-600 mt-4 md:text-left md:mr-3 md:mt-0">{{ data.errorMessage }}</p>
+              <button
+                :disabled="data.inProgress"
+                type="button"
+                class="btn btn-outline-gray-500 w-full shrink-0 md:w-auto"
+                @click="data.restartModal.open = false"
+              >
+                {{ m.modal_cancel }}
+              </button>
+              <p v-if="data.errorMessage" class="mt-4 text-center text-sm text-red-600 md:mt-0 md:mr-3 md:text-left">{{ data.errorMessage }}</p>
             </div>
           </div>
         </div>
       </dialog>
 
-      <dialog ref="changeSeatsDialog" class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75" aria-labelledby="change-seats-modal-title" @cancel="holdDialogWhileInProgress" @close="hub.cancelChangeSeats()">
-        <div class="flex items-end md:items-center justify-center min-h-full p-4 text-center md:p-0">
-          <div class="relative white-box text-left overflow-hidden md:my-8 md:max-w-lg md:w-full">
+      <dialog
+        ref="changeSeatsDialog"
+        class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75"
+        aria-labelledby="change-seats-modal-title"
+        @cancel="holdDialogWhileInProgress"
+        @close="hub.cancelChangeSeats()"
+      >
+        <div class="flex min-h-full items-end justify-center p-4 text-center md:items-center md:p-0">
+          <div class="white-box relative overflow-hidden text-left md:my-8 md:w-full md:max-w-lg">
             <div class="p-4">
               <div class="md:flex md:items-start">
                 <div class="shrink-0 text-center">
@@ -349,11 +430,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                   </div>
                 </div>
                 <div class="mt-3 text-center md:mt-0 md:ml-4 md:text-left">
-                  <h3 id="change-seats-modal-title" class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_manage_change_quantity_title }}</h3>
+                  <h3 id="change-seats-modal-title" class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">
+                    {{ m.hub_billing_manage_change_quantity_title }}
+                  </h3>
                   <div v-show="!data.changeSeatsModal.confirmation">
                     <p class="font-p mb-4">{{ m.hub_billing_manage_change_quantity_description }}</p>
-                    <input v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" required @blur="markInvalid" />
-                    <p class="text-xs text-gray-600 mb-4">{{ m.hub_billing_manage_change_quantity_amount_description }}</p>
+                    <input
+                      v-model="data.quantity"
+                      :min="data.checkoutContext?.quantity_min"
+                      :max="data.checkoutContext?.quantity_max"
+                      :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`"
+                      type="number"
+                      step="1"
+                      class="input-box mb-2 w-full"
+                      :aria-label="m.hub_billing_manage_status_quantity_description"
+                      required
+                      @blur="markInvalid"
+                    />
+                    <p class="mb-4 text-xs text-gray-600">{{ m.hub_billing_manage_change_quantity_amount_description }}</p>
                   </div>
                   <div v-if="data.changeSeatsModal.confirmation">
                     <p class="font-p mb-4">{{ m.hub_billing_manage_change_quantity_confirmation_current_amount_description }}: {{ data.details.seats }}</p>
@@ -366,7 +460,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                         </p>
                         <p v-if="!data.details.pauseScheduled" class="font-p mb-4">
                           <i class="fa-solid fa-calendar text-hub"></i>
-                          {{ m.hub_billing_manage_next_payment_date_description }}: {{ data.changeSeatsModal.nextPayment ? day(data.changeSeatsModal.nextPayment.date) : '…' }}
+                          {{ m.hub_billing_manage_next_payment_date_description }}:
+                          {{ data.changeSeatsModal.nextPayment ? day(data.changeSeatsModal.nextPayment.date) : '…' }}
                         </p>
                       </div>
                       <p v-else class="font-p mb-4">
@@ -391,20 +486,36 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                     <div v-if="data.details.processor === 'ESPOCRM' && invoicePreview">
                       <p v-if="Number(invoicePreview.prorated_amount) > 0" class="font-p mb-4">
                         <i class="fa-solid fa-money-bill text-hub"></i>
-                        {{ m.hub_billing_manage_change_quantity_confirmation_prorated_invoice }}: <span class="font-bold">{{ money(invoicePreview.prorated_amount, invoicePreview.currency) }}</span><span v-if="invoicePreview.tax_rate" class="text-sm text-gray-700">{{ ` (${m.hub_billing_manage_change_quantity_confirmation_incl_vat.replace('{rate}', String(Number(invoicePreview.tax_rate)))})` }}</span>
+                        {{ m.hub_billing_manage_change_quantity_confirmation_prorated_invoice }}:
+                        <span class="font-bold">{{ money(invoicePreview.prorated_amount, invoicePreview.currency) }}</span><span
+                          v-if="invoicePreview.tax_rate"
+                          class="text-sm text-gray-700"
+                          >{{
+                            ` (${m.hub_billing_manage_change_quantity_confirmation_incl_vat.replace('{rate}', String(Number(invoicePreview.tax_rate)))})`
+                          }}</span
+                        >
                       </p>
                       <p v-if="Number(invoicePreview.credited_amount) > 0" class="font-p mb-4">
                         <i class="fa-solid fa-money-bill text-hub"></i>
-                        {{ m.hub_billing_manage_change_quantity_confirmation_credited_invoice }}: <span class="font-bold">{{ money(invoicePreview.credited_amount, invoicePreview.currency) }}</span><span v-if="invoicePreview.tax_rate" class="text-sm text-gray-700">{{ ` (${m.hub_billing_manage_change_quantity_confirmation_incl_vat.replace('{rate}', String(Number(invoicePreview.tax_rate)))})` }}</span>
+                        {{ m.hub_billing_manage_change_quantity_confirmation_credited_invoice }}:
+                        <span class="font-bold">{{ money(invoicePreview.credited_amount, invoicePreview.currency) }}</span><span
+                          v-if="invoicePreview.tax_rate"
+                          class="text-sm text-gray-700"
+                          >{{
+                            ` (${m.hub_billing_manage_change_quantity_confirmation_incl_vat.replace('{rate}', String(Number(invoicePreview.tax_rate)))})`
+                          }}</span
+                        >
                       </p>
                       <!-- no VAT note here: available credit pools the account's credit notes, which need not share this subscription's tax -->
                       <p v-if="Number(invoicePreview.available_credit) > 0" class="font-p mb-4">
                         <i class="fa-solid fa-info-circle text-hub"></i>
-                        {{ m.hub_billing_manage_change_quantity_confirmation_available_credit_invoice }}: <span class="font-bold">{{ money(invoicePreview.available_credit, invoicePreview.currency) }}</span>
+                        {{ m.hub_billing_manage_change_quantity_confirmation_available_credit_invoice }}:
+                        <span class="font-bold">{{ money(invoicePreview.available_credit, invoicePreview.currency) }}</span>
                       </p>
                       <p class="font-p mb-4">
                         <i class="fa-solid fa-rotate text-hub"></i>
-                        {{ m.hub_billing_manage_change_quantity_confirmation_new_recurring_invoice }}: <span class="font-bold">{{ money(invoicePreview.recurring_amount, invoicePreview.currency) }}</span>
+                        {{ m.hub_billing_manage_change_quantity_confirmation_new_recurring_invoice }}:
+                        <span class="font-bold">{{ money(invoicePreview.recurring_amount, invoicePreview.currency) }}</span>
                       </p>
                     </div>
                   </div>
@@ -412,17 +523,34 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
               </div>
             </div>
             <div class="border-t border-hub p-4 md:flex md:flex-row-reverse md:items-center">
-              <button v-if="!data.changeSeatsModal.confirmation" :disabled="Number(data.quantity) === data.details.seats" type="button" class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0" @click="hub.askForChangeSeatsConfirmation()">
+              <button
+                v-if="!data.changeSeatsModal.confirmation"
+                :disabled="Number(data.quantity) === data.details.seats"
+                type="button"
+                class="btn btn-hub mb-4 w-full shrink-0 md:mb-0 md:ml-3 md:w-auto"
+                @click="hub.askForChangeSeatsConfirmation()"
+              >
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                 {{ m.hub_billing_manage_modal_continue }}
               </button>
               <!-- Paddle fills nextPayment and EspoCRM fills invoicePreview, so either one means a quote arrived. A scheduled Paddle Billing pause leaves no next payment, so `quoted` stands in for it. The customer must not commit a change whose price the page cannot show. -->
-              <button v-else :disabled="data.inProgress || !(data.changeSeatsModal.invoicePreview || data.changeSeatsModal.nextPayment || (data.details.pauseScheduled && data.changeSeatsModal.quoted))" type="button" class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0" @click="hub.changeQuantity()">
+              <button
+                v-else
+                :disabled="
+                  data.inProgress ||
+                  !(data.changeSeatsModal.invoicePreview || data.changeSeatsModal.nextPayment || (data.details.pauseScheduled && data.changeSeatsModal.quoted))
+                "
+                type="button"
+                class="btn btn-hub mb-4 w-full shrink-0 md:mb-0 md:ml-3 md:w-auto"
+                @click="hub.changeQuantity()"
+              >
                 <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-check'" class="fa-solid" aria-hidden="true"></i>
                 {{ m.hub_billing_manage_modal_confirm }}
               </button>
-              <button :disabled="data.inProgress" type="button" class="btn btn-outline-gray-500 shrink-0 w-full md:w-auto" @click="hub.cancelChangeSeats()">{{ m.modal_cancel }}</button>
-              <p v-if="data.errorMessage" class="text-center text-sm text-red-600 mt-4 md:text-left md:mr-3 md:mt-0">{{ data.errorMessage }}</p>
+              <button :disabled="data.inProgress" type="button" class="btn btn-outline-gray-500 w-full shrink-0 md:w-auto" @click="hub.cancelChangeSeats()">
+                {{ m.modal_cancel }}
+              </button>
+              <p v-if="data.errorMessage" class="mt-4 text-center text-sm text-red-600 md:mt-0 md:mr-3 md:text-left">{{ data.errorMessage }}</p>
             </div>
           </div>
         </div>
@@ -430,36 +558,78 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
     </div>
 
     <div v-else-if="data.state === 'NEW_CUSTOMER'">
-      <dialog v-if="data.paymentMethod === 'invoice'" ref="invoiceDialog" class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75" aria-labelledby="invoice-checkout-modal-title" @cancel="holdDialogWhileInProgress" @close="hub.onInvoiceCheckoutModalClosed()">
-        <div class="flex items-end md:items-center justify-center min-h-full p-4 text-center md:p-0">
-          <div class="relative white-box text-left overflow-hidden md:my-8 md:max-w-3xl md:w-full" @keydown.enter="onInvoiceDialogEnter">
-            <button :disabled="data.inProgress" type="button" class="absolute top-3 right-4 text-gray-500 hover:text-gray-700" :aria-label="m.modal_cancel" @click="data.invoiceCheckoutModal.open = false">
+      <dialog
+        v-if="data.paymentMethod === 'invoice'"
+        ref="invoiceDialog"
+        class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75"
+        aria-labelledby="invoice-checkout-modal-title"
+        @cancel="holdDialogWhileInProgress"
+        @close="hub.onInvoiceCheckoutModalClosed()"
+      >
+        <div class="flex min-h-full items-end justify-center p-4 text-center md:items-center md:p-0">
+          <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Enter in the dialog's fields presses its buy button, a type="button" that implicit submission skips. -->
+          <div class="white-box relative overflow-hidden text-left md:my-8 md:w-full md:max-w-3xl" @keydown.enter="onInvoiceDialogEnter">
+            <button
+              :disabled="data.inProgress"
+              type="button"
+              class="absolute top-3 right-4 text-gray-500 hover:text-gray-700"
+              :aria-label="m.modal_cancel"
+              @click="data.invoiceCheckoutModal.open = false"
+            >
               <i class="fa-solid fa-times" aria-hidden="true"></i>
             </button>
             <div class="md:grid md:grid-cols-5">
               <div class="bg-gray-100 p-4 md:col-span-2 md:border-r md:border-gray-200">
                 <h3 id="invoice-checkout-modal-title" class="label-uppercase mb-4">{{ m.hub_billing_checkout_invoice_confirm_title }}</h3>
                 <div v-if="data.invoicePrice" :class="{ 'opacity-50': data.invoicePriceLoading }">
-                  <p class="text-3xl md:text-4xl font-bold">{{ money(data.invoicePrice.total, data.invoicePrice.currency) }}</p>
+                  <p class="text-3xl font-bold md:text-4xl">{{ money(data.invoicePrice.total, data.invoicePrice.currency) }}</p>
                   <p class="text-gray-700">
                     {{ m.hub_billing_checkout_invoice_total_suffix }}
                     <span v-if="data.invoice.address_country === 'DE'">{{ m.hub_billing_checkout_invoice_total_vat_hint }}</span>
                   </p>
-                  <p v-if="data.invoice.address_country !== '' && data.invoice.address_country !== 'DE'" class="text-xs text-gray-600 mt-1">{{ m.hub_billing_checkout_invoice_total_reverse_charge_hint }}</p>
-                  <div class="border-t border-gray-200 my-4"></div>
-                  <p class="font-medium mb-2">{{ data.invoicePrice.product_name }}</p>
-                  <div class="flex items-center gap-2 mb-2">
-                    <button type="button" :disabled="data.inProgress" class="shrink-0 px-3 py-2 border border-gray-300 rounded-sm bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :aria-label="m.hub_billing_checkout_invoice_quantity_decrease" @click="hub.changeInvoiceQuantity(-1)">
+                  <p v-if="data.invoice.address_country !== '' && data.invoice.address_country !== 'DE'" class="mt-1 text-xs text-gray-600">
+                    {{ m.hub_billing_checkout_invoice_total_reverse_charge_hint }}
+                  </p>
+                  <div class="my-4 border-t border-gray-200"></div>
+                  <p class="mb-2 font-medium">{{ data.invoicePrice.product_name }}</p>
+                  <div class="mb-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      :disabled="data.inProgress"
+                      class="shrink-0 rounded-sm border border-gray-300 bg-gray-300 px-3 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+                      :aria-label="m.hub_billing_checkout_invoice_quantity_decrease"
+                      @click="hub.changeInvoiceQuantity(-1)"
+                    >
                       <i class="fa-solid fa-minus" aria-hidden="true"></i>
                     </button>
-                    <input v-model="data.quantity" :disabled="data.inProgress" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" type="number" step="1" class="input-box w-16 text-center" :aria-label="m.hub_billing_manage_status_quantity_description" required @input="hub.onInvoiceQuantityChanged()" @change="hub.setInvoiceQuantity(parseInt(String(data.quantity), 10))" />
-                    <button type="button" :disabled="data.inProgress" class="shrink-0 px-3 py-2 border border-gray-300 rounded-sm bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :aria-label="m.hub_billing_checkout_invoice_quantity_increase" @click="hub.changeInvoiceQuantity(1)">
+                    <input
+                      v-model="data.quantity"
+                      :disabled="data.inProgress"
+                      :min="data.checkoutContext?.quantity_min"
+                      :max="data.checkoutContext?.quantity_max"
+                      type="number"
+                      step="1"
+                      class="input-box w-16 text-center"
+                      :aria-label="m.hub_billing_manage_status_quantity_description"
+                      required
+                      @input="hub.onInvoiceQuantityChanged()"
+                      @change="hub.setInvoiceQuantity(parseInt(String(data.quantity), 10))"
+                    />
+                    <button
+                      type="button"
+                      :disabled="data.inProgress"
+                      class="shrink-0 rounded-sm border border-gray-300 bg-gray-300 px-3 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+                      :aria-label="m.hub_billing_checkout_invoice_quantity_increase"
+                      @click="hub.changeInvoiceQuantity(1)"
+                    >
                       <i class="fa-solid fa-plus" aria-hidden="true"></i>
                     </button>
                   </div>
                   <p class="text-sm text-gray-700">
                     {{ m.hub_billing_checkout_invoice_confirm_unit_price }}:
-                    <s v-if="data.invoicePrice.list_unit_price != data.invoicePrice.unit_price" class="text-gray-500">{{ money(data.invoicePrice.list_unit_price, data.invoicePrice.currency) }}</s>
+                    <s v-if="data.invoicePrice.list_unit_price != data.invoicePrice.unit_price" class="text-gray-500">{{
+                      money(data.invoicePrice.list_unit_price, data.invoicePrice.currency)
+                    }}</s>
                     <span class="font-medium">{{ money(data.invoicePrice.unit_price, data.invoicePrice.currency) }}</span>
                   </p>
                 </div>
@@ -468,8 +638,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                   {{ m.hub_billing_checkout_invoice_price_loading }}
                 </p>
                 <div v-if="data.invoicePriceError">
-                  <p class="text-sm text-red-600 mb-2">{{ m.hub_billing_checkout_invoice_price_error }}</p>
-                  <button type="button" class="text-sm text-btn text-hub" @click="hub.loadInvoicePrice()">
+                  <p class="mb-2 text-sm text-red-600">{{ m.hub_billing_checkout_invoice_price_error }}</p>
+                  <button type="button" class="text-btn text-sm text-hub" @click="hub.loadInvoicePrice()">
                     <i class="fa-solid fa-rotate-right"></i>
                     {{ m.hub_billing_checkout_invoice_price_retry }}
                   </button>
@@ -479,40 +649,85 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-email">{{ m.hub_billing_checkout_invoice_email }}</label>
                   <input id="invoice-email" v-model="data.email" readonly type="email" class="input-box w-full" />
-                  <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_checkout_invoice_email_hint }}</p>
+                  <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_email_hint }}</p>
                 </div>
                 <!-- Disabled while the dialog is closed, so a hidden invalid value cannot block reopening it. The pattern asks for the dotted domain the CRM requires and type="email" does not. -->
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-recipient-email">{{ m.hub_billing_checkout_invoice_recipient_email }}</label>
-                  <input id="invoice-recipient-email" v-model="data.invoice.invoice_email" :disabled="!data.invoiceCheckoutModal.open" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" class="input-box w-full" />
-                  <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_checkout_invoice_recipient_email_hint }}</p>
+                  <input
+                    id="invoice-recipient-email"
+                    v-model="data.invoice.invoice_email"
+                    :disabled="!data.invoiceCheckoutModal.open"
+                    type="email"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                    class="input-box w-full"
+                  />
+                  <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_recipient_email_hint }}</p>
                 </div>
-                <p v-if="data.checkoutContext?.billing_details" class="text-xs text-gray-600 mb-4">{{ m.hub_billing_checkout_invoice_details_on_file }}</p>
+                <p v-if="data.checkoutContext?.billing_details" class="mb-4 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_details_on_file }}</p>
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-account-name">{{ m.hub_billing_checkout_invoice_account_name }}</label>
-                  <input id="invoice-account-name" v-model="data.invoice.account_name" maxlength="200" :readonly="!!data.checkoutContext?.billing_details" :required="data.invoiceCheckoutModal.open" type="text" class="input-box w-full" />
+                  <input
+                    id="invoice-account-name"
+                    v-model="data.invoice.account_name"
+                    maxlength="200"
+                    :readonly="!!data.checkoutContext?.billing_details"
+                    :required="data.invoiceCheckoutModal.open"
+                    type="text"
+                    class="input-box w-full"
+                  />
                 </div>
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-address-street">{{ m.hub_billing_checkout_invoice_address_street }}</label>
-                  <input id="invoice-address-street" v-model="data.invoice.address_street" maxlength="200" :readonly="!!data.checkoutContext?.billing_details" :required="data.invoiceCheckoutModal.open" type="text" class="input-box w-full" />
+                  <input
+                    id="invoice-address-street"
+                    v-model="data.invoice.address_street"
+                    maxlength="200"
+                    :readonly="!!data.checkoutContext?.billing_details"
+                    :required="data.invoiceCheckoutModal.open"
+                    type="text"
+                    class="input-box w-full"
+                  />
                 </div>
                 <div class="flex flex-wrap md:flex-nowrap">
-                  <div class="w-full mb-4 md:w-1/2 md:pr-3">
+                  <div class="mb-4 w-full md:w-1/2 md:pr-3">
                     <label class="label-uppercase mb-2" for="invoice-address-postal-code">{{ m.hub_billing_checkout_invoice_address_postal_code }}</label>
-                    <input id="invoice-address-postal-code" v-model="data.invoice.address_postal_code" maxlength="20" :readonly="!!data.checkoutContext?.billing_details" :required="data.invoiceCheckoutModal.open" type="text" class="input-box w-full" />
+                    <input
+                      id="invoice-address-postal-code"
+                      v-model="data.invoice.address_postal_code"
+                      maxlength="20"
+                      :readonly="!!data.checkoutContext?.billing_details"
+                      :required="data.invoiceCheckoutModal.open"
+                      type="text"
+                      class="input-box w-full"
+                    />
                   </div>
-                  <div class="w-full mb-4 md:w-1/2 md:pl-3">
+                  <div class="mb-4 w-full md:w-1/2 md:pl-3">
                     <label class="label-uppercase mb-2" for="invoice-address-city">{{ m.hub_billing_checkout_invoice_address_city }}</label>
-                    <input id="invoice-address-city" v-model="data.invoice.address_city" maxlength="100" :readonly="!!data.checkoutContext?.billing_details" :required="data.invoiceCheckoutModal.open" type="text" class="input-box w-full" />
+                    <input
+                      id="invoice-address-city"
+                      v-model="data.invoice.address_city"
+                      maxlength="100"
+                      :readonly="!!data.checkoutContext?.billing_details"
+                      :required="data.invoiceCheckoutModal.open"
+                      type="text"
+                      class="input-box w-full"
+                    />
                   </div>
                 </div>
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-address-country">{{ m.hub_billing_checkout_invoice_address_country }}</label>
-                  <select id="invoice-address-country" v-model="data.invoice.address_country" :disabled="!!data.checkoutContext?.billing_details" :required="data.invoiceCheckoutModal.open" class="input-box w-full">
+                  <select
+                    id="invoice-address-country"
+                    v-model="data.invoice.address_country"
+                    :disabled="!!data.checkoutContext?.billing_details"
+                    :required="data.invoiceCheckoutModal.open"
+                    class="input-box w-full"
+                  >
                     <option value="">{{ m.hub_billing_checkout_invoice_address_country_placeholder }}</option>
                     <option v-for="country in euCountries" :key="country.code" :value="country.code">{{ country.name }}</option>
                   </select>
-                  <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_checkout_invoice_non_eu_hint }}</p>
+                  <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_non_eu_hint }}</p>
                 </div>
                 <div class="mb-4">
                   <label class="label-uppercase mb-2" for="invoice-vat-id">{{ m.hub_billing_checkout_invoice_vat_id }}</label>
@@ -528,17 +743,30 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                     :required="data.invoiceCheckoutModal.open && data.invoice.address_country !== '' && data.invoice.address_country !== 'DE'"
                     @input="data.invoice.vat_id = data.invoice.vat_id.toUpperCase()"
                   />
-                  <p class="text-xs text-gray-600 mt-1">{{ m.hub_billing_checkout_invoice_vat_id_hint }}</p>
+                  <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_vat_id_hint }}</p>
                 </div>
                 <div class="text-center">
                   <p class="font-p mb-4">{{ m.hub_billing_checkout_invoice_instruction }}</p>
-                  <p class="font-p mb-4"><Checkbox v-model="acceptTerms" :label="data.terms?.managed ? m.accept_hub_managed_terms_and_privacy : m.accept_hub_self_hosted_terms_and_privacy" /></p>
+                  <p class="font-p mb-4">
+                    <Checkbox
+                      v-model="acceptTerms"
+                      :label="data.terms?.managed ? m.accept_hub_managed_terms_and_privacy : m.accept_hub_self_hosted_terms_and_privacy"
+                    />
+                  </p>
                   <!-- Challenges expire within a minute, too short to fill the form, so the buy button solves a fresh one
                        (reset + verify), and its verified event submits the checkout through a one-shot guard. The initial
                        onload solve keeps the widget's own required checkbox from blocking form submits. The widget shows
                        only on error, so the customer sees altcha's own message. -->
                   <div v-show="captchaState === 'error'">
-                    <Captcha ref="invoiceCaptcha" :challenge-url="`${config.apiBaseUrl}/billing/espocrm/checkout/challenge`" :worker-url="workerUrl" :strings="altchaStrings" auto="onload" @statechange="onInvoiceCaptchaStateChange" @verified="onInvoiceCaptchaVerified" />
+                    <Captcha
+                      ref="invoiceCaptcha"
+                      :challenge-url="`${config.apiBaseUrl}/billing/espocrm/checkout/challenge`"
+                      :worker-url="workerUrl"
+                      :strings="altchaStrings"
+                      auto="onload"
+                      @statechange="onInvoiceCaptchaStateChange"
+                      @verified="onInvoiceCaptchaVerified"
+                    />
                   </div>
                 </div>
               </div>
@@ -546,16 +774,30 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
             <div class="border-t border-hub p-4 md:flex md:flex-row-reverse md:items-center">
               <button
                 ref="invoiceBuyButton"
-                :disabled="!invoiceCaptcha?.ready || data.inProgress || !acceptTerms || !data.invoicePrice || data.invoicePriceLoading || data.invoicePriceQuantity !== Number(data.quantity)"
+                :disabled="
+                  !invoiceCaptcha?.ready ||
+                  data.inProgress ||
+                  !acceptTerms ||
+                  !data.invoicePrice ||
+                  data.invoicePriceLoading ||
+                  data.invoicePriceQuantity !== Number(data.quantity)
+                "
                 type="button"
-                class="btn btn-hub shrink-0 w-full mb-4 md:w-auto md:ml-3 md:mb-0"
+                class="btn btn-hub mb-4 w-full shrink-0 md:mb-0 md:ml-3 md:w-auto"
                 @click="hub.startInvoiceCheckout()"
               >
                 <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-file-invoice'" class="fa-solid" aria-hidden="true"></i>
                 {{ m.hub_billing_checkout_invoice_submit }}
               </button>
-              <button :disabled="data.inProgress" type="button" class="btn btn-outline-gray-500 shrink-0 w-full md:w-auto" @click="data.invoiceCheckoutModal.open = false">{{ m.modal_cancel }}</button>
-              <p v-if="data.errorMessage" class="text-center text-sm text-red-600 mt-4 md:text-left md:mr-3 md:mt-0">{{ data.errorMessage }}</p>
+              <button
+                :disabled="data.inProgress"
+                type="button"
+                class="btn btn-outline-gray-500 w-full shrink-0 md:w-auto"
+                @click="data.invoiceCheckoutModal.open = false"
+              >
+                {{ m.modal_cancel }}
+              </button>
+              <p v-if="data.errorMessage" class="mt-4 text-center text-sm text-red-600 md:mt-0 md:mr-3 md:text-left">{{ data.errorMessage }}</p>
             </div>
           </div>
         </div>
@@ -564,64 +806,121 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <h1 class="font-h1 mb-8">{{ pageTitle }}</h1>
         <p class="lead">{{ m.hub_billing_checkout_description }}</p>
       </header>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <div class="mb-12 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div class="flex justify-center">
-          <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': audience === 'business' }" @click="audience = 'business'">
+          <button
+            type="button"
+            class="w-1/2 rounded-l border border-gray-300 bg-gray-300 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+            :class="{ 'border-gray-400 bg-gray-400 font-medium text-gray-800': audience === 'business' }"
+            @click="audience = 'business'"
+          >
             <i class="fa-building" :class="audience === 'business' ? 'fas' : 'far'"></i>
             {{ m.hub_billing_checkout_audience_business }}
           </button>
-          <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': audience === 'consumer' }" @click="audience = 'consumer'">
+          <button
+            type="button"
+            class="w-1/2 rounded-r border border-gray-300 bg-gray-300 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+            :class="{ 'border-gray-400 bg-gray-400 font-medium text-gray-800': audience === 'consumer' }"
+            @click="audience = 'consumer'"
+          >
             <i class="fa-house" :class="audience === 'consumer' ? 'fas' : 'far'"></i>
             {{ m.hub_billing_checkout_audience_consumer }}
           </button>
         </div>
         <div class="hidden md:block"></div>
         <div class="white-box">
-          <div class="p-4 border-b border-hub">
-            <h2 class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub mb-4">{{ m.hub_billing_checkout_standard_title }}</h2>
+          <div class="border-b border-hub p-4">
+            <h2 class="mb-4 inline-flex rounded-full bg-hub/10 px-4 py-1 text-sm font-medium tracking-wide text-hub uppercase">
+              {{ m.hub_billing_checkout_standard_title }}
+            </h2>
             <div v-if="data.terms?.unit_price == null" class="flex items-center gap-2">
-              <span class="uppercase tracking-wide text-xs font-bold cursor-pointer" :class="data.billingInterval === 'monthly' ? 'text-gray-700' : 'text-gray-500'" @click="data.paymentMethod !== 'invoice' && (data.billingInterval = 'monthly')">{{ m.hub_billing_monthly }}</span>
+              <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- A pointer shortcut; the switch beside it is the keyboard path. -->
+              <span
+                class="cursor-pointer text-xs font-bold tracking-wide uppercase"
+                :class="data.billingInterval === 'monthly' ? 'text-gray-700' : 'text-gray-500'"
+                @click="data.paymentMethod !== 'invoice' && (data.billingInterval = 'monthly')"
+                >{{ m.hub_billing_monthly }}</span
+              >
               <button
                 type="button"
-                class="relative inline-flex h-4 w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-hub transition-colors duration-200 ease-in-out focus:outline-hidden focus:ring-1 focus:ring-hub focus:ring-offset-1"
+                class="relative inline-flex h-4 w-8 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-hub transition-colors duration-200 ease-in-out focus:ring-1 focus:ring-hub focus:ring-offset-1 focus:outline-hidden"
                 role="switch"
+                :aria-checked="data.billingInterval === 'yearly'"
+                aria-labelledby="billing-interval-yearly"
                 :disabled="data.paymentMethod === 'invoice'"
-                :class="{ 'opacity-50 cursor-not-allowed': data.paymentMethod === 'invoice' }"
+                :class="{ 'cursor-not-allowed opacity-50': data.paymentMethod === 'invoice' }"
                 @click="toggleBillingInterval"
               >
-                <span class="sr-only">Toggle billing interval</span>
-                <span aria-hidden="true" class="pointer-events-none inline-block size-3 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out" :class="data.billingInterval === 'monthly' ? 'translate-x-0' : 'translate-x-4'"></span>
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none inline-block size-3 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
+                  :class="data.billingInterval === 'monthly' ? 'translate-x-0' : 'translate-x-4'"
+                ></span>
               </button>
-              <span class="uppercase tracking-wide text-xs font-bold cursor-pointer" :class="data.billingInterval === 'yearly' ? 'text-gray-700' : 'text-gray-500'" @click="data.billingInterval = 'yearly'">{{ m.hub_billing_yearly }}</span>
-              <span v-if="(data.savingsPercent ?? 0) > 0" class="px-2 py-0.5 rounded-full text-xs font-medium bg-primary text-white">{{ m.hub_billing_save }} {{ data.savingsPercent }}%</span>
+              <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- A pointer shortcut; the switch beside it is the keyboard path. -->
+              <span
+                id="billing-interval-yearly"
+                class="cursor-pointer text-xs font-bold tracking-wide uppercase"
+                :class="data.billingInterval === 'yearly' ? 'text-gray-700' : 'text-gray-500'"
+                @click="data.billingInterval = 'yearly'"
+                >{{ m.hub_billing_yearly }}</span
+              >
+              <span v-if="(data.savingsPercent ?? 0) > 0" class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white"
+                >{{ m.hub_billing_save }} {{ data.savingsPercent }}%</span
+              >
             </div>
             <p class="flex items-baseline gap-2">
               <span class="text-5xl font-bold">{{ money(audience === 'business' ? planPrice?.netAmount : planPrice?.grossAmount, planPrice?.currency) }}</span>
               <span class="text-gray-700">{{ audience === 'business' ? m.pricing_vat_excluded : m.pricing_vat_included }}</span>
             </p>
-            <p class="text-lg text-gray-500 mb-4">{{ data.billingInterval === 'monthly' ? m.hub_billing_checkout_standard_description_monthly : m.hub_billing_checkout_standard_description }}</p>
+            <p class="mb-4 text-lg text-gray-500">
+              {{ data.billingInterval === 'monthly' ? m.hub_billing_checkout_standard_description_monthly : m.hub_billing_checkout_standard_description }}
+            </p>
           </div>
           <div class="px-4 py-8">
             <div class="flex flex-wrap md:flex-nowrap">
-              <div class="w-full mb-4 md:w-1/2 md:pr-3">
-                <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_standard_hubid }}</label>
-                <input v-model="data.hubId" type="text" class="input-box w-full mb-2" readonly />
+              <div class="mb-4 w-full md:w-1/2 md:pr-3">
+                <label class="label-uppercase mb-2" for="checkout-hub-id">{{ m.hub_billing_checkout_standard_hubid }}</label>
+                <input id="checkout-hub-id" v-model="data.hubId" type="text" class="input-box mb-2 w-full" readonly />
                 <p class="text-xs text-gray-600">{{ m.hub_billing_checkout_standard_hubid_description }}</p>
               </div>
-              <div class="w-full mb-4 md:w-1/2 md:pl-3">
-                <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_standard_quantity }}</label>
-                <input v-model="data.quantity" :min="data.checkoutContext?.quantity_min" :max="data.checkoutContext?.quantity_max" :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`" type="number" step="1" class="input-box w-full mb-2" required @blur="markInvalid" />
+              <div class="mb-4 w-full md:w-1/2 md:pl-3">
+                <label class="label-uppercase mb-2" for="checkout-quantity">{{ m.hub_billing_checkout_standard_quantity }}</label>
+                <input
+                  id="checkout-quantity"
+                  v-model="data.quantity"
+                  :min="data.checkoutContext?.quantity_min"
+                  :max="data.checkoutContext?.quantity_max"
+                  :placeholder="`min. ${data.checkoutContext?.quantity_min ?? ''}`"
+                  type="number"
+                  step="1"
+                  class="input-box mb-2 w-full"
+                  required
+                  @blur="markInvalid"
+                />
                 <p class="text-xs text-gray-600">{{ m.hub_billing_checkout_standard_quantity_description }}</p>
               </div>
             </div>
             <div class="mb-4">
-              <label class="label-uppercase mb-2">{{ m.hub_billing_checkout_payment_method }}</label>
-              <div class="flex">
-                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-l bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'card' }" @click="data.paymentMethod = 'card'">
+              <p id="checkout-payment-method" class="label-uppercase mb-2">{{ m.hub_billing_checkout_payment_method }}</p>
+              <div class="flex" role="group" aria-labelledby="checkout-payment-method">
+                <button
+                  type="button"
+                  class="w-1/2 rounded-l border border-gray-300 bg-gray-300 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+                  :class="{ 'border-gray-400 bg-gray-400 font-medium text-gray-800': data.paymentMethod === 'card' }"
+                  :aria-pressed="data.paymentMethod === 'card'"
+                  @click="data.paymentMethod = 'card'"
+                >
                   <i class="fa-solid fa-credit-card"></i>
                   {{ m.hub_billing_checkout_payment_method_card }}
                 </button>
-                <button type="button" class="w-1/2 py-2 border border-gray-300 rounded-r bg-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:bg-gray-400 focus:border-secondary" :class="{ 'border-gray-400 bg-gray-400 text-gray-800 font-medium': data.paymentMethod === 'invoice' }" @click="selectInvoicePayment">
+                <button
+                  type="button"
+                  class="w-1/2 rounded-r border border-gray-300 bg-gray-300 py-2 text-gray-700 hover:border-gray-400 hover:bg-gray-400 focus:border-secondary focus:bg-gray-400"
+                  :class="{ 'border-gray-400 bg-gray-400 font-medium text-gray-800': data.paymentMethod === 'invoice' }"
+                  :aria-pressed="data.paymentMethod === 'invoice'"
+                  @click="selectInvoicePayment"
+                >
                   <i class="fa-solid fa-file-invoice"></i>
                   {{ m.hub_billing_checkout_payment_method_invoice }}
                 </button>
@@ -632,56 +931,76 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 <label class="label-uppercase mb-2" for="card-email">{{ m.hub_billing_checkout_standard_email }}</label>
                 <input id="card-email" v-model="data.email" readonly type="email" class="input-box w-full" />
               </div>
-              <div class="text-center mt-8">
+              <div class="mt-8 text-center">
                 <p class="font-p mb-4">{{ m.hub_billing_checkout_standard_instruction }}</p>
-                <p class="font-p mb-4"><Checkbox v-model="acceptTerms" :label="data.terms?.managed ? m.accept_hub_managed_terms_and_privacy : m.accept_hub_self_hosted_terms_and_privacy" /></p>
-                <Captcha ref="cardCaptcha" :challenge-url="`${config.apiBaseUrl}/billing/paddle/checkout/challenge`" :worker-url="workerUrl" :strings="altchaStrings" @statechange="captchaState = $event" @verified="data.cardCaptcha = $event" />
-                <button :disabled="!cardCaptcha?.ready || data.inProgress || !acceptTerms || captchaState === 'verifying'" type="submit" class="btn btn-hub w-full lg:w-1/2">
+                <p class="font-p mb-4">
+                  <Checkbox
+                    v-model="acceptTerms"
+                    :label="data.terms?.managed ? m.accept_hub_managed_terms_and_privacy : m.accept_hub_self_hosted_terms_and_privacy"
+                  />
+                </p>
+                <Captcha
+                  ref="cardCaptcha"
+                  :challenge-url="`${config.apiBaseUrl}/billing/paddle/checkout/challenge`"
+                  :worker-url="workerUrl"
+                  :strings="altchaStrings"
+                  @statechange="captchaState = $event"
+                  @verified="data.cardCaptcha = $event"
+                />
+                <button
+                  :disabled="!cardCaptcha?.ready || data.inProgress || !acceptTerms || captchaState === 'verifying'"
+                  type="submit"
+                  class="btn btn-hub w-full lg:w-1/2"
+                >
                   <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-shopping-cart fa-check'" class="fa-solid" aria-hidden="true"></i>
                   {{ m.hub_billing_checkout_standard_submit }}
                 </button>
-                <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+                <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
               </div>
             </div>
-            <div v-else class="text-center mt-8">
+            <div v-else class="mt-8 text-center">
               <p class="font-p mb-4">{{ m.hub_billing_checkout_invoice_instruction }}</p>
-              <p class="text-xs text-gray-600 mb-4">{{ m.hub_billing_checkout_invoice_non_eu_hint }}</p>
+              <p class="mb-4 text-xs text-gray-600">{{ m.hub_billing_checkout_invoice_non_eu_hint }}</p>
               <button type="button" class="btn btn-hub w-full lg:w-1/2" @click="hub.openInvoiceCheckoutModal()">
                 <i class="fa-solid fa-shopping-cart" aria-hidden="true"></i>
                 {{ m.hub_billing_checkout_standard_submit }}
               </button>
-              <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+              <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
             </div>
           </div>
         </div>
-        <div class="flex flex-col white-box">
-          <div class="p-4 border-b border-hub">
-            <h2 class="inline-flex px-4 py-1 rounded-full text-sm font-medium tracking-wide uppercase bg-hub/10 text-hub mb-4">{{ m.hub_billing_checkout_enterprise_title }}</h2>
+        <div class="white-box flex flex-col">
+          <div class="border-b border-hub p-4">
+            <h2 class="mb-4 inline-flex rounded-full bg-hub/10 px-4 py-1 text-sm font-medium tracking-wide text-hub uppercase">
+              {{ m.hub_billing_checkout_enterprise_title }}
+            </h2>
             <div v-if="data.terms?.unit_price == null" class="lg:h-[22px]"></div>
             <p class="text-5xl font-bold">{{ m.hub_billing_checkout_enterprise_statement }}</p>
-            <p class="text-lg text-gray-500 mb-4">{{ m.hub_billing_checkout_enterprise_description }}</p>
+            <p class="mb-4 text-lg text-gray-500">{{ m.hub_billing_checkout_enterprise_description }}</p>
           </div>
           <div class="grow">
-            <div class="flex flex-col items-center text-center h-full px-4 py-8">
+            <div class="flex h-full flex-col items-center px-4 py-8 text-center">
               <h3 class="font-h3 mb-4 md:mb-0">{{ m.hub_billing_checkout_enterprise_subtitle }}</h3>
               <div class="mb-4 md:my-auto lg:max-w-sm">
-                <div class="fa-stack text-5xl text-hub/15 mb-4">
+                <div class="fa-stack mb-4 text-5xl text-hub/15">
                   <i class="fa-solid fa-circle fa-stack-2x"></i>
                   <i class="fa-solid fa-building fa-stack-1x text-hub"></i>
                 </div>
                 <p class="font-p">{{ m.hub_billing_checkout_enterprise_cta }}</p>
               </div>
-              <a href="mailto:hub@cryptomator.org" role="button" class="btn btn-hub w-full lg:w-1/2"><i class="fa-solid fa-envelope"></i> {{ m.hub_billing_checkout_enterprise_action }}</a>
+              <a href="mailto:hub@cryptomator.org" role="button" class="btn btn-hub w-full lg:w-1/2"
+                ><i class="fa-solid fa-envelope"></i> {{ m.hub_billing_checkout_enterprise_action }}</a
+              >
             </div>
           </div>
         </div>
       </div>
-      <h2 class="font-h2 mb-4 mt-24">{{ m.faq_title }}</h2>
+      <h2 class="font-h2 mt-24 mb-4">{{ m.faq_title }}</h2>
       <slot name="faq" />
     </div>
 
-    <div v-else-if="data.state === 'CONTRACT_BILLING'" class="text-center max-w-xl mx-auto">
-      <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{{ m.hub_billing_generic_title }}</h3>
+    <div v-else-if="data.state === 'CONTRACT_BILLING'" class="mx-auto max-w-xl text-center">
+      <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{{ m.hub_billing_generic_title }}</h3>
       <p class="font-p mb-4">
         <i class="fa-solid fa-info-circle"></i>
         {{ m.hub_billing_contractbilling_description }}
@@ -689,7 +1008,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
       <a href="mailto:hub@cryptomator.org" role="button" class="btn btn-outline-hub px-8"><i class="fa-solid fa-envelope"></i> {{ m.hub_contact_us_button }}</a>
     </div>
 
-    <div v-else-if="data.state === 'CHECKOUT_SUCCESS'" class="max-w-xl mx-auto">
+    <div v-else-if="data.state === 'CHECKOUT_SUCCESS'" class="mx-auto max-w-xl">
       <header class="mb-6">
         <h1 class="font-h1">{{ pageTitle }}</h1>
       </header>
@@ -701,13 +1020,22 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         <i class="fa-solid fa-file-invoice text-hub"></i>
         {{ m.hub_billing_checkout_success_invoice_description }}
       </p>
-      <HubLicenseBlock v-if="data.session" :token="data.token" :return-url="data.returnUrl" :needs-token-refresh="data.needsTokenRefresh" :in-progress="data.inProgress" :m="m" @retry="retryLicense" @transfer="hub.transferTokenToHub()" />
+      <HubLicenseBlock
+        v-if="data.session"
+        :token="data.token"
+        :return-url="data.returnUrl"
+        :needs-token-refresh="data.needsTokenRefresh"
+        :in-progress="data.inProgress"
+        :m="m"
+        @retry="retryLicense"
+        @transfer="hub.transferTokenToHub()"
+      />
       <p v-if="data.paymentMethod === 'card' && !data.token && !data.needsTokenRefresh" class="font-p mt-4 mb-4">
         <i class="fa-solid fa-info-circle"></i>
         {{ m.hub_billing_checkout_success_license_delayed_description }}
         <a href="mailto:hub@cryptomator.org" class="text-link-hub"><i class="fa-solid fa-envelope"></i> {{ m.hub_contact_us_button }}</a>
       </p>
-      <p :class="{ hidden: !data.errorMessage }" class="text-sm text-red-600 mt-2">{{ data.errorMessage }}</p>
+      <p :class="{ hidden: !data.errorMessage }" class="mt-2 text-sm text-red-600">{{ data.errorMessage }}</p>
     </div>
   </form>
 </template>

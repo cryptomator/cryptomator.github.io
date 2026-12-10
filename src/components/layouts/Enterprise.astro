@@ -12,6 +12,7 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 ---
+
 <BaseLayout page={page}>
   <div class="container py-12">
     <header class="mb-6">
@@ -21,8 +22,8 @@ const { lang } = page;
     <slot />
   </div>
 
-  <section class="container text-center pt-12 pb-24">
-    <h3 class="font-headline text-xl md:text-2xl leading-relaxed mb-4">{t(lang, 'enterprise_contact_us_title')}</h3>
+  <section class="container pt-12 pb-24 text-center">
+    <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{t(lang, 'enterprise_contact_us_title')}</h3>
     <a href="mailto:sales@cryptomator.org" role="button" class="btn btn-outline-primary px-8">
       <i class="fa-solid fa-envelope"></i> {t(lang, 'enterprise_contact_us_button')}
     </a>

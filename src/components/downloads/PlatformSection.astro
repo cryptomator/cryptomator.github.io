@@ -10,11 +10,12 @@ interface Props {
 
 const { entry, tab } = Astro.props;
 const Body = downloadBody(entry);
-const lazy = tab ? { loading: 'lazy', decoding: 'async' } as const : {};
+const lazy = tab ? ({ loading: 'lazy', decoding: 'async' } as const) : {};
 ---
-<section data-tab={tab} class="container flex flex-wrap items-center py-12 min-h-[66vh]">
-  <figure class="w-full md:w-1/2 lg:w-auto mx-auto pr-0 md:pr-8">
-    <img src={entry.data.screenshot} srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`} {...lazy}/>
+
+<section data-tab={tab} class="container flex min-h-[66vh] flex-wrap items-center py-12">
+  <figure class="mx-auto w-full pr-0 md:w-1/2 md:pr-8 lg:w-auto">
+    <img src={entry.data.screenshot} alt="" srcset={`${entry.data.screenshot} 1x, ${entry.data.screenshot2x} 2x`} {...lazy} />
   </figure>
   <Body />
 </section>

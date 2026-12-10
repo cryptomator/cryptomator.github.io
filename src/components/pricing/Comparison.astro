@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '@/lib/content';
-import { sharedData } from '@/lib/data';
+import { sharedData, type Data } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import ComparisonAction from './ComparisonAction.astro';
 import ComparisonPrice from './ComparisonPrice.astro';
@@ -13,91 +13,110 @@ interface Props {
 
 const { lang } = Astro.props;
 const plans = comparisonPlans(lang);
-const sections: { SectionKey: string; Rows: Record<string, any>[] }[] = sharedData('pricing_comparison');
+const sections: { SectionKey: string; Rows: Record<string, Data>[] }[] = sharedData('pricing_comparison');
 const sides = ['first', 'second'] as const;
 const label = (plan: (typeof plans)[number]) => plan.tier || plan.brand;
 ---
+
 <section aria-labelledby="features" class="py-12" data-comparison data-first="Community" data-second="Standard">
   <div class="mb-8 text-center">
     <h2 id="features" class="font-h2 mb-3 text-balance">{t(lang, 'pricing_compare_title')}</h2>
-    <p class="max-w-[56ch] text-base text-pretty text-gray-700 mx-auto">{t(lang, 'pricing_compare_subtitle')}</p>
+    <p class="mx-auto max-w-[56ch] text-base text-pretty text-gray-700">{t(lang, 'pricing_compare_subtitle')}</p>
   </div>
   <div class="@container">
     <div class="@min-[72rem]:hidden" hidden data-comparison-picker>
       <p class="mb-4 text-base text-gray-700">{t(lang, 'pricing_compare_choose')}</p>
       <div class="white-box">
-        <div class="sticky top-[var(--nav-height,48px)] z-10 grid grid-cols-2 rounded-t-sm border-b border-gray-200 bg-white @min-[40rem]:grid-cols-[2fr_1fr_1fr]">
-          <div class="@max-[40rem]:hidden self-end p-4 font-medium text-gray-700">{t(lang, 'pricing_compare_features')}</div>
-          {sides.map((side) => (
-            <div class={`min-w-0 border-t-[3px] border-transparent data-[plan-active=Standard]:border-hub data-[plan-active=Standard]:bg-hub/10 px-2 py-3 ${side === 'first' ? 'rounded-tl-sm @min-[40rem]:rounded-tl-none' : 'rounded-tr-sm'} @min-[40rem]:px-4`} data-side={side}>
-              {plans.map((plan) => (
-                <div data-plan={plan.dataKey} class="mb-3 text-center">
-                  <img src={plan.logo} class={`mx-auto mb-2 h-8 ${plan.logoAspect}`} alt="" />
-                  <p class={`font-headline text-xs font-bold uppercase tracking-wide ${plan.brandColor}`}>{plan.brand}</p>
-                </div>
-              ))}
-              <div class="relative" data-picker-menu>
-                <button id={`compare-${side}`} type="button" aria-haspopup="menu" aria-controls={`compare-${side}-options`} aria-expanded="false" class="group input-box flex min-h-12 w-full min-w-0 items-center justify-between gap-2 bg-white px-2 text-left text-base font-medium" data-picker-trigger>
-                  <span class="sr-only">{`${t(lang, `pricing_compare_${side}_plan`)}: `}</span>
-                  {plans.map((plan) => (
-                    <span data-plan={plan.dataKey}>{label(plan)}</span>
-                  ))}
-                  <i class="fa-solid fa-chevron-down shrink-0 text-hub group-aria-expanded:rotate-180" aria-hidden="true"></i>
-                </button>
-                <ul id={`compare-${side}-options`} hidden role="menu" aria-labelledby={`compare-${side}`} data-picker-options class="absolute left-0 top-full z-20 mt-2 max-h-[calc(100dvh-var(--nav-height,48px)-10rem)] w-full overflow-y-auto rounded-sm border border-gray-200 bg-white py-1 shadow-md">
-                  {plans.map((plan) => (
-                    <li role="none">
-                      <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" data-option={plan.dataKey} class="group flex min-h-12 w-full items-center gap-2 px-2 text-left text-base text-gray-800 enabled:hover:bg-hub/10 focus-visible:bg-hub/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary disabled:text-gray-400 aria-checked:bg-hub/10">
-                        <i class="fa-solid fa-check w-4 shrink-0 text-hub invisible group-aria-checked:visible" aria-hidden="true"></i>
-                        <span>{label(plan)}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div
+          class="sticky top-[var(--nav-height,48px)] z-10 grid grid-cols-2 rounded-t-sm border-b border-gray-200 bg-white @min-[40rem]:grid-cols-[2fr_1fr_1fr]"
+        >
+          <div class="self-end p-4 font-medium text-gray-700 @max-[40rem]:hidden">{t(lang, 'pricing_compare_features')}</div>
+          {sides.map((side) => <div
+            class={`min-w-0 border-t-[3px] border-transparent px-2 py-3 data-[plan-active=Standard]:border-hub data-[plan-active=Standard]:bg-hub/10 ${side === 'first' ? 'rounded-tl-sm @min-[40rem]:rounded-tl-none' : 'rounded-tr-sm'} @min-[40rem]:px-4`}
+            data-side={side}
+          >
+            {plans.map((plan) => <div data-plan={plan.dataKey} class="mb-3 text-center">
+              <img src={plan.logo} class={`mx-auto mb-2 h-8 ${plan.logoAspect}`} alt="" />
+              <p class={`font-headline text-xs font-bold tracking-wide uppercase ${plan.brandColor}`}>{plan.brand}</p>
+            </div>)}
+            <div class="relative" data-picker-menu>
+              <button
+                id={`compare-${side}`}
+                type="button"
+                aria-haspopup="menu"
+                aria-controls={`compare-${side}-options`}
+                aria-expanded="false"
+                class="group input-box flex min-h-12 w-full min-w-0 items-center justify-between gap-2 bg-white px-2 text-left text-base font-medium"
+                data-picker-trigger
+              >
+                <span class="sr-only">{`${t(lang, `pricing_compare_${side}_plan`)}: `}</span>
+                {plans.map((plan) => <span data-plan={plan.dataKey}>{label(plan)}</span>)}
+                <i class="fa-solid fa-chevron-down shrink-0 text-hub group-aria-expanded:rotate-180" aria-hidden="true"></i>
+              </button>
+              <ul
+                id={`compare-${side}-options`}
+                hidden
+                role="menu"
+                aria-labelledby={`compare-${side}`}
+                data-picker-options
+                class="absolute top-full left-0 z-20 mt-2 max-h-[calc(100dvh-var(--nav-height,48px)-10rem)] w-full overflow-y-auto rounded-sm border border-gray-200 bg-white py-1 shadow-md"
+              >
+                {plans.map((plan) => <li role="none">
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    tabindex="-1"
+                    aria-checked="false"
+                    data-option={plan.dataKey}
+                    class="group flex min-h-12 w-full items-center gap-2 px-2 text-left text-base text-gray-800 focus-visible:bg-hub/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary enabled:hover:bg-hub/10 disabled:text-gray-400 aria-checked:bg-hub/10"
+                  >
+                    <i class="fa-solid fa-check invisible w-4 shrink-0 text-hub group-aria-checked:visible" aria-hidden="true"></i>
+                    <span>{label(plan)}</span>
+                  </button>
+                </li>)}
+              </ul>
             </div>
-          ))}
+          </div>)}
         </div>
-        {sections.map((section) => (
-          <section>
-            <h3 class="border-b border-gray-200 bg-gray-100 px-4 py-3 text-center @min-[40rem]:text-left font-headline text-base font-semibold text-hub">{t(lang, section.SectionKey)}</h3>
-            <dl>
-              {section.Rows.map((row) => (
-                <div class="grid grid-cols-2 border-b border-gray-200 last:border-b-0 @min-[40rem]:grid-cols-[2fr_1fr_1fr]">
-                  <dt class="col-span-full px-4 pt-4 pb-2 font-medium text-center @min-[40rem]:text-left @min-[40rem]:col-span-1 @min-[40rem]:py-4">
-                    {t(lang, row.LabelKey)}
-                    {row.TooltipKey && <p class="mt-1 text-base text-pretty font-normal text-gray-700 [&_a]:text-hub [&_a]:underline" set:html={t(lang, row.TooltipKey)} />}
-                  </dt>
-                  {sides.map((side) => (
-                    <dd class="flex min-w-0 items-center justify-center px-2 py-3 text-center text-base text-gray-700 tabular-nums @min-[40rem]:p-4 data-[plan-active=Standard]:bg-hub/5" data-side={side}>
-                      {plans.map((plan) => (
-                        <div data-plan={plan.dataKey}>
-                          <span class="sr-only">{`${plan.brand}${plan.tier ? ` ${plan.tier}` : ''}: `}</span>
-                          <ComparisonValue lang={lang} row={row} plan={plan} />
-                        </div>
-                      ))}
-                    </dd>
-                  ))}
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
+        {sections.map((section) => <section>
+          <h3 class="border-b border-gray-200 bg-gray-100 px-4 py-3 text-center font-headline text-base font-semibold text-hub @min-[40rem]:text-left">
+            {t(lang, section.SectionKey)}
+          </h3>
+          <dl>
+            {section.Rows.map((row) => <div class="grid grid-cols-2 border-b border-gray-200 last:border-b-0 @min-[40rem]:grid-cols-[2fr_1fr_1fr]">
+              <dt class="col-span-full px-4 pt-4 pb-2 text-center font-medium @min-[40rem]:col-span-1 @min-[40rem]:py-4 @min-[40rem]:text-left">
+                {t(lang, row.LabelKey)}
+                {row.TooltipKey && (
+                  <p class="mt-1 text-base font-normal text-pretty text-gray-700 [&_a]:text-hub [&_a]:underline" set:html={t(lang, row.TooltipKey)} />
+                )}
+              </dt>
+              {sides.map((side) => <dd
+                class="flex min-w-0 items-center justify-center px-2 py-3 text-center text-base text-gray-700 tabular-nums data-[plan-active=Standard]:bg-hub/5 @min-[40rem]:p-4"
+                data-side={side}
+              >
+                {plans.map((plan) => <div data-plan={plan.dataKey}>
+                  <span class="sr-only">{`${plan.brand}${plan.tier ? ` ${plan.tier}` : ''}: `}</span>
+                  <ComparisonValue lang={lang} row={row} plan={plan} />
+                </div>)}
+              </dd>)}
+            </div>)}
+          </dl>
+        </section>)}
         <div class="grid grid-cols-2 border-t border-gray-200 @min-[40rem]:grid-cols-[2fr_1fr_1fr]">
           <div class="@max-[40rem]:hidden"></div>
-          {sides.map((side) => (
-            <div class="min-w-0 p-3 text-center @min-[40rem]:p-4 data-[plan-active=Standard]:bg-hub/5" data-side={side}>
-              {plans.map((plan) => (
-                <div data-plan={plan.dataKey} class="flex h-full flex-col gap-3">
-                  <h3 class={`mx-auto w-fit rounded-full px-3 py-1 text-base font-medium ${plan.dataKey === 'Cryptomator' ? 'bg-primary/10 text-green-700' : 'bg-hub/10 text-hub'}`}>{label(plan)}</h3>
-                  <div class="grow">
-                    <ComparisonPrice lang={lang} plan={plan} />
-                  </div>
-                  <ComparisonAction lang={lang} plan={plan} />
-                </div>
-              ))}
-            </div>
-          ))}
+          {sides.map((side) => <div class="min-w-0 p-3 text-center data-[plan-active=Standard]:bg-hub/5 @min-[40rem]:p-4" data-side={side}>
+            {plans.map((plan) => <div data-plan={plan.dataKey} class="flex h-full flex-col gap-3">
+              <h3
+                class={`mx-auto w-fit rounded-full px-3 py-1 text-base font-medium ${plan.dataKey === 'Cryptomator' ? 'bg-primary/10 text-green-700' : 'bg-hub/10 text-hub'}`}
+              >
+                {label(plan)}
+              </h3>
+              <div class="grow">
+                <ComparisonPrice lang={lang} plan={plan} />
+              </div>
+              <ComparisonAction lang={lang} plan={plan} />
+            </div>)}
+          </div>)}
         </div>
       </div>
     </div>
@@ -108,65 +127,69 @@ const label = (plan: (typeof plans)[number]) => plan.tier || plan.brand;
           <thead>
             <tr>
               <td class="compare-th w-[28%] px-5 py-3.5 text-left"><span class="sr-only">{t(lang, 'pricing_compare_features')}</span></td>
-              {plans.map((plan) => (
-                <th scope="col" class={`compare-th px-4 py-3.5 text-center${plan.dataKey === 'Standard' ? ' bg-linear-to-b from-hub/10 to-hub/10 border-t-[3px] border-t-hub' : ''}`}>
-                  <img src={plan.logo} class={`mx-auto mb-2 h-8 ${plan.logoAspect}`} alt="" />
-                  <p class={`mb-1 font-headline text-xs font-bold uppercase tracking-wide ${plan.brandColor}`}>{plan.brand}</p>
-                  {/* Cryptomator has no plan name; the empty line keeps its logo level with the Hub columns. */}
-                  <p class="font-headline font-medium">{plan.tier ? plan.tier : <Fragment set:html="&nbsp;" />}</p>
-                </th>
-              ))}
+              {plans.map((plan) => <th
+                scope="col"
+                class={`compare-th px-4 py-3.5 text-center${plan.dataKey === 'Standard' ? ' border-t-[3px] border-t-hub bg-linear-to-b from-hub/10 to-hub/10' : ''}`}
+              >
+                <img src={plan.logo} class={`mx-auto mb-2 h-8 ${plan.logoAspect}`} alt="" />
+                <p class={`mb-1 font-headline text-xs font-bold tracking-wide uppercase ${plan.brandColor}`}>{plan.brand}</p>
+                {/* Cryptomator has no plan name; the empty line keeps its logo level with the Hub columns. */}
+                <p class="font-headline font-medium">{plan.tier ? plan.tier : <Fragment set:html="&nbsp;" />}</p>
+              </th>)}
             </tr>
           </thead>
-          {sections.map((section, sectionIndex) => (
-            <tbody aria-label={t(lang, section.SectionKey)}>
-              <tr>
-                <td class="px-5 pb-1.5 pt-4">
-                  <h3 class="text-xs font-bold uppercase tracking-wide text-gray-700">{t(lang, section.SectionKey)}</h3>
-                </td>
-                {plans.map((plan) => (
-                  <td class={plan.dataKey === 'Standard' ? 'bg-hub/5' : undefined}></td>
-                ))}
-              </tr>
-              {section.Rows.map((row, rowIndex) => {
-                const tooltipId = `tooltip-compare-${sectionIndex}-${rowIndex}`;
-                return (
-                  <tr>
-                    <th scope="row" class="whitespace-normal border-t border-gray-200 px-5 py-3 text-left font-medium text-gray-700">
-                      {t(lang, row.LabelKey)}
-                      {row.TooltipKey && (
-                        <div class="has-tooltip">
-                          <i class="fa-solid fa-info-circle text-gray-700" tabindex="0" role="img" aria-label={t(lang, 'more_information')} aria-describedby={tooltipId}></i>
-                          <div id={tooltipId} role="tooltip" class="tooltip tooltip-center w-64 whitespace-normal rounded-sm bg-white p-3 text-sm font-normal shadow-md [&_a]:text-hub [&_a]:underline" set:html={t(lang, row.TooltipKey)} />
-                        </div>
-                      )}
-                    </th>
-                    {plans.map((plan) => (
-                      <td class={`border-t border-gray-200 px-4 py-3 text-center font-medium tabular-nums${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}>
-                        <ComparisonValue lang={lang} row={row} plan={plan} />
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          ))}
+          {sections.map((section, sectionIndex) => <tbody aria-label={t(lang, section.SectionKey)}>
+            <tr>
+              <td class="px-5 pt-4 pb-1.5">
+                <h3 class="text-xs font-bold tracking-wide text-gray-700 uppercase">{t(lang, section.SectionKey)}</h3>
+              </td>
+              {plans.map((plan) => (
+                <td class={plan.dataKey === 'Standard' ? 'bg-hub/5' : undefined}></td>
+              ))}
+            </tr>
+            {section.Rows.map((row, rowIndex) => {
+              const tooltipId = `tooltip-compare-${sectionIndex}-${rowIndex}`;
+              return <tr>
+                <th scope="row" class="border-t border-gray-200 px-5 py-3 text-left font-medium whitespace-normal text-gray-700">
+                  {t(lang, row.LabelKey)}
+                  {row.TooltipKey && <div class="has-tooltip">
+                    <i
+                      class="fa-solid fa-info-circle text-gray-700"
+                      tabindex="0"
+                      role="img"
+                      aria-label={t(lang, 'more_information')}
+                      aria-describedby={tooltipId}
+                    ></i>
+                    <div
+                      id={tooltipId}
+                      role="tooltip"
+                      class="tooltip tooltip-center w-64 rounded-sm bg-white p-3 text-sm font-normal whitespace-normal shadow-md [&_a]:text-hub [&_a]:underline"
+                      set:html={t(lang, row.TooltipKey)}
+                    />
+                  </div>}
+                </th>
+                {plans.map((plan) => <td
+                  class={`border-t border-gray-200 px-4 py-3 text-center font-medium tabular-nums${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}
+                >
+                  <ComparisonValue lang={lang} row={row} plan={plan} />
+                </td>)}
+              </tr>;
+            })}
+          </tbody>)}
           <tfoot>
             <tr>
               <td class="border-t border-gray-200"></td>
-              {plans.map((plan) => (
-                <td class={`border-t border-gray-200 px-4 pt-4 text-center align-top whitespace-normal${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}>
-                  <ComparisonPrice lang={lang} plan={plan} />
-                </td>
-              ))}
+              {plans.map((plan) => <td
+                class={`border-t border-gray-200 px-4 pt-4 text-center align-top whitespace-normal${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}
+              >
+                <ComparisonPrice lang={lang} plan={plan} />
+              </td>)}
             </tr>
             <tr>
               <td></td>
-              {plans.map((plan) => (
-                <td class={`px-4 pb-4 pt-3 text-center align-top whitespace-normal${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}>
-                  <ComparisonAction lang={lang} plan={plan} />
-                </td>
-              ))}
+              {plans.map((plan) => <td class={`px-4 pt-3 pb-4 text-center align-top whitespace-normal${plan.dataKey === 'Standard' ? ' bg-hub/5' : ''}`}>
+                <ComparisonAction lang={lang} plan={plan} />
+              </td>)}
             </tr>
           </tfoot>
         </table>
