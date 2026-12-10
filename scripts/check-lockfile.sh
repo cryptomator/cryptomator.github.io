@@ -15,10 +15,13 @@ if [ ! -f "$LOCK_FILE" ]; then
   exit 2
 fi
 
+# The lockfile holds two YAML documents: pnpm's own pinned binaries, then
+# the project's dependencies. `yq ea` collects each check across both.
+
 # Check 1: every packages.*.resolution must contain only the "integrity"
 # key. Any other key (tarball, repo, directory, type, commit, url, path)
 # means the resolution points at a non-registry source.
-bad_resolutions=$(yq '
+bad_resolutions=$(yq ea '
   [.packages // {} | to_entries[]
    | select(.value.resolution | keys - ["integrity"] | length > 0)
    | .key]
@@ -28,7 +31,7 @@ bad_resolutions=$(yq '
 # range, not a non-registry protocol.
 BAD_PROTOCOL_REGEX='^(git\+|git://|github:|file:|link:|workspace:|https?://)'
 
-bad_specs=$(REGEX="$BAD_PROTOCOL_REGEX" yq '
+bad_specs=$(REGEX="$BAD_PROTOCOL_REGEX" yq ea '
   [.importers // {} | .. | (.specifier? // "") | select(test(strenv(REGEX)))]
   + [.importers // {} | .. | (.version? // "") | select(test(strenv(REGEX)))]
 ' "$LOCK_FILE")

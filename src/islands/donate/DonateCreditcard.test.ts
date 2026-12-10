@@ -23,6 +23,8 @@ class AltchaStub extends HTMLElement {
   }
 }
 customElements.define('altcha-widget', AltchaStub);
+// altcha creates its global before it defines the element; Captcha writes its strings there.
+globalThis.$altcha = { i18n: { get: () => undefined, set: () => undefined } } as unknown as typeof $altcha;
 
 const PREPARE = 'POST /donations/stripe/payments/prepare';
 const RECURRING = 'POST /donations/stripe/subscriptions/checkout';
@@ -41,7 +43,6 @@ async function mount(routes: Parameters<typeof fakeApi>[0], href = 'https://cryp
     m,
     successMessage: 'thanks',
     altchaStrings: {},
-    workerUrl: '/worker.js',
   }).mount(root);
   await settle();
   document.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((checkbox) => checkbox.click());

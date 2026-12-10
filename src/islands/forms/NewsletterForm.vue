@@ -20,7 +20,6 @@ const props = defineProps<{
   buttonClass: string;
   umamiEvent: string;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const form = useTemplateRef<HTMLFormElement>('form');
@@ -68,7 +67,6 @@ function subscribe() {
         <Captcha
           ref="captcha"
           :challenge-url="`${apiBaseUrl}/connect/newsletter/challenge`"
-          :worker-url="workerUrl"
           :strings="altchaStrings"
           @statechange="captchaState = $event"
           @verified="data.captcha = $event"

@@ -27,7 +27,6 @@ const props = defineProps<{
   m: Record<string, string>;
   successEmoji: string;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const form = useTemplateRef<HTMLFormElement>('form');
@@ -177,7 +176,6 @@ onMounted(() => {
                   <Captcha
                     ref="captcha"
                     :challenge-url="`${apiBaseUrl}/connect/contact/challenge`"
-                    :worker-url="workerUrl"
                     :strings="altchaStrings"
                     @statechange="captchaState = $event"
                     @verified="submitData.captcha = $event"
@@ -284,7 +282,6 @@ onMounted(() => {
         button-class="btn-primary"
         umami-event="webinar-newsletter-form"
         :altcha-strings="altchaStrings"
-        :worker-url="workerUrl"
       />
     </section>
   </div>

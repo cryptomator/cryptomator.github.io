@@ -4,7 +4,6 @@ import { altchaStrings, type AltchaMessages } from './altcha-strings';
 
 const props = defineProps<{
   challengeUrl: string;
-  workerUrl: string;
   /** Solves on this trigger (e.g. `onload`) instead of the floating widget's form-submit interception. */
   auto?: string;
   strings: AltchaMessages;
@@ -24,10 +23,9 @@ interface AltchaWidget extends HTMLElement {
 const widget = ref<AltchaWidget>();
 /** The widget has mounted: its methods exist and its form's submit interception is attached. */
 const ready = ref(false);
-const stringsAttribute = computed(() => altchaStrings(props.strings));
-// Only the mode that applies is passed: a bound `undefined` would reach the widget as a property and replace its
-// default, and a floating widget intercepts its form's submit only while `auto` keeps that default.
-const mode = computed(() => (props.auto ? { auto: props.auto } : { floating: 'auto' }));
+// Only the mode that applies is passed: a floating widget intercepts its form's submit only while `auto` is unset,
+// and a bound `undefined` would reach the widget as a property.
+const mode = computed(() => (props.auto ? { auto: props.auto } : { display: 'floating' }));
 
 function onStateChange(event: Event) {
   const { state, payload } = (event as CustomEvent<{ state: string; payload?: string }>).detail;
@@ -43,6 +41,12 @@ onMounted(() => {
   if (typeof widget.value?.getState === 'function') {
     ready.value = true;
   }
+  // altcha reads its strings from a global store per language, which its script creates before it defines the element.
+  void customElements.whenDefined('altcha-widget').then(() => {
+    const lang = document.documentElement.lang;
+    const { i18n } = globalThis.$altcha;
+    i18n.set(lang, { ...i18n.get(lang), ...altchaStrings(props.strings) });
+  });
 });
 
 defineExpose({
@@ -55,12 +59,9 @@ defineExpose({
 <template>
   <altcha-widget
     ref="widget"
-    :challengeurl="challengeUrl"
-    :workerurl="workerUrl"
-    hidelogo=""
-    hidefooter=""
+    :challenge="challengeUrl"
+    configuration='{"hideLogo":true,"hideFooter":true}'
     v-bind="mode"
-    :strings="stringsAttribute"
     @statechange="onStateChange"
     @load="ready = true"
   ></altcha-widget>

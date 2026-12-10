@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
@@ -58,7 +57,6 @@ const m = messages(lang, [
     m={m}
     successEmoji={emojify(':love_letter:')}
     altchaStrings={messages(lang, ALTCHA_KEYS)}
-    workerUrl={workerUrl}
   />
   <AltchaScripts slot="script" />
 </BaseLayout>

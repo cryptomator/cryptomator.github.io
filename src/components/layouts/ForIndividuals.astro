@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HeroWave from '@/components/HeroWave.astro';
@@ -349,7 +348,6 @@ const faq = await Promise.all(
       buttonClass="btn-primary"
       umamiEvent="for-individuals-newsletter-form"
       altchaStrings={messages(lang, ALTCHA_KEYS)}
-      workerUrl={workerUrl}
     />
 
     <div class="flex justify-center gap-2">

@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HubManaged from '@/islands/hub-managed/HubManaged.vue';
@@ -74,7 +73,6 @@ const m = messages(lang, [
       downloadsUrl={`${languagePrefix(lang)}/downloads/`}
       m={m}
       altchaStrings={messages(lang, ALTCHA_KEYS)}
-      workerUrl={workerUrl}
     />
   </section>
 

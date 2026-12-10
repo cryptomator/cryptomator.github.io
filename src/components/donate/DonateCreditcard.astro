@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import DonateCreditcard from '@/islands/donate/DonateCreditcard.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import type { Lang } from '@/lib/content';
@@ -38,5 +37,4 @@ const m = messages(lang, [
   m={m}
   successMessage={`${emojify(':+1:')} ${t(lang, 'donate_creditcard_once_success')}`}
   altchaStrings={messages(lang, ALTCHA_KEYS)}
-  workerUrl={workerUrl}
 />

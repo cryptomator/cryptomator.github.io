@@ -14,7 +14,6 @@ const props = defineProps<{
   downloadsUrl: string;
   m: Record<string, string>;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const form = useTemplateRef<HTMLFormElement>('form');
@@ -229,7 +228,6 @@ onMounted(() => {
               <Captcha
                 ref="captcha"
                 :challenge-url="`${apiBaseUrl}/managed/challenge`"
-                :worker-url="workerUrl"
                 :strings="altchaStrings"
                 @statechange="captchaState = $event"
                 @verified="submitData.captcha = $event"

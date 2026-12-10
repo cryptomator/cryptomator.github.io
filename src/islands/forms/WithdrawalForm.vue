@@ -9,7 +9,6 @@ const props = defineProps<{
   apiBaseUrl: string;
   m: Record<string, string>;
   altchaStrings: AltchaMessages;
-  workerUrl: string;
 }>();
 
 const form = useTemplateRef<HTMLFormElement>('form');
@@ -117,7 +116,6 @@ function onSubmit() {
               <Captcha
                 ref="captcha"
                 :challenge-url="`${apiBaseUrl}/connect/contact/challenge`"
-                :worker-url="workerUrl"
                 :strings="altchaStrings"
                 @statechange="captchaState = $event"
                 @verified="submitData.captcha = $event"

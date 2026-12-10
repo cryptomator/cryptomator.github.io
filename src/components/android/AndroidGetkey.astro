@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import AndroidGetkey from '@/islands/checkout/AndroidGetkey.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import type { Lang } from '@/lib/content';
@@ -41,5 +40,4 @@ const m = messages(lang, [
   m={m}
   successTitle={`${emojify(':+1:')} ${t(lang, 'android_getkey_success_title')}`}
   altchaStrings={messages(lang, ALTCHA_KEYS)}
-  workerUrl={workerUrl}
 />

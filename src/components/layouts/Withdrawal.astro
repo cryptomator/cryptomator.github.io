@@ -1,5 +1,4 @@
 ---
-import workerUrl from 'altcha/worker?url';
 import WithdrawalForm from '@/islands/forms/WithdrawalForm.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -41,7 +40,7 @@ const m = messages(lang, [
       <p class="lead">{page.params.description}</p>
     </header>
 
-    <WithdrawalForm client:load apiBaseUrl={params.apiBaseUrl} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} workerUrl={workerUrl}>
+    <WithdrawalForm client:load apiBaseUrl={params.apiBaseUrl} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)}>
       <OtherContactLinks slot="sidebar" lang={lang} />
     </WithdrawalForm>
   </section>
