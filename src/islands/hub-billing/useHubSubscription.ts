@@ -286,9 +286,12 @@ export function useHubSubscription(
       status: subscription.status,
       seats: subscription.seats,
       current_period_end: subscription.current_period_end,
-      // the api reports a Paddle Billing pause as PAUSED as soon as it is scheduled for the period's end,
+      // the api reports a Paddle Billing or Paddle Classic pause as PAUSED as soon as it is scheduled for the period's end,
       // so a period still running tells a scheduled pause from one in effect
-      pauseScheduled: subscription.processor === 'PADDLE' && subscription.status === 'PAUSED' && new Date(subscription.current_period_end!) > new Date(),
+      pauseScheduled:
+        (subscription.processor === 'PADDLE' || subscription.processor === 'PADDLE_CLASSIC') &&
+        subscription.status === 'PAUSED' &&
+        new Date(subscription.current_period_end!) > new Date(),
     };
     data.quantity = subscription.seats;
     data.state = 'EXISTING_CUSTOMER';

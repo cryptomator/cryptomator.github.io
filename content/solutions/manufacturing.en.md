@@ -1,6 +1,5 @@
 ---
 title: "Manufacturing"
-type: "solutions"
 cardtitle: "Manufacturing"
 cardtext: "Enterprise-grade encryption for production data and intellectual property"
 cardicon: "fa-solid fa-industry"

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
-import { langData, type Data } from '@/lib/data';
+import { langData } from '@/lib/data';
 import { pageOf } from '@/lib/page';
 
 interface Props {
@@ -11,7 +11,16 @@ interface Props {
 const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`comparisons/_index.${lang}`));
 const pages = regularPages('comparisons', lang).filter(isListed).sort(byDefaultOrder);
-const categories: Record<string, Data>[] = langData(lang, 'comparisons');
+const categories = langData(lang, 'comparisons');
+for (const comparison of pages) {
+  for (const category of categories) {
+    for (const feature of category.Features) {
+      if (comparison.data.comparison?.[category.Key]?.[feature.Key] === undefined) {
+        throw new Error(`Content entry "${comparison.id}" has no comparison.${category.Key}.${feature.Key}, which data/${lang}/comparisons.yaml lists`);
+      }
+    }
+  }
+}
 ---
 
 <BaseLayout page={page}>
@@ -37,7 +46,7 @@ const categories: Record<string, Data>[] = langData(lang, 'comparisons');
               <tr>
                 <td class="p-2 text-xs leading-relaxed font-bold lg:p-4 lg:text-sm" colspan={pages.length + 1} set:html={category.Content} />
               </tr>
-              {category.Features.map((feature: Record<string, string>) => <Fragment>
+              {category.Features.map((feature) => <Fragment>
                 <tr>
                   <td class="p-2 text-xs leading-relaxed lg:p-4 lg:text-sm">
                     {feature.Explanation ? (

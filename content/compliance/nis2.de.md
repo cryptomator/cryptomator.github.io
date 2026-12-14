@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 2
 
 title: "NIS2-Richtlinie: Höhere Standards für Cyber-Sicherheit ab Oktober 2024"

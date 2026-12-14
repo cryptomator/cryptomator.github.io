@@ -20,7 +20,7 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const faq = await Promise.all(
-  langData(lang, 'pricing_teams_faq').map(async (item: { Question: string; Answer: string }) => ({
+  langData(lang, 'pricing_teams_faq').map(async (item) => ({
     question: item.Question,
     answer: await markdownify(item.Answer, entry),
   })),
@@ -157,7 +157,7 @@ const m = messages(lang, [
 ]);
 ---
 
-<BaseLayout page={page}>
+<BaseLayout page={page} hubSession autoTrack={false}>
   <AltchaStylesheet slot="preloads" />
   <div class="container pt-12 pb-24">
     <HubBilling

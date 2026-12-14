@@ -1,0 +1,13 @@
+---
+import ForTeams from '@/components/layouts/ForTeams.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`for-teams.${routeLang(Astro.params)}`);
+---
+
+<ForTeams entry={entry} />

@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 2
 
 title: "Encrypt Cloud Storage: How Open Source Strengthens Security"

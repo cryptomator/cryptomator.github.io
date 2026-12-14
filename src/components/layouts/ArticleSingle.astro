@@ -1,6 +1,6 @@
 ---
-import { render } from 'astro:content';
 import DisclosureScript from '@/components/DisclosureScript.astro';
+import EntryContent from '@/components/EntryContent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
 import { pageOf } from '@/lib/page';
@@ -12,14 +12,13 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { params } = page;
-const { Content } = await render(entry);
 const hasDisclosure = entry.body?.includes('data-disclosure');
 ---
 
-<BaseLayout page={page}>
+<BaseLayout page={page} article>
   <div class="container-prose py-12">
     <article class="prose prose-sm max-w-none md:prose md:max-w-none">
-      <Content />
+      <EntryContent entry={entry} />
     </article>
     {params.ctatitle && params.ctatext && params.ctalink && params.ctabutton && <section class="mx-auto py-12 text-center">
       <h3 class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">{params.ctatitle}</h3>

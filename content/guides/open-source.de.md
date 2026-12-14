@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 2
 
 title: "Cloud-Speicher verschlüsseln: Wie Open Source die Sicherheit stärkt"

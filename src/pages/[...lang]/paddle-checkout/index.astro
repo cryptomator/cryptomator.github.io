@@ -1,0 +1,13 @@
+---
+import PaddleCheckout from '@/components/layouts/PaddleCheckout.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`paddle-checkout.${routeLang(Astro.params)}`);
+---
+
+<PaddleCheckout entry={entry} />

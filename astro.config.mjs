@@ -1,15 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { unified } from '@astrojs/markdown-remark';
 import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 import aliases from './src/integrations/aliases.mjs';
-import blockWhitespace from './src/integrations/block-whitespace.mjs';
 import cspMeta from './src/integrations/csp-meta.mjs';
+import hubSession from './src/integrations/hub-session.mjs';
 import sitemapCheck from './src/integrations/sitemap-check.mjs';
 import sri from './src/integrations/sri.mjs';
 import vendorAssets from './src/integrations/vendor-assets.mjs';
-import { markdownOptions } from './src/lib/markdown/options.mjs';
 
 // Sources and directives both policies share: the production <meta> (`security.csp`) and the dev/preview header. Kept
 // in one place so a host reaches both. connect-src differs on purpose: production gets the build mode's api and Paddle
@@ -46,6 +44,8 @@ export default defineConfig({
   site: 'https://cryptomator.org',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Two routes that produce the same URL fail the build; by default Astro only warns and keeps the higher-priority route.
+  prerenderConflictBehavior: 'error',
   // Hugo kept the whitespace between inline elements, which renders as a space; compression drops it.
   compressHTML: false,
   server: {
@@ -84,19 +84,14 @@ export default defineConfig({
     vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('altcha-') } } }),
     sitemapCheck(),
     aliases(),
-    blockWhitespace(),
     cspMeta(),
+    hubSession(),
     sri(),
     vendorAssets(),
   ],
-  markdown: {
-    syntaxHighlight: markdownOptions.syntaxHighlight,
-    processor: unified({
-      smartypants: markdownOptions.smartypants,
-      remarkPlugins: markdownOptions.remarkPlugins,
-      rehypePlugins: markdownOptions.rehypePlugins,
-    }),
-  },
+  // Pages render Markdown with the site's own processor (`src/lib/markdown.ts`). The content layer still
+  // compiles every entry into a lazy module nothing renders; without this, Shiki would highlight its code there.
+  markdown: { syntaxHighlight: false },
   vite: {
     plugins: [tailwindcss()],
     // Keeps every `?url` asset a file of its own, so each one gets a stable URL and SRI hash.

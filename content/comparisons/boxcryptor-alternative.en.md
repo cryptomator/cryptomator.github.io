@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 2
 
 title: "Free Alternative to Boxcryptor: Cryptomator"
@@ -20,8 +19,7 @@ comparison:
   header: |
     <div class="inline-flex flex-col-reverse gap-2 items-center">
       <div class="font-normal">
-        <span>Boxcryptor</span>
-        <div class="has-tooltip">
+        <span>Boxcryptor</span><div class="has-tooltip">
           <i class="fa-solid fa-info-circle text-gray-600"></i>
           <div class="tooltip tooltip-center rounded-sm shadow-md bg-white text-xs w-max max-w-3xs p-2">
             Boxcryptor has been acquired by Dropbox in November 2022, but continues to support existing customers through the duration of their contracts.
@@ -204,8 +202,7 @@ Let's now compare the visible features. The following table shows you the simila
     </tr>
     <tr>
       <td class="font-p p-4">
-        <span>Restore password without email address ("offline key recovery")</span>
-        <div class="has-tooltip">
+        <span>Restore password without email address ("offline key recovery")</span><div class="has-tooltip">
           <i class="fa-solid fa-info-circle text-gray-600"></i>
           <div class="tooltip tooltip-center rounded-sm shadow-md bg-white text-xs w-max max-w-xs p-2">Your data is not stored in mails with an email account provider, which further increases security.</div>
         </div>

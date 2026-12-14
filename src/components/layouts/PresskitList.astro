@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import EntryContent from '@/components/EntryContent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
 import { pageOf } from '@/lib/page';
@@ -10,26 +10,21 @@ interface Props {
 
 const { lang } = Astro.props;
 const page = await pageOf(pageEntry(`presskit/_index.${lang}`));
-const articles = await Promise.all(
-  regularPages('presskit', lang)
-    .filter(isListed)
-    .sort(byDefaultOrder)
-    .map(async (article) => ({ article, Content: (await render(article)).Content })),
-);
+const articles = regularPages('presskit', lang).filter(isListed).sort(byDefaultOrder);
 ---
 
 <BaseLayout page={page}>
   <div class="container py-12">
     <nav class="fixed hidden md:block">
       <h1 class="font-h1 mb-8 text-3xl">{page.title}</h1>
-      {articles.map(({ article }) => <a class="text-link my-4 block" href={`#${article.data.anchor}`}>{article.data.title}</a>)}
+      {articles.map((article) => <a class="text-link my-4 block" href={`#${article.data.anchor}`}>{article.data.title}</a>)}
     </nav>
 
     <div class="prose prose-sm max-w-none md:prose md:ml-auto md:w-2/3 md:max-w-none lg:w-3/4">
       <h1 class="md:hidden">{page.title}</h1>
-      {articles.map(({ article, Content }) => <article id={article.data.anchor}>
+      {articles.map((article) => <article id={article.data.anchor}>
         <h2>{article.data.title}</h2>
-        <Content />
+        <EntryContent entry={article} />
       </article>)}
     </div>
   </div>

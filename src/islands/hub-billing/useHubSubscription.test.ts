@@ -518,6 +518,11 @@ describe('useHubSubscription', () => {
       expect(href).toBe('https://hub.test/app?session=s1');
     });
 
+    it.each(['PADDLE', 'PADDLE_CLASSIC'])('reports a %s pause in a running period as scheduled', async (processor) => {
+      const { data } = await manage({}, processor, 'PAUSED');
+      expect(data.details!.pauseScheduled).toBe(true);
+    });
+
     it('resumes a paused subscription, then returns to the Hub', async () => {
       const { api, hub, data } = await manage({}, 'PADDLE_CLASSIC', 'PAUSED');
       expect(data.details!.status).toBe('PAUSED');

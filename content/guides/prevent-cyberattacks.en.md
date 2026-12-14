@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 4
 
 title: "Cybersecurity After the Microsoft Hacks: How Companies and Individuals Can Protect Themselves Effectively"

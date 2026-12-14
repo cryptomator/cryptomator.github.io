@@ -1,6 +1,5 @@
 ---
 title: "Health Care"
-type: "solutions"
 description: "Protect patient records, medical images, and clinical files with client-side encryption. Cryptomator Hub helps clinics keep health data private and compliant."
 faq_key: "solutions_health_care_faq"
 cardtitle: "Healthcare"

@@ -1,0 +1,12 @@
+---
+import type { Entry } from '@/lib/content';
+import { renderEntry } from '@/lib/markdown';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+---
+
+<Fragment set:html={await renderEntry(entry)} />

@@ -1,6 +1,5 @@
 ---
 title: "Betriebsräte"
-type: "solutions"
 description: "Sitzungsprotokolle, Beschwerdefälle und Verhandlungen bleiben vertraulich, auch vor der Unternehmens-IT. Cryptomator Hub gibt Betriebsräten unabhängigen, verschlüsselten Speicher."
 faq_key: "solutions_works_councils_faq"
 cardtitle: "Betriebsräte"

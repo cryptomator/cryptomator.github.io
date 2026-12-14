@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import EntryContent from '@/components/EntryContent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
 import { pageOf } from '@/lib/page';
@@ -11,7 +11,6 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { params } = page;
-const { Content } = await render(entry);
 ---
 
 <BaseLayout page={page}>
@@ -22,7 +21,7 @@ const { Content } = await render(entry);
         <p class="lead">{params.description}</p>
       </header>
       <div class="prose prose-sm max-w-none md:prose md:max-w-none">
-        <Content />
+        <EntryContent entry={entry} />
       </div>
     </article>
     {params.ctalink && params.ctatext && <p class="mt-8 text-center">

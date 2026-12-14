@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 1
 
 title: "Encrypt Dropbox: Protect Your Data Securely With Cryptomator"

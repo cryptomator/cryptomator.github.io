@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import googlePlayBadge from '@/assets/img/downloads/googleplay-badge.png';
 import { params } from '@/lib/params';
 ---
 
@@ -17,7 +19,7 @@ import { params } from '@/lib/params';
         <p class="font-p mb-4 text-sm">Minimum: {params.releases['android'].requiredOS}</p>
       </div>
       <a href="https://play.google.com/store/apps/details?id=org.cryptomator.freemium&hl=en" role="button" data-umami-event="downloads-android-googleplay">
-        <img class="mx-auto mb-4 h-10" src="/img/downloads/googleplay-badge.png" alt="Google Play" />
+        <Picture class="mx-auto mb-4 h-10 w-auto" src={googlePlayBadge} formats={['avif', 'webp']} alt="Google Play" loading="eager" />
       </a>
       <p class="font-p text-sm">
         A full version without in-app purchases is available

@@ -1,6 +1,6 @@
 ---
-import { byDefaultOrder, dirOf, getPage, isListed, permalink, regularPages, type Entry } from '@/lib/content';
-import { sharedData, type Data } from '@/lib/data';
+import { byDefaultOrder, dirOf, getPage, isListed, permalink, regularPages } from '@/lib/content';
+import { sharedData } from '@/lib/data';
 import { labels, languagePrefix, paginatedPath, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { isHubNav, type Page } from '@/lib/page';
@@ -25,28 +25,25 @@ const prefix = languagePrefix(lang);
 const webinarPath = `${prefix}/webinar/`;
 const umamiName = (path: string) => path.replace(/^.*\/([^/]+)\/?$/, '$1');
 
-const navItems = (sharedData('nav') as Data[]).map((item) => {
-  if (item.DropdownFromSection) {
+const navItems = sharedData('nav').map((item) => {
+  if ('DropdownFromSection' in item) {
     const section = getPage(item.Path, lang);
     const children = section
       ? regularPages(dirOf(section), lang)
           .filter(isListed)
           .sort(byDefaultOrder)
-          .filter((child: Entry) => !child.data.comingsoon)
+          .filter((child) => !child.data.comingsoon)
       : [];
-    return { kind: 'section', section, children };
+    return { kind: 'section' as const, section, children };
   }
-  if (item.Dropdown) {
+  if ('Dropdown' in item) {
     return {
-      kind: 'dropdown',
+      kind: 'dropdown' as const,
       title: item.Title,
-      items: item.Dropdown.map((dropdownItem: Record<string, unknown>) => ({
-        ...dropdownItem,
-        target: dropdownItem.Path ? getPage(dropdownItem.Path as string, lang) : undefined,
-      })),
+      items: item.Dropdown.map((dropdownItem) => ('Path' in dropdownItem ? { ...dropdownItem, target: getPage(dropdownItem.Path, lang) } : dropdownItem)),
     };
   }
-  return { kind: 'page', target: item.Path ? getPage(item.Path, lang) : undefined };
+  return { kind: 'page' as const, target: getPage(item.Path, lang) };
 });
 
 const translations = page.translations.map((translation) => ({ ...translation, url: paginatedPath(translation.path, page.pageNumber) }));
@@ -134,8 +131,8 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
               </button>
               <div class="absolute">
                 <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
-                  {item.items.map((dropdownItem: Record<string, Data>) => {
-                    if (dropdownItem.Path) {
+                  {item.items.map((dropdownItem) => {
+                    if ('Path' in dropdownItem) {
                       return (
                         dropdownItem.target && <li>
                           <a href={permalink(dropdownItem.target)} class={navLinkClass} data-umami-event={`nav-${umamiName(permalink(dropdownItem.target))}`}>
@@ -145,7 +142,7 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
                         </li>
                       );
                     }
-                    if (dropdownItem.URL) {
+                    if ('URL' in dropdownItem) {
                       return <li>
                         <a href={dropdownItem.URL} target="_blank" rel="noopener" class={navLinkClass} data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
                           <span>{t(lang, dropdownItem.Title)}</span>
@@ -239,8 +236,8 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
           <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
             {t(lang, item.title)}
           </div>
-          {item.items.map((dropdownItem: Record<string, Data>) => {
-            if (dropdownItem.Path) {
+          {item.items.map((dropdownItem) => {
+            if ('Path' in dropdownItem) {
               return (
                 dropdownItem.target && <a
                   class={mobileLinkClass}
@@ -252,7 +249,7 @@ const badgeClass = 'inline-flex px-2 py-1 rounded-full text-xs font-medium track
                 </a>
               );
             }
-            if (dropdownItem.URL) {
+            if ('URL' in dropdownItem) {
               return <a class={mobileLinkClass} href={dropdownItem.URL} target="_blank" rel="noopener" data-umami-event={`nav-${dropdownItem.UmamiEvent}`}>
                 <span>{t(lang, dropdownItem.Title)}</span>
                 <i class="fa-solid fa-external-link ml-2"></i>

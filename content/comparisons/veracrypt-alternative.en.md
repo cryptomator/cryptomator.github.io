@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 3
 
 title: "Alternative to VeraCrypt: Cryptomator"

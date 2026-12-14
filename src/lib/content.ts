@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { listed, published, rendered } from './publication.mjs';
 import { applyCascade } from './content-files.mjs';
+import { contentPathLookup } from './content-links.mjs';
 import { pageIds, permalinkOf, splitId } from './permalinks.mjs';
 import { sourceOf } from './dates';
 
@@ -28,12 +29,17 @@ export function permalink(entry: Entry): string {
   return encodeURI(routePath(entry));
 }
 
+/** Each published entry's permalink, looked up by content path for Markdown links. */
+export const contentLinks = contentPathLookup(
+  // `isPublished` first: `permalink` throws on an undated draft post.
+  entries.map((entry) => ({ id: entry.id, url: isPublished(entry) ? permalink(entry) : undefined })),
+);
+
 /** Hugo's `.Site.GetPage`: a page or section by its content path, in one language. */
 export function getPage(path: string, lang: Lang): Entry | undefined {
-  const entry = pageIds(path, lang)
+  return pageIds(path, lang)
     .map((id) => byId.get(id))
-    .find(Boolean);
-  return entry && isPublished(entry) ? entry : undefined;
+    .find((entry) => entry && isPublished(entry));
 }
 
 /** The entry behind a fixed route; fails the build when the entry would not be rendered. */

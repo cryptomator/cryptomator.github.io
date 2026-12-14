@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 5
 
 title: "Alternative zu AxCrypt: Cryptomator"

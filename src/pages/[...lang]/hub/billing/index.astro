@@ -1,0 +1,13 @@
+---
+import HubBilling from '@/components/layouts/HubBilling.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`hub-billing.${routeLang(Astro.params)}`);
+---
+
+<HubBilling entry={entry} />

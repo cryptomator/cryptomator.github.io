@@ -1,6 +1,5 @@
 ---
 title: "Recht"
-type: "solutions"
 description: "Halte Mandatsakten, Verträge und vertrauliche Kommunikation in jeder Cloud verschlüsselt. Cryptomator Hub bietet Kanzleien Zero-Knowledge-Schutz und Zugriffskontrolle."
 faq_key: "solutions_legal_faq"
 cardtitle: "Recht"

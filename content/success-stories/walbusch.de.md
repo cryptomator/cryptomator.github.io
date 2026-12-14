@@ -1,6 +1,5 @@
 ---
 title: "Walbusch Erfolgsgeschichte"
-type: "success-stories"
 
 # Card Display
 cardtitle: "Walbusch: Sichere Daten mit Cryptomator Hub"

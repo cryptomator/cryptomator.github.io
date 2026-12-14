@@ -1,0 +1,13 @@
+---
+import DefaultSingle from '@/components/layouts/DefaultSingle.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`terms.${routeLang(Astro.params)}`);
+---
+
+<DefaultSingle entry={entry} />

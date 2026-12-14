@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import EntryContent from '@/components/EntryContent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPage, permalink, type Entry } from '@/lib/content';
 import { isoDay } from '@/lib/dates';
@@ -15,7 +15,6 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang, params } = page;
 const blog = getPage('/blog', lang)!;
-const { Content } = await render(entry);
 const englishPath = lang === 'en' ? page.path : page.translations.find((translation) => translation.lang === 'en')?.path;
 const discourseEmbedUrl = params.discourseEmbedUrl || (englishPath ? absoluteUrl(englishPath, Astro.site!) : '');
 ---
@@ -49,7 +48,7 @@ const discourseEmbedUrl = params.discourseEmbedUrl || (englishPath ? absoluteUrl
       <hr class="my-8" />
 
       <div class="prose prose-sm max-w-none md:prose md:max-w-none">
-        <Content />
+        <EntryContent entry={entry} />
       </div>
     </article>
 

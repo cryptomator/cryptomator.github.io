@@ -59,7 +59,11 @@ function load(name: string): Record<string, unknown> {
   if (source === undefined) {
     throw new Error(`data/params/${name}.yaml is missing`);
   }
-  return parse(source) ?? {};
+  try {
+    return parse(source) ?? {};
+  } catch (error) {
+    throw new Error(`data/params/${name}.yaml is not valid YAML: ${(error as Error).message}`, { cause: error });
+  }
 }
 
 const mode = import.meta.env.MODE;

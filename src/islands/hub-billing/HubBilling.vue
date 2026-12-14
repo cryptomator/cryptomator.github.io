@@ -268,9 +268,12 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
             </p>
             <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_status_quantity_description }}: {{ data.details.seats }}</p>
             <p v-if="data.terms?.self_service !== false" class="mt-2">
+              <!-- Paddle Classic refuses every seat change while a pause is scheduled -->
               <button
                 type="button"
-                :disabled="data.details.status === 'CANCELLED' || data.inProgress"
+                :disabled="
+                  data.details.status === 'CANCELLED' || (data.details.processor === 'PADDLE_CLASSIC' && data.details.pauseScheduled) || data.inProgress
+                "
                 class="text-btn text-xs text-hub"
                 @click="hub.openChangeSeatsModal()"
               >

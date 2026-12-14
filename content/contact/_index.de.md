@@ -1,6 +1,5 @@
 ---
 title: "Kontakt"
-type: contact
 aliases: ["/support"]
 
 build:

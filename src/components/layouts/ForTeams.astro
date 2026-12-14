@@ -1,9 +1,14 @@
 ---
+import { Picture } from 'astro:assets';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HeroWave from '@/components/HeroWave.astro';
 import NewsletterForm from '@/islands/forms/NewsletterForm.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
+import workflowVaults from '@/assets/img/hub/workflow-1-vaults.png';
+import workflowAccess from '@/assets/img/hub/workflow-2-access.png';
+import workflowUnlock from '@/assets/img/hub/workflow-3-unlock.png';
+import workflowAudit from '@/assets/img/hub/workflow-4-audit.png';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Faq from '@/components/Faq.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
@@ -24,7 +29,7 @@ const { lang } = page;
 const prefix = languagePrefix(lang);
 const walbuschPage = getPage('/success-stories/walbusch', lang);
 const faq = await Promise.all(
-  (langData(lang, 'pricing_teams_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+  langData(lang, 'pricing_teams_faq').map(async ({ Question, Answer }) => ({
     question: Question,
     answer: await markdownify(Answer, entry),
   })),
@@ -311,7 +316,7 @@ const faq = await Promise.all(
   <section class="container py-12">
     <div class="mb-24 flex flex-wrap">
       <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
-        <img src="/img/hub/workflow-1-vaults.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_1_alt')} loading="lazy" decoding="async" />
+        <Picture src={workflowVaults} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'hub_workflow_step_1_alt')} />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_1_title')}</h2>
@@ -321,7 +326,7 @@ const faq = await Promise.all(
 
     <div class="mb-24 flex flex-wrap md:flex-row-reverse">
       <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
-        <img src="/img/hub/workflow-2-access.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_2_alt')} loading="lazy" decoding="async" />
+        <Picture src={workflowAccess} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'hub_workflow_step_2_alt')} />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_2_title')}</h2>
@@ -331,7 +336,7 @@ const faq = await Promise.all(
 
     <div class="flex flex-wrap">
       <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
-        <img src="/img/hub/workflow-3-unlock.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_3_alt')} loading="lazy" decoding="async" />
+        <Picture src={workflowUnlock} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'hub_workflow_step_3_alt')} />
       </figure>
       <div class="w-full md:w-1/2 md:pl-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_3_title')}</h2>
@@ -341,7 +346,7 @@ const faq = await Promise.all(
 
     <div class="mt-24 flex flex-wrap md:flex-row-reverse">
       <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
-        <img src="/img/hub/workflow-4-audit.png" class="h-auto w-full" alt={t(lang, 'hub_workflow_step_4_alt')} loading="lazy" decoding="async" />
+        <Picture src={workflowAudit} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'hub_workflow_step_4_alt')} />
       </figure>
       <div class="w-full md:w-1/2 md:pr-6">
         <h2 class="font-h2 mb-6">{t(lang, 'hub_workflow_step_4_title')}</h2>
