@@ -219,6 +219,20 @@ describe('HubBilling', () => {
       expect(input.value).toBe('7');
     });
 
+    it.each([
+      ['PADDLE_CLASSIC', true],
+      ['PADDLE', false],
+    ])('disables the seat change of a %s subscription with a scheduled pause: %s', async (processor, disabled) => {
+      await mount({
+        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        'GET /billing/hub-terms': { body: { self_service: true } },
+        'GET /billing/espocrm/checkout/context': { body: context },
+        'GET /billing/manage/subscription/hub1': { body: { processor, status: 'PAUSED', seats: 7, current_period_end: '2030-01-01T00:00:00Z' } },
+        'GET /licenses/hub': { body: 'eyJ.license' },
+      });
+      expect(byText('hub_billing_manage_status_quantity_action').disabled).toBe(disabled);
+    });
+
     it("restores the subscription's seats when the seat dialog closes natively", async () => {
       const input = await onChangeSeats();
       $<HTMLDialogElement>('dialog[aria-labelledby=change-seats-modal-title]').close();
