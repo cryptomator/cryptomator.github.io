@@ -1,0 +1,12 @@
+---
+import ComparisonsList from '@/components/layouts/ComparisonsList.astro';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const lang = routeLang(Astro.params);
+---
+
+<ComparisonsList lang={lang} />

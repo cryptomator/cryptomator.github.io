@@ -1,6 +1,5 @@
 ---
 title: "Personalwesen"
-type: "solutions"
 description: "Personalakten, Gehaltsdaten und Bewerbungsunterlagen bleiben in jeder Cloud verschlüsselt. Cryptomator Hub bietet HR-Teams Zero-Knowledge-Verschlüsselung und Zugriffskontrolle."
 faq_key: "solutions_human_resources_faq"
 cardtitle: "Personalwesen"

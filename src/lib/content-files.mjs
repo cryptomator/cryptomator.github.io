@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, watch } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { splitId } from './permalinks.mjs';
@@ -33,25 +33,13 @@ export function contentIdOf(path) {
 }
 
 let entries;
-let watching = false;
 
 /**
  * Every content entry with its id, cascaded front matter and raw source, read straight from disk.
- * Unlike `getCollection`, it also works outside Astro's content layer. A build reads the files once.
- * Under the dev server, any change below content/ makes the next call re-read them and return a new
- * array, so a caller that caches something derived from the result rebuilds it when the array changes.
+ * Unlike `getCollection`, it works outside Astro's content layer. The result is cached for the
+ * process and never re-read, so it suits a build integration, not the dev server.
  */
 export function readContentEntries() {
-  if (!watching && process.env.NODE_ENV === 'development') {
-    watching = true;
-    watch(CONTENT_DIR, { recursive: true }, () => {
-      entries = undefined;
-    })
-      .on('error', (error) => {
-        console.warn(`Stopped watching content/ (${error.message}); restart the dev server to pick up content changes.`);
-      })
-      .unref();
-  }
   entries ??= applyCascade(
     readdirSync(CONTENT_DIR, { recursive: true, withFileTypes: true })
       .filter((file) => file.isFile() && file.name.endsWith('.md'))

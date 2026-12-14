@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import EntryContent from '@/components/EntryContent.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
 import { pageOf } from '@/lib/page';
@@ -10,7 +10,6 @@ interface Props {
 
 const { entry } = Astro.props;
 const page = await pageOf(entry);
-const { Content } = await render(entry);
 ---
 
 <BaseLayout page={page}>
@@ -19,7 +18,7 @@ const { Content } = await render(entry);
       <header class="mb-6">
         <h1>{page.title}</h1>
       </header>
-      <Content />
+      <EntryContent entry={entry} />
     </article>
   </div>
 </BaseLayout>

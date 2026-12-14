@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 1
 
 title: "Dropbox verschlüsseln: Deine Daten sicher schützen mit Cryptomator"

@@ -1,0 +1,13 @@
+---
+import ContactSales from '@/components/layouts/ContactSales.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`contact-sales.${routeLang(Astro.params)}`);
+---
+
+<ContactSales entry={entry} />

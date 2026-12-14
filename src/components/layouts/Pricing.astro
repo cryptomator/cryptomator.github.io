@@ -18,9 +18,9 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
 const prefix = languagePrefix(lang);
-const faqs = async (name: string) =>
+const faqs = async (name: `${string}_faq`) =>
   Promise.all(
-    (langData(lang, name) as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+    langData(lang, name).map(async ({ Question, Answer }) => ({
       question: Question,
       answer: await markdownify(Answer, entry),
     })),
@@ -145,14 +145,14 @@ const faqSections = [
               </li>
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>
-                <span>{t(lang, 'pricing_individual_benefit_2')}</span>
-                <div class="has-tooltip">
+                <span>{t(lang, 'pricing_individual_benefit_2')}</span
+                ><span class="has-tooltip">
                   <i class="fa-solid fa-info-circle text-gray-600"></i>
-                  <div
+                  <span
                     class="tooltip tooltip-center w-40 rounded-sm bg-white p-2 text-xs shadow-md"
                     set:html={t(lang, 'pricing_individual_benefit_2_tooltip')}
                   />
-                </div>
+                </span>
               </li>
               <li>
                 <span class="fa-li"><i class="fa-solid fa-check text-primary"></i></span>

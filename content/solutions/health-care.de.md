@@ -1,6 +1,5 @@
 ---
 title: "Gesundheitswesen"
-type: "solutions"
 description: "Schütze Patientenakten, Bilddaten und klinische Dateien mit clientseitiger Verschlüsselung. Cryptomator Hub hält Gesundheitsdaten in Kliniken und Praxen vertraulich."
 faq_key: "solutions_health_care_faq"
 cardtitle: "Gesundheitswesen"

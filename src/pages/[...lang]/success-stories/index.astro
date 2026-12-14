@@ -1,0 +1,12 @@
+---
+import SuccessStoriesList from '@/components/layouts/SuccessStoriesList.astro';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const lang = routeLang(Astro.params);
+---
+
+<SuccessStoriesList lang={lang} />

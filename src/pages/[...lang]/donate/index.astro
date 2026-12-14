@@ -1,0 +1,12 @@
+---
+import DonateList from '@/components/layouts/DonateList.astro';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const lang = routeLang(Astro.params);
+---
+
+<DonateList lang={lang} />

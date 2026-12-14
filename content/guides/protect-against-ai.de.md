@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 3
 
 title: "Wie du deine Cloud-Daten vor KI-Bedrohungen schützt: Der ultimative Leitfaden mit Cryptomator"

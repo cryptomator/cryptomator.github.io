@@ -4,7 +4,7 @@ import Faq from '@/components/Faq.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
 import FaqSchema from '@/components/solutions/FaqSchema.astro';
 import type { Entry } from '@/lib/content';
-import { langData, type Data } from '@/lib/data';
+import { langData } from '@/lib/data';
 import { languagePrefix, t } from '@/lib/i18n';
 import { markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
@@ -16,9 +16,8 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang, params } = page;
-const faq: { Question: string; Answer: string }[] | undefined = params.faq_key ? langData(lang, params.faq_key) : undefined;
+const faq = params.faq_key ? langData(lang, params.faq_key) : undefined;
 const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answer, entry))) : [];
-type Item = Record<string, Data>;
 ---
 
 <BaseLayout page={page}>
@@ -60,7 +59,7 @@ type Item = Record<string, Data>;
       </header>
 
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {(params.use_cases ?? []).map((useCase: Item) => <div class="white-box">
+        {(params.use_cases ?? []).map((useCase) => <div class="white-box">
           <div class="border-b border-hub px-6 py-4">
             <h3 class="font-h3">
               <i class={`${useCase.icon || 'fa-solid fa-building'} mr-2 text-hub`}></i>
@@ -70,7 +69,7 @@ type Item = Record<string, Data>;
           <div class="p-6">
             <p class="font-p mb-4" set:html={useCase.description} />
             <ul class="space-y-2">
-              {(useCase.features ?? []).map((feature: string) => <li class="flex items-start">
+              {(useCase.features ?? []).map((feature) => <li class="flex items-start">
                 <i class="fa-solid fa-check mt-1 mr-2 flex-shrink-0 text-hub"></i>
                 <span class="font-p text-sm">{feature}</span>
               </li>)}
@@ -82,65 +81,34 @@ type Item = Record<string, Data>;
   </section>
 
   <section class="container py-16">
-    {params.key_features ? (
-      <Fragment>
-        <header class="mb-12 text-center">
-          <h2 class="font-h2 mb-4">{params.key_features_title}</h2>
-          <p class="font-p mx-auto max-w-3xl text-gray-600" set:html={params.key_features_subtitle} />
-        </header>
+    {params.key_features && <Fragment>
+      <header class="mb-12 text-center">
+        <h2 class="font-h2 mb-4">{params.key_features_title}</h2>
+        <p class="font-p mx-auto max-w-3xl text-gray-600" set:html={params.key_features_subtitle} />
+      </header>
 
-        {params.key_features.map((feature: Item, index: number) => <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
-          <figure class={`mb-12 w-full md:mb-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
-            <img
-              src={feature.image || '/img/hub/screenshot-1.png'}
-              class="h-auto w-full"
-              alt={feature.image_alt || feature.title}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
-            <h3 class="font-h2 mb-6">{feature.title}</h3>
-            <p class="lead mb-6" set:html={feature.description} />
-            {feature.details && <ul class="space-y-3">
-              {feature.details.map((detail: string) => <li class="flex items-start">
-                <i class="fa-solid fa-check mt-1 mr-3 flex-shrink-0 text-hub"></i>
-                <span class="font-p">{detail}</span>
-              </li>)}
-            </ul>}
-          </div>
-        </div>)}
-      </Fragment>
-    ) : (
-      params.features && <Fragment>
-        <header class="mb-12 text-center">
-          <h2 class="font-h2 mb-4">{params.features_title}</h2>
-          <p class="font-p mx-auto max-w-3xl text-gray-600" set:html={params.features_subtitle} />
-        </header>
-
-        {params.features.map((feature: Item, index: number) => <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
-          <figure class={`mb-12 w-full md:mb-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
-            <img
-              src={feature.image || '/img/hub/screenshot-1.png'}
-              class="h-auto w-full rounded-lg shadow-lg"
-              alt={feature.image_alt || feature.title}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
-            <h3 class="font-h2 mb-6">{feature.title}</h3>
-            <p class="lead mb-4" set:html={feature.description} />
-            <ul class="space-y-3">
-              {(feature.details ?? []).map((detail: string) => <li class="flex items-start">
-                <i class="fa-solid fa-arrow-right mt-1 mr-3 flex-shrink-0 text-hub"></i>
-                <span class="font-p">{detail}</span>
-              </li>)}
-            </ul>
-          </div>
-        </div>)}
-      </Fragment>
-    )}
+      {params.key_features.map((feature, index) => <div class={`flex flex-wrap mb-24${index % 2 === 1 ? ' md:flex-row-reverse' : ''}`}>
+        <figure class={`mb-12 w-full md:mb-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-6' : 'md:pl-6'}`}>
+          <img
+            src={feature.image || '/img/hub/screenshot-1.png'}
+            class="h-auto w-full"
+            alt={feature.image_alt || feature.title}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pl-6' : 'md:pr-6'}`}>
+          <h3 class="font-h2 mb-6">{feature.title}</h3>
+          <p class="lead mb-6" set:html={feature.description} />
+          {feature.details && <ul class="space-y-3">
+            {feature.details.map((detail) => <li class="flex items-start">
+              <i class="fa-solid fa-check mt-1 mr-3 flex-shrink-0 text-hub"></i>
+              <span class="font-p">{detail}</span>
+            </li>)}
+          </ul>}
+        </div>
+      </div>)}
+    </Fragment>}
   </section>
 
   {params.success_stories_show && <section class="container py-16">
@@ -150,9 +118,7 @@ type Item = Record<string, Data>;
     </header>
 
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {(params.success_stories ?? []).map((story: Item) => <article
-        class={`white-box relative overflow-hidden ${story.comingsoon ? '' : 'group cursor-pointer'}`}
-      >
+      {(params.success_stories ?? []).map((story) => <article class={`white-box relative overflow-hidden ${story.comingsoon ? '' : 'group cursor-pointer'}`}>
         <figure class="relative aspect-video">
           {story.comingsoon ? (
             <Fragment>

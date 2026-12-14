@@ -1,0 +1,13 @@
+---
+import Pricing from '@/components/layouts/Pricing.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`pricing.${routeLang(Astro.params)}`);
+---
+
+<Pricing entry={entry} />

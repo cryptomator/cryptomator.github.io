@@ -1,6 +1,5 @@
 ---
 title: "NGOs"
-type: "solutions"
 description: "Spenderdaten, Begünstigtendaten und Feldberichte bleiben in jeder Cloud unter deiner Kontrolle. Cryptomator Hub bietet NGOs Zero-Knowledge-Verschlüsselung und Nachvollziehbarkeit."
 faq_key: "solutions_ngos_faq"
 cardtitle: "NGOs"

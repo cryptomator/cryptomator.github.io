@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '@/lib/content';
-import { sharedData, type Data } from '@/lib/data';
+import { sharedData } from '@/lib/data';
 import { t } from '@/lib/i18n';
 import ComparisonAction from './ComparisonAction.astro';
 import ComparisonPrice from './ComparisonPrice.astro';
@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const plans = comparisonPlans(lang);
-const sections: { SectionKey: string; Rows: Record<string, Data>[] }[] = sharedData('pricing_comparison');
+const sections = sharedData('pricing_comparison');
 const sides = ['first', 'second'] as const;
 const label = (plan: (typeof plans)[number]) => plan.tier || plan.brand;
 ---
@@ -151,8 +151,7 @@ const label = (plan: (typeof plans)[number]) => plan.tier || plan.brand;
               const tooltipId = `tooltip-compare-${sectionIndex}-${rowIndex}`;
               return <tr>
                 <th scope="row" class="border-t border-gray-200 px-5 py-3 text-left font-medium whitespace-normal text-gray-700">
-                  {t(lang, row.LabelKey)}
-                  {row.TooltipKey && <div class="has-tooltip">
+                  {t(lang, row.LabelKey)}{row.TooltipKey && <div class="has-tooltip">
                     <i
                       class="fa-solid fa-info-circle text-gray-700"
                       tabindex="0"

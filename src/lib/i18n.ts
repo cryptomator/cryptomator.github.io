@@ -7,7 +7,12 @@ type Translations = Record<string, string>;
 const files = import.meta.glob<string>('../../i18n/*.yaml', { query: '?raw', import: 'default', eager: true });
 
 function load(lang: Lang): Translations {
-  const list: { id: string; translation: string }[] = parse(files[`../../i18n/${lang}.yaml`]) ?? [];
+  let list: { id: string; translation: string }[];
+  try {
+    list = parse(files[`../../i18n/${lang}.yaml`]) ?? [];
+  } catch (error) {
+    throw new Error(`i18n/${lang}.yaml is not valid YAML: ${(error as Error).message}`, { cause: error });
+  }
   return Object.fromEntries(list.map(({ id, translation }) => [id, translation]));
 }
 
@@ -15,9 +20,13 @@ const translations: Record<Lang, Translations> = { en: load('en'), de: load('de'
 
 export const labels: Record<Lang, string> = { en: 'English', de: 'Deutsch' };
 
-/** Hugo's `i18n`: the language's string, else the English one, else an empty string. */
+/** Hugo's `i18n`: the language's string, else the English one. A key missing in both fails the build. */
 export function t(lang: Lang, key: string): string {
-  return translations[lang][key] ?? translations.en[key] ?? '';
+  const translation = translations[lang][key] ?? translations.en[key];
+  if (translation === undefined) {
+    throw new Error(`Missing i18n key "${key}" in en and de`);
+  }
+  return translation;
 }
 
 /** The translations an island receives as a prop, keyed by their i18n keys. */

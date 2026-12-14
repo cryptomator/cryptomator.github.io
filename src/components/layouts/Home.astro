@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import cebitAward from '@/assets/img/home/3rdparty/cebit-award@2x.png';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
@@ -7,7 +9,7 @@ import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { activeBanners, bannerPadding } from '@/lib/banners';
 import type { Entry } from '@/lib/content';
-import { langData, sharedData, type Data } from '@/lib/data';
+import { langData, sharedData } from '@/lib/data';
 import { languagePrefix, messages, t } from '@/lib/i18n';
 import { emojify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
@@ -33,7 +35,6 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <link rel="prefetch" href={`${prefix}/for-teams/`} />
     <link rel="prefetch" href={`${prefix}/downloads/`} />
     <link rel="prefetch" href={`${prefix}/hub/managed/`} />
-    <link rel="preload" fetchpriority="high" as="image" href="/img/for-individuals/screenshot-1.png" type="image/png" />
     <link rel="preload" fetchpriority="auto" href="/fonts/opensans-regular.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" fetchpriority="auto" href="/fonts/opensans-medium.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" fetchpriority="auto" href="/fonts/opensans-bold.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -42,7 +43,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <link rel="preload" fetchpriority="high" href="/fonts/quicksand-bold.reduced.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <AltchaStylesheet />
   </Fragment>
-  <link slot="styles" rel="stylesheet" href={heroCssUrl} media="screen" />
+  <link slot="styles" rel="stylesheet" href={heroCssUrl} />
 
   {/* BaseLayout emits no padding for flush heroes, so the hero self-clears the fixed nav + banners. */}
   <header {...bannerPadding(activeBanners(page.path), { classes: 'hero-split-contrast relative overflow-hidden', base: 'pt-16 md:pt-24' })}>
@@ -344,7 +345,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
           </svg>
         </button>
         <ul class="m-0 flex w-full list-none flex-nowrap overflow-hidden">
-          {testimonials.map((testimonial: Data) => <li class="w-full flex-none px-4 md:w-1/2 lg:w-1/3">
+          {testimonials.map((testimonial) => <li class="w-full flex-none px-4 md:w-1/2 lg:w-1/3">
             <div class="rounded-lg border border-secondary p-4">
               <div class="mb-4 flex justify-between">
                 <div class="flex items-start">
@@ -387,7 +388,7 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <section class="container py-12 text-center md:py-16 lg:py-20">
       <h2 class="font-h2 mb-8 md:mb-12 lg:mb-16">{t(lang, 'home_reception_title')}</h2>
       <div class="grid grid-cols-1 gap-12 md:grid-cols-3">
-        {reception.map((item: Data) => <div>
+        {reception.map((item) => <div>
           <a href={item.URL} target="_blank" rel="noopener">
             <img src={item.LogoURL} class="mb-6 h-10 w-full object-contain" alt={item.LogoAlt} loading="lazy" decoding="async" />
           </a>
@@ -399,13 +400,14 @@ const withLineBreaks = (text: string) => text.replaceAll('\n', '<br/>');
     <section class="container pt-12 pb-24 text-center md:pt-16 md:pb-32 lg:pt-20 lg:pb-40">
       <figure>
         <a href="https://web.archive.org/web/20190525164100id_/https://www.cebitaward.de/de/sonderpreis-cryptomator-1759.html" target="_blank" rel="noopener">
-          <img
-            class="mb-6 inline-block aspect-512/340 h-[170px]"
-            src="/img/home/3rdparty/cebit-award.png"
-            srcset="/img/home/3rdparty/cebit-award.png 1x, /img/home/3rdparty/cebit-award@2x.png 2x"
+          <Picture
+            class="mb-6 inline-block"
+            src={cebitAward}
+            width={256}
+            height={170}
+            densities={[1, 2]}
+            formats={['avif', 'webp']}
             alt="CeBIT Innovation Award 2016"
-            loading="lazy"
-            decoding="async"
           />
         </a>
         <figcaption>

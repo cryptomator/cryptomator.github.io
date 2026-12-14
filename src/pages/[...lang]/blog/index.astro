@@ -1,0 +1,12 @@
+---
+import BlogList from '@/components/layouts/BlogList.astro';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const lang = routeLang(Astro.params);
+---
+
+<BlogList lang={lang} pageNumber={1} />

@@ -1,0 +1,13 @@
+---
+import HubSelfHosted from '@/components/layouts/HubSelfHosted.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`hub-self-hosted.${routeLang(Astro.params)}`);
+---
+
+<HubSelfHosted entry={entry} />

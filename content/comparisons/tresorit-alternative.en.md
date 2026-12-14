@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 4
 
 title: "Tresorit Alternative: Cryptomator"

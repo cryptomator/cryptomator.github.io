@@ -1,6 +1,5 @@
 ---
 title: "Human Resources"
-type: "solutions"
 description: "Personnel files, payroll, and applicant data stay encrypted in any cloud. Cryptomator Hub gives HR teams zero-knowledge encryption and access control."
 faq_key: "solutions_human_resources_faq"
 cardtitle: "Human Resources"

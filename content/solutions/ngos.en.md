@@ -1,6 +1,5 @@
 ---
 title: "NGOs"
-type: "solutions"
 description: "Donor records, beneficiary data, and field reports stay under your control in any cloud. Cryptomator Hub gives NGOs zero-knowledge encryption and auditability."
 faq_key: "solutions_ngos_faq"
 cardtitle: "NGOs"

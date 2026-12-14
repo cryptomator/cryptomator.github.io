@@ -1,6 +1,5 @@
 ---
 title: "Produktion"
-type: "solutions"
 cardtitle: "Produktion"
 cardtext: "Unternehmensweite Verschlüsselung für Produktionsdaten und geistiges Eigentum"
 cardicon: "fa-solid fa-industry"

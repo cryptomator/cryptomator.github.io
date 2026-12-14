@@ -1,6 +1,5 @@
 ---
 title: "Danke für deine Spende!"
-type: donate-thanks
 url: "/de/donate/thanks"
 ---
 

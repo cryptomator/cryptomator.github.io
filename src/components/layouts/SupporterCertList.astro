@@ -36,10 +36,14 @@ const tabs = regularPages('supporter-cert', lang)
     if (!form) {
       throw new Error(`Supporter certificate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
     }
-    return { tab, form };
+    const { tabHash } = tab.data;
+    if (!tabHash) {
+      throw new Error(`Supporter certificate tab "${tab.id}" has no tabHash`);
+    }
+    return { tab, form, tabHash };
   });
 const faq = await Promise.all(
-  (langData(lang, 'pricing_individuals_faq') as { Question: string; Answer: string }[]).map(async (item) => ({
+  langData(lang, 'pricing_individuals_faq').map(async (item) => ({
     question: item.Question,
     answer: await markdownify(item.Answer, entry),
   })),
@@ -105,8 +109,7 @@ const formMessages = messages(lang, [
     </div>
 
     <div class="relative flex w-full flex-col space-y-4 lg:min-h-[530px]" data-tabs="#funder">
-      {tabs.map(({ tab, form }) => {
-        const tabHash = tab.data.tabHash;
+      {tabs.map(({ tab, form, tabHash }) => {
         return <div class="space-y-2 lg:space-y-0">
           <div class="w-full lg:w-1/2 lg:pr-3">
             <button

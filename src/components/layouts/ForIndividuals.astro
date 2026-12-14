@@ -1,4 +1,8 @@
 ---
+import { Picture } from 'astro:assets';
+import screenshot1 from '@/assets/img/for-individuals/screenshot-1.png';
+import screenshot2 from '@/assets/img/for-individuals/screenshot-2.png';
+import screenshot3 from '@/assets/img/for-individuals/screenshot-3.png';
 import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
 import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import HeroWave from '@/components/HeroWave.astro';
@@ -32,7 +36,7 @@ const finderFiles = [
   { key: 'for_individuals_finder_file_6', name: 'X9AT4CJ1WQ6ZK3RB8MV2N5.c9r', folder: false, icon: 'fa-file-word text-hub' },
 ];
 const faq = await Promise.all(
-  (langData(lang, 'for_individuals_faq') as { Question: string; Answer: string }[]).map(async ({ Question, Answer }) => ({
+  langData(lang, 'for_individuals_faq').map(async ({ Question, Answer }) => ({
     question: Question,
     answer: await markdownify(Answer, entry),
   })),
@@ -202,13 +206,7 @@ const faq = await Promise.all(
       <div class="container pb-16 md:pb-20">
         <div class="mb-24 flex flex-wrap">
           <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
-            <img
-              src="/img/for-individuals/screenshot-1.png"
-              class="h-auto w-full"
-              alt={t(lang, 'for_individuals_workflow_step_1_alt')}
-              loading="lazy"
-              decoding="async"
-            />
+            <Picture src={screenshot1} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'for_individuals_workflow_step_1_alt')} />
           </figure>
           <div class="w-full md:w-1/2 md:pl-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_1_title')}</h2>
@@ -218,13 +216,7 @@ const faq = await Promise.all(
 
         <div class="mb-24 flex flex-wrap md:flex-row-reverse">
           <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pl-6">
-            <img
-              src="/img/for-individuals/screenshot-2.png"
-              class="h-auto w-full"
-              alt={t(lang, 'for_individuals_workflow_step_2_alt')}
-              loading="lazy"
-              decoding="async"
-            />
+            <Picture src={screenshot2} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'for_individuals_workflow_step_2_alt')} />
           </figure>
           <div class="w-full md:w-1/2 md:pr-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_2_title')}</h2>
@@ -234,13 +226,7 @@ const faq = await Promise.all(
 
         <div class="flex flex-wrap">
           <figure class="mb-12 w-full md:mb-0 md:w-1/2 md:pr-6">
-            <img
-              src="/img/for-individuals/screenshot-3.png"
-              class="h-auto w-full"
-              alt={t(lang, 'for_individuals_workflow_step_3_alt')}
-              loading="lazy"
-              decoding="async"
-            />
+            <Picture src={screenshot3} formats={['avif', 'webp']} class="h-auto w-full" alt={t(lang, 'for_individuals_workflow_step_3_alt')} />
           </figure>
           <div class="w-full md:w-1/2 md:pl-6">
             <h2 class="font-h2 mb-6">{t(lang, 'for_individuals_workflow_step_3_title')}</h2>

@@ -1,6 +1,5 @@
 ---
 title: "Legal"
-type: "solutions"
 description: "Keep case files, contracts, and privileged communication encrypted in any cloud. Cryptomator Hub gives law firms zero-knowledge protection and access control."
 faq_key: "solutions_legal_faq"
 cardtitle: "Legal"

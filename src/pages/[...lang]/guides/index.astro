@@ -1,0 +1,12 @@
+---
+import GuidesList from '@/components/layouts/GuidesList.astro';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const lang = routeLang(Astro.params);
+---
+
+<GuidesList lang={lang} />

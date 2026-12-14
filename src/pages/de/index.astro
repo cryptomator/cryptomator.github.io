@@ -1,4 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
+import manVault from '@/assets/img/home/man-vault.png';
+import peoplePhone from '@/assets/img/home/people-phone.png';
+import splitScreenshots from '@/assets/de/img/home/split-screenshots.avif';
+import womanLaptop from '@/assets/img/home/woman-laptop.png';
 import Home from '@/components/layouts/Home.astro';
 import { pageEntry } from '@/lib/content';
 
@@ -38,13 +43,7 @@ const entry = pageEntry('_index.de');
           </div>
         </div>
         <figure class="max-w-sm text-2xl md:w-1/3 md:max-w-none md:pl-4 lg:pl-8">
-          <img
-            src="/img/home/man-vault.png"
-            class="aspect-768/533 w-full"
-            alt="Person mit dem Schlüssel zu einem sehr sicheren Tresor"
-            loading="lazy"
-            decoding="async"
-          />
+          <Picture src={manVault} formats={['avif', 'webp']} class="w-full" alt="Person mit dem Schlüssel zu einem sehr sicheren Tresor" />
         </figure>
       </div>
     </article>
@@ -91,12 +90,11 @@ const entry = pageEntry('_index.de');
           </div>
         </div>
         <figure class="max-w-sm text-2xl md:w-1/3 md:max-w-none md:pr-4 lg:pr-8">
-          <img
-            src="/img/home/woman-laptop.png"
-            class="aspect-768/431 w-full"
+          <Picture
+            src={womanLaptop}
+            formats={['avif', 'webp']}
+            class="w-full"
             alt="Person, die vor einem Laptop sitzt, während Cryptobot neben der Person auf den Laptop zeigt"
-            loading="lazy"
-            decoding="async"
           />
         </figure>
       </div>
@@ -107,12 +105,11 @@ const entry = pageEntry('_index.de');
     <article class="prose prose-sm max-w-none md:prose md:max-w-none">
       <h2>Optimaler Schutz dank neuesten Technologie-Standards</h2>
       <figure class="mx-auto md:w-5/6 lg:w-2/3">
-        <img
-          src="/de/img/home/split-screenshots.avif"
-          class="aspect-1664/975 w-full"
+        <Picture
+          src={splitScreenshots}
+          formats={['avif', 'webp']}
+          class="w-full"
           alt="Gegenüberstellung von verschlüsselten und entschlüsselten Daten in einem Cryptomator-Tresor"
-          loading="lazy"
-          decoding="async"
         />
         <figcaption>Schaut jemand in den Ordner in deiner Cloud, kann er keinerlei Rückschlüsse auf deine Daten ziehen.</figcaption>
       </figure>
@@ -145,12 +142,11 @@ const entry = pageEntry('_index.de');
           </p>
         </div>
         <figure class="max-w-sm text-2xl md:w-1/3 md:max-w-none md:pr-4 lg:pr-8">
-          <img
-            src="/img/home/people-phone.png"
-            class="aspect-768/683 w-full"
+          <Picture
+            src={peoplePhone}
+            formats={['avif', 'webp']}
+            class="w-full"
             alt="Zwei Menschen springen freudig um ihr riesiges Smartphone herum und lassen eine vertrauenswürdige App laufen"
-            loading="lazy"
-            decoding="async"
           />
         </figure>
       </div>

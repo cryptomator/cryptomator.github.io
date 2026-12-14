@@ -1,0 +1,13 @@
+---
+import Android from '@/components/layouts/Android.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`android.${routeLang(Astro.params)}`);
+---
+
+<Android entry={entry} />

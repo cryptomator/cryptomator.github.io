@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 3
 
 title: "How to Protect Your Cloud Data From AI Threats: The Ultimate Guide With Cryptomator"

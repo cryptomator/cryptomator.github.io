@@ -13,7 +13,7 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
-const release = params.releases[entry.data.release];
+const release = entry.data.release && params.releases[entry.data.release];
 if (!release) {
   throw new Error(`Content entry "${entry.id}" names the unknown release "${entry.data.release}"`);
 }

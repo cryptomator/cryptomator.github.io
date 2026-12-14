@@ -1,0 +1,13 @@
+---
+import HubRegister from '@/components/layouts/HubRegister.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`hub-register.${routeLang(Astro.params)}`);
+---
+
+<HubRegister entry={entry} />

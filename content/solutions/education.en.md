@@ -1,6 +1,5 @@
 ---
 title: "Education"
-type: "solutions"
 description: "Encrypt student records, research data, and exam files in any cloud. Cryptomator Hub gives schools and universities GDPR-ready, zero-knowledge encryption."
 faq_key: "solutions_education_faq"
 cardtitle: "Education"

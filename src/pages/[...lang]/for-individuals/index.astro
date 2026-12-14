@@ -1,0 +1,13 @@
+---
+import ForIndividuals from '@/components/layouts/ForIndividuals.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`for-individuals.${routeLang(Astro.params)}`);
+---
+
+<ForIndividuals entry={entry} />

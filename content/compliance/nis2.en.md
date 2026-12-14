@@ -1,5 +1,4 @@
 ---
-type: article
 weight: 2
 
 title: "NIS2 Directive: Higher Standards for Cybersecurity From October 2024"

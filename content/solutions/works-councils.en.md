@@ -1,6 +1,5 @@
 ---
 title: "Works Councils"
-type: "solutions"
 description: "Works council records stay confidential, even from company IT. Cryptomator Hub gives councils independent, encrypted storage for cases and negotiations."
 faq_key: "solutions_works_councils_faq"
 cardtitle: "Works Councils"

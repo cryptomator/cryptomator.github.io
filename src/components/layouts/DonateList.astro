@@ -35,7 +35,11 @@ const tabs = regularPages('donate', lang)
     if (!Partial) {
       throw new Error(`Donate tab "${tab.id}" names unknown partial "${tab.data.partial}"`);
     }
-    return { tab, Partial };
+    const { tabHash } = tab.data;
+    if (!tabHash) {
+      throw new Error(`Donate tab "${tab.id}" has no tabHash`);
+    }
+    return { tab, Partial, tabHash };
   });
 ---
 
@@ -59,8 +63,7 @@ const tabs = regularPages('donate', lang)
     </div>
 
     <div class="relative flex w-full flex-col space-y-4 lg:min-h-[402px]" data-tabs="#paypal">
-      {tabs.map(({ tab, Partial }) => {
-        const tabHash = tab.data.tabHash;
+      {tabs.map(({ tab, Partial, tabHash }) => {
         return <div class="space-y-2 lg:space-y-0">
           <div class="w-full lg:w-1/2 lg:pr-3">
             <button

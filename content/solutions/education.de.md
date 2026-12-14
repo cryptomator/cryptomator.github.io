@@ -1,6 +1,5 @@
 ---
 title: "Bildung"
-type: "solutions"
 description: "Studierendenakten, Forschungsdaten und Prüfungsunterlagen bleiben in jeder Cloud verschlüsselt. Cryptomator Hub bietet Schulen und Hochschulen DSGVO-konforme Zero-Knowledge-Verschlüsselung."
 faq_key: "solutions_education_faq"
 cardtitle: "Bildung"

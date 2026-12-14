@@ -1,0 +1,13 @@
+---
+import Withdrawal from '@/components/layouts/Withdrawal.astro';
+import { pageEntry } from '@/lib/content';
+import { languagePaths, routeLang } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const entry = pageEntry(`withdrawal.${routeLang(Astro.params)}`);
+---
+
+<Withdrawal entry={entry} />
