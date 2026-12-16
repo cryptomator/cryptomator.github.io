@@ -1,0 +1,12 @@
+---
+import WhitePaperSingle from '@/components/layouts/WhitePaperSingle.astro';
+import { sectionPaths } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return sectionPaths('white-paper');
+}
+
+const { entry } = Astro.props;
+---
+
+<WhitePaperSingle entry={entry} />

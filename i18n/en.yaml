@@ -44,6 +44,8 @@
   translation: "I accept the <a class=\"text-link\" href=\"/hub/managed/terms/\" target=\"_blank\">Terms & Conditions</a> as well as the <a class=\"text-link\" href=\"/privacy/\" target=\"_blank\">Privacy Policy</a>."
 - id: accept_hub_self_hosted_terms_and_privacy
   translation: "I accept the <a class=\"text-link\" href=\"/hub/self-hosted/terms/\" target=\"_blank\">Terms & Conditions</a> as well as the <a class=\"text-link\" href=\"/privacy/\" target=\"_blank\">Privacy Policy</a>."
+- id: success_inbox_hint
+  translation: "Please also check your spam folder."
 - id: faq_title
   translation: "Frequently Asked Questions"
 - id: modal_cancel
@@ -1474,8 +1476,6 @@
   translation: "You're registered!"
 - id: webinar_success_message
   translation: "Thank you for registering. You will receive a confirmation email with the webinar details shortly."
-- id: webinar_success_inbox_hint
-  translation: "Please also check your spam folder."
 - id: webinar_details_title
   translation: "Webinar Details"
 - id: webinar_date_label
@@ -1498,6 +1498,32 @@
   translation: "There's no webinar planned at the moment, but we announce new sessions regularly."
 - id: webinar_none_newsletter_instruction
   translation: "Subscribe to our Hub mailing list and we'll let you know as soon as the next webinar is scheduled."
+
+# White Paper
+- id: white_paper_eyebrow
+  translation: "Whitepaper"
+- id: white_paper_first_name
+  translation: "First Name"
+- id: white_paper_last_name
+  translation: "Last Name"
+- id: white_paper_email
+  translation: "Email Address"
+- id: white_paper_company
+  translation: "Company / Organization"
+- id: white_paper_submit
+  translation: "Get the Whitepaper"
+- id: white_paper_success_title
+  translation: "Check Your Inbox"
+- id: white_paper_success_message
+  translation: "We've just emailed you the whitepaper."
+- id: white_paper_contact_title
+  translation: "Questions About Our Whitepapers?"
+- id: white_paper_contact_description
+  translation: "Want to go deeper into a topic or talk about what it means for your organization? Our team is happy to help."
+- id: white_paper_contact_button
+  translation: "Contact Us"
+- id: white_paper_more
+  translation: "More Whitepapers"
 
 # Sale
 - id: nav_promotion

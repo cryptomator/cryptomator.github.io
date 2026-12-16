@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WhitePaperCover from '@/components/WhitePaperCover.astro';
+import { byDefaultOrder, isListed, pageEntry, permalink, regularPages, type Lang } from '@/lib/content';
+import { languagePrefix, t } from '@/lib/i18n';
+import { pageOf } from '@/lib/page';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await pageOf(pageEntry(`white-paper/_index.${lang}`));
+const papers = regularPages('white-paper', lang).filter(isListed).sort(byDefaultOrder);
+---
+
+<BaseLayout page={page}>
+  <div class="container py-12">
+    <section class="mb-20 text-center">
+      <h1 class="font-h1 mb-8">{page.title}</h1>
+      <p class="lead mx-auto mb-6 max-w-4xl">{page.params.description}</p>
+    </section>
+
+    <section class="mb-20">
+      <div class="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        {papers.map((paper) => <article class="h-full">
+          <a href={permalink(paper)} class="group flex h-full flex-col">
+            <WhitePaperCover entry={paper} class="transition duration-300 ease-out group-hover:-translate-y-1.5 group-hover:drop-shadow-lg" />
+            <h2 class="font-h3 mt-6 mb-2 text-dark transition-colors duration-200 group-hover:text-primary">{paper.data.cardtitle}</h2>
+            <p class="font-p text-sm leading-relaxed text-gray-700">{paper.data.cardtext}</p>
+          </a>
+        </article>)}
+      </div>
+    </section>
+
+    <section class="mt-20 p-8 text-center">
+      <h2 class="font-h2 mb-4 text-dark">{t(lang, 'white_paper_contact_title')}</h2>
+      <p class="font-p mx-auto mb-6 max-w-2xl text-gray-700">{t(lang, 'white_paper_contact_description')}</p>
+      <a href={`${languagePrefix(lang)}/contact-sales/`} class="btn btn-outline-primary px-8">
+        <i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>
+        {t(lang, 'white_paper_contact_button')}
+      </a>
+    </section>
+  </div>
+</BaseLayout>

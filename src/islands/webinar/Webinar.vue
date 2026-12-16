@@ -257,7 +257,7 @@ onMounted(() => {
             <h3 class="font-h3">{{ m.webinar_success_title }}</h3>
             <p class="font-p max-w-md text-gray-600">{{ m.webinar_success_message }}</p>
             <p class="inline-flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.webinar_success_inbox_hint }}
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.success_inbox_hint }}
             </p>
           </div>
         </section>
