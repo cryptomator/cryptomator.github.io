@@ -5,5 +5,5 @@ cardtitle: "5 Steps to Enhanced IT Security"
 cardtext: "A practical plan for companies: train your team, encrypt client-side, manage access rights, and review regularly. Plus a look at shadow AI."
 whitePaperId: "6b229a8092437abf8"
 weight: 10
-hero_description: "More and more sensitive data lives in the cloud, but less than half of it is encrypted. This whitepaper lays out five steps to close that gap: employee awareness, zero-knowledge encryption, secure cloud storage, role-based access control, and regular audits. It also covers shadow AI, the newest blind spot, and compares Cryptomator Hub with the server-side encryption cloud providers offer by default."
+hero_description: "More and more sensitive data lives in the cloud, but less than half of it is encrypted. This white paper lays out five steps to close that gap: employee awareness, zero-knowledge encryption, secure cloud storage, role-based access control, and regular audits. It also covers shadow AI, the newest blind spot, and compares Cryptomator Hub with the server-side encryption cloud providers offer by default."
 ---

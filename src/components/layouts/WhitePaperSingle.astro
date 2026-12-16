@@ -5,7 +5,7 @@ import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
 import WhitePaperCover from '@/components/WhitePaperCover.astro';
 import WhitePaperForm from '@/islands/forms/WhitePaperForm.vue';
 import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
-import { byDefaultOrder, isListed, pageEntry, permalink, regularPages, type Entry } from '@/lib/content';
+import { byDefaultOrder, dirOf, isListed, pageEntry, permalink, regularPages, type Entry } from '@/lib/content';
 import { messages, t } from '@/lib/i18n';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
@@ -21,8 +21,9 @@ const { whitePaperId } = page.params;
 if (whitePaperId === undefined) {
   throw new Error(`Content entry "${entry.id}" has no whitePaperId (EspoCRM CWhitePaper record)`);
 }
-const section = pageEntry(`white-paper/_index.${lang}`);
-const others = regularPages('white-paper', lang)
+const dir = dirOf(entry);
+const section = pageEntry(`${dir}/_index.${lang}`);
+const others = regularPages(dir, lang)
   .filter((paper) => paper.id !== entry.id && isListed(paper))
   .sort(byDefaultOrder);
 const m = messages(lang, [

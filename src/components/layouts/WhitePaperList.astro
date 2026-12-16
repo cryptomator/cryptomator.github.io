@@ -10,8 +10,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const page = await pageOf(pageEntry(`white-paper/_index.${lang}`));
-const papers = regularPages('white-paper', lang).filter(isListed).sort(byDefaultOrder);
+const page = await pageOf(pageEntry(`white-papers/_index.${lang}`));
+const papers = regularPages('white-papers', lang).filter(isListed).sort(byDefaultOrder);
 ---
 
 <BaseLayout page={page}>
