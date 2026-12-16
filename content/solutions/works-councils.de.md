@@ -86,6 +86,9 @@ key_features:
       - "Anbieterunabhängige Cloud-Speicherung"
       - "Vertraulicher Austausch mit externen Berater:innen"
 
+# White Paper
+white_paper: "five-steps-to-it-security"
+
 # Success Stories
 success_stories_show: false
 ---

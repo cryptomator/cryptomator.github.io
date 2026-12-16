@@ -158,4 +158,6 @@ Genau hier verändert sich der Blick auf Datensicherheit. Wenn Angreifer sensibl
 
 Denn je stärker Cyberkriminalität auf den Diebstahl und die Veröffentlichung sensibler Informationen ausgerichtet ist, desto wichtiger wird **eine einfache Erkenntnis: Daten, die für Angreifer nicht lesbar sind, verlieren einen großen Teil ihres Erpressungspotenzials**.
 
+Unser kostenloses Whitepaper [5 Schritte zu mehr IT-Sicherheit in deinem Unternehmen](/de/white-papers/five-steps-to-it-security/) liefert einen praktischen Plan mit Schulung der Mitarbeitenden, clientseitiger Verschlüsselung, Zugriffsrechten und regelmäßigen Prüfungen.
+
 ➡️ [Demo jetzt anfragen](/de/contact-sales/)!

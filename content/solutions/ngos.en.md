@@ -86,6 +86,9 @@ key_features:
       - "Secure collaboration with local teams and partners"
       - "Separate vaults for operations, reports, and beneficiary data"
 
+# White Paper Section
+white_paper: "data-protection-in-ngos"
+
 # Success Stories Section
 success_stories_show: false
 success_stories_title: "Success Stories from NGOs"

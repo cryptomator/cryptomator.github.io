@@ -54,3 +54,5 @@ Datenverschlüsselung schützt Informationen durch mathematische Verfahren – s
 Die Digitalisierung der Hochschulwelt ist nicht aufzuhalten – aber auch nicht schutzlos. Wer heute verschlüsselt, schützt morgen die Autonomie von Forschung und Lehre. Universitäten, die auf einfache, sichere und datenschutzkonforme Verschlüsselungslösungen setzen, schaffen Vertrauen bei Studierenden, Mitarbeitenden und Partnerinstitutionen.
 
 Jetzt ist der ideale Zeitpunkt, um bestehende Systeme zu evaluieren, Aufklärungsarbeit zu leisten und Verschlüsselungslösungen nachhaltig zu integrieren.
+
+Besondere Sorgfalt brauchen Forschungsdaten. Unser kostenloses Whitepaper [Forschungsdaten in der Wissenschaft schützen](/de/white-papers/protecting-research-data/) erklärt, was DSGVO und NIS2 für Forschungseinrichtungen bedeuten, und schließt mit einer Best-Practice-Checkliste.

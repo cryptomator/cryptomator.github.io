@@ -53,7 +53,7 @@ const m = messages(lang, [
         <WhitePaperForm client:load apiBaseUrl={params.apiBaseUrl} whitePaperId={whitePaperId} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} />
       </div>
 
-      <WhitePaperCover entry={entry} class="mx-auto w-full max-w-sm drop-shadow-xl" />
+      <WhitePaperCover entry={entry} class="mx-auto w-full max-w-sm drop-shadow-xl" loading="eager" />
     </div>
   </section>
 

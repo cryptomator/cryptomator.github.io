@@ -54,3 +54,5 @@ Data encryption protects information using mathematical methods—it can only be
 The digitization of higher education is unstoppable—but it is not defenseless. Those who encrypt today will protect the autonomy of research and teaching tomorrow. Universities that rely on simple, secure, and privacy-compliant encryption solutions build trust among students, employees, and partner institutions.
 
 Now is the ideal time to evaluate existing systems, raise awareness, and integrate encryption solutions for the long term.
+
+Research data needs particular care. Our free white paper [Protecting Research Data in Academia](/white-papers/protecting-research-data/) explains what the GDPR and NIS2 mean for research organizations and closes with a best-practices checklist.

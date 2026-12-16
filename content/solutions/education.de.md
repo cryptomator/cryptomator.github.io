@@ -83,6 +83,9 @@ key_features:
       - "Funktioniert unabhängig von Cloudanbietern"
       - "DSGVO- & hochschulkonforme Speicherung sensibler Daten"
 
+# White Paper Section
+white_paper: "protecting-research-data"
+
 # Success Stories Section
 success_stories_show: false
 success_stories_title: "Erfolgsgeschichten"

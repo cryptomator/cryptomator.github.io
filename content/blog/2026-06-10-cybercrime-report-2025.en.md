@@ -158,4 +158,6 @@ This is precisely where the perspective on data security is shifting. When attac
 
 After all, the more cybercrime focuses on the theft and publication of sensitive information, **the more important a simple fact becomes: Data that attackers cannot read loses a large part of its potential for blackmail.**
 
+Our free white paper [5 Steps to Enhanced IT Security in Your Company](/white-papers/five-steps-to-it-security/) lays out a practical plan covering employee training, client-side encryption, access rights, and regular audits.
+
 ➡️ [Request a demo](/contact-sales/)!
