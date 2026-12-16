@@ -102,7 +102,9 @@ function onSubmit() {
               ></textarea>
             </div>
             <div class="col-span-2">
-              <p :class="{ hidden: !feedback.errorMessage }" class="mb-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
+              <div role="alert">
+                <p v-if="feedback.errorMessage" class="mb-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
+              </div>
               <!-- Disabled until the widget is ready. Before hydration a native submit would put the fields in the URL, since the form has no action, and before the widget loads nothing intercepts the submit to solve the challenge. -->
               <button
                 :disabled="!captcha?.ready || feedback.inProgress || captchaState === 'verifying'"
@@ -132,12 +134,14 @@ function onSubmit() {
       </aside>
     </div>
 
-    <section v-show="feedback.success" class="white-box">
-      <div class="flex flex-col items-center justify-center gap-4 px-4 py-5 text-center md:min-h-110 md:p-6">
-        <i class="fa-solid fa-check-circle text-7xl text-secondary"></i>
-        <h3 class="font-h3">{{ m.withdrawal_success_title }}</h3>
-        <p class="font-p">{{ m.withdrawal_success_message }}</p>
-      </div>
-    </section>
+    <div role="status">
+      <section v-if="feedback.success" class="white-box">
+        <div class="flex flex-col items-center justify-center gap-4 px-4 py-5 text-center md:min-h-110 md:p-6">
+          <i class="fa-solid fa-check-circle text-7xl text-secondary" aria-hidden="true"></i>
+          <h3 class="font-h3">{{ m.withdrawal_success_title }}</h3>
+          <p class="font-p">{{ m.withdrawal_success_message }}</p>
+        </div>
+      </section>
+    </div>
   </form>
 </template>
