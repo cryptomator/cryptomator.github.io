@@ -1,0 +1,31 @@
+---
+import { langOf, type Entry } from '@/lib/content';
+import { t } from '@/lib/i18n';
+
+interface Props {
+  entry: Entry;
+  class?: string;
+}
+
+const { entry, class: className } = Astro.props;
+const { title } = entry.data;
+if (title === undefined) {
+  throw new Error(`Content entry "${entry.id}" has no title for its cover`);
+}
+---
+
+{/* Text, spacing and the spine are in container units, so the cover's content scales with its width. */}
+<div class:list={['@container', className]} aria-hidden="true">
+  <div class="relative flex aspect-3/4 w-full flex-col overflow-hidden rounded-md bg-primary p-[7.3cqw] pl-[9.4cqw] text-left shadow-md">
+    <div class="absolute inset-y-0 left-0 w-[2cqw] bg-black/15"></div>
+    <div class="absolute inset-y-0 left-[2cqw] w-px bg-black/20"></div>
+    <div class="absolute inset-y-0 left-[calc(2cqw+1px)] w-px bg-white/30"></div>
+    <div class="relative mb-[10.4cqw] flex items-center gap-[2cqw]">
+      <img src="/img/logo.svg" class="aspect-1110/942 h-[6.25cqw]" alt="" decoding="async" />
+      <span class="pb-px font-headline text-[3.65cqw] font-bold text-white">CRYPTOMATOR</span>
+    </div>
+    <p class="relative mb-[3.1cqw] text-[3.125cqw] tracking-widest text-white/70 uppercase">{t(langOf(entry), 'white_paper_eyebrow')}</p>
+    <p class="relative font-headline text-[6.25cqw] text-white">{title}</p>
+    <p class="relative mt-auto text-[3.125cqw] text-white/70">cryptomator.org</p>
+  </div>
+</div>

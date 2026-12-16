@@ -127,6 +127,9 @@ const schema = z.strictObject({
     .array(z.strictObject({ title: z.string(), anchor: z.string().optional(), content: z.string(), bullets: z.array(z.string()).optional() }))
     .optional(),
   pdf_download: z.string().optional(),
+
+  // White papers
+  whitePaperId: z.string().optional(),
 });
 
 const content = defineCollection({

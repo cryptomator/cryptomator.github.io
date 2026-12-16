@@ -44,6 +44,8 @@
   translation: "Ich akzeptiere die <a class=\"text-link\" href=\"/de/hub/managed/terms/\">AGB</a> sowie die <a class=\"text-link\" href=\"/de/privacy/\">Datenschutzerklärung</a>."
 - id: accept_hub_self_hosted_terms_and_privacy
   translation: "Ich akzeptiere die <a class=\"text-link\" href=\"/de/hub/self-hosted/terms/\">AGB</a> sowie die <a class=\"text-link\" href=\"/de/privacy/\">Datenschutzerklärung</a>."
+- id: success_inbox_hint
+  translation: "Bitte prüfe auch deinen Spam-Ordner."
 - id: faq_title
   translation: "Häufig gestellte Fragen"
 - id: modal_cancel
@@ -1473,8 +1475,6 @@
   translation: "Du bist angemeldet!"
 - id: webinar_success_message
   translation: "Vielen Dank für deine Anmeldung. Du erhältst in Kürze eine Bestätigungs-E-Mail mit den Webinar-Details."
-- id: webinar_success_inbox_hint
-  translation: "Bitte prüfe auch deinen Spam-Ordner."
 - id: webinar_details_title
   translation: "Webinar-Details"
 - id: webinar_date_label
@@ -1497,6 +1497,32 @@
   translation: "Derzeit ist kein Webinar geplant, aber wir kündigen regelmäßig neue Termine an."
 - id: webinar_none_newsletter_instruction
   translation: "Abonniere unseren Hub-Newsletter und wir informieren dich, sobald das nächste Webinar feststeht."
+
+# White Paper
+- id: white_paper_eyebrow
+  translation: "Whitepaper"
+- id: white_paper_first_name
+  translation: "Vorname"
+- id: white_paper_last_name
+  translation: "Nachname"
+- id: white_paper_email
+  translation: "E-Mail-Adresse"
+- id: white_paper_company
+  translation: "Unternehmen / Organisation"
+- id: white_paper_submit
+  translation: "Whitepaper anfordern"
+- id: white_paper_success_title
+  translation: "Schau in dein Postfach"
+- id: white_paper_success_message
+  translation: "Wir haben dir das Whitepaper gerade per E-Mail geschickt."
+- id: white_paper_contact_title
+  translation: "Fragen zu unseren Whitepapern?"
+- id: white_paper_contact_description
+  translation: "Du möchtest tiefer in ein Thema einsteigen oder besprechen, was es für deine Organisation bedeutet? Unser Team hilft dir gerne weiter."
+- id: white_paper_contact_button
+  translation: "Kontakt aufnehmen"
+- id: white_paper_more
+  translation: "Weitere Whitepaper"
 
 # Sale
 - id: nav_promotion
