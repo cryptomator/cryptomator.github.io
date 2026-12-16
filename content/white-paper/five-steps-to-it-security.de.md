@@ -6,5 +6,5 @@ cardtext: "Ein praktischer Plan für Unternehmen: Team schulen, clientseitig ver
 # TODO: replace with the id of the EspoCRM CWhitePaper record holding this language's PDF
 whitePaperId: "TODO"
 weight: 10
-hero_description: "Immer mehr sensible Daten liegen in der Cloud, doch nur wenige Unternehmen verschlüsseln sie ausreichend. Dieses Whitepaper zeigt fünf Schritte, um diese Lücke zu schließen: Sicherheitsbewusstsein im Team, Zero-Knowledge-Verschlüsselung, sicherer Cloud-Speicher, rollenbasierte Zugriffskontrolle und regelmäßige Audits. Dazu kommen ein Blick auf Schatten-KI, den jüngsten blinden Fleck, und ein Vergleich von Cryptomator Hub mit der serverseitigen Verschlüsselung, die Cloud-Anbieter standardmäßig mitbringen."
+hero_description: "Immer mehr sensible Daten liegen in der Cloud, doch weniger als die Hälfte davon ist verschlüsselt. Dieses Whitepaper zeigt fünf Schritte, um diese Lücke zu schließen: Sicherheitsbewusstsein im Team, Zero-Knowledge-Verschlüsselung, sicherer Cloud-Speicher, rollenbasierte Zugriffskontrolle und regelmäßige Audits. Dazu kommen ein Blick auf Schatten-KI, den jüngsten blinden Fleck, und ein Vergleich von Cryptomator Hub mit der serverseitigen Verschlüsselung, die Cloud-Anbieter standardmäßig mitbringen."
 ---

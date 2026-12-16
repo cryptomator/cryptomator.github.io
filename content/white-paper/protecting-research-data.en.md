@@ -1,6 +1,6 @@
 ---
 title: "Protecting Research Data in Academia"
-description: "How research institutions protect sensitive data in international collaborations and meet GDPR and NIS2 requirements with encryption and Cryptomator Hub."
+description: "How research institutions protect sensitive data in international collaborations and meet GDPR requirements, and NIS2 where it applies, with encryption and Cryptomator Hub."
 cardtitle: "Protecting Research Data"
 cardtext: "Long-term storage, cross-border sharing, and rising ransomware attacks: how research teams protect their data without slowing down collaboration."
 # TODO: replace with the id of the EspoCRM CWhitePaper record holding this language's PDF

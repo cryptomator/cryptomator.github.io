@@ -1,6 +1,6 @@
 ---
 title: "Forschungsdaten in der Wissenschaft schützen"
-description: "Wie Forschungseinrichtungen sensible Daten in internationalen Kooperationen schützen und DSGVO und NIS2 erfüllen: mit Verschlüsselung und Cryptomator Hub."
+description: "Wie Forschungseinrichtungen sensible Daten in internationalen Kooperationen schützen und die DSGVO und, wo sie greift, NIS2 erfüllen: mit Verschlüsselung und Cryptomator Hub."
 cardtitle: "Forschungsdaten schützen"
 cardtext: "Langzeitarchivierung, Datenaustausch über Grenzen hinweg und zunehmende Ransomware-Angriffe: wie Forschungsteams ihre Daten schützen, ohne die Zusammenarbeit auszubremsen."
 # TODO: replace with the id of the EspoCRM CWhitePaper record holding this language's PDF
