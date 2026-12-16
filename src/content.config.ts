@@ -98,6 +98,7 @@ const schema = z.strictObject({
       }),
     )
     .optional(),
+  white_paper: z.string().optional(),
   success_stories_show: z.boolean().optional(),
   success_stories_title: z.string().optional(),
   success_stories_subtitle: z.string().optional(),

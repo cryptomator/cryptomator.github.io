@@ -86,6 +86,9 @@ key_features:
       - "Vendor-independent cloud storage"
       - "Confidential exchange with outside parties"
 
+# White Paper
+white_paper: "five-steps-to-it-security"
+
 # Success Stories
 success_stories_show: false
 ---

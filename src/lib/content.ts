@@ -42,14 +42,14 @@ export function getPage(path: string, lang: Lang): Entry | undefined {
     .find((entry) => entry && isPublished(entry));
 }
 
-/** The entry behind a fixed route; fails the build when the entry would not be rendered. */
+/** An entry a page cannot render without, such as the one behind a fixed route; fails the build when the entry would not be rendered. */
 export function pageEntry(id: string): Entry {
   const entry = byId.get(id);
   if (!entry) {
     throw new Error(`Content entry "${id}" does not exist`);
   }
   if (!isRendered(entry)) {
-    throw new Error(`Content entry "${id}" is a draft, future-dated or not rendered, but a fixed route serves it`);
+    throw new Error(`Content entry "${id}" is a draft, future-dated or not rendered, but a page requires it`);
   }
   return entry;
 }

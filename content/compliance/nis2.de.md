@@ -76,7 +76,9 @@ Das NIS2-Gesetz hat am 24. Juli 2024 das Kabinett passiert, jedoch steht der Bes
 5. **Schulungen und Sensibilisierung:** Entwickele umfassende Schulungsprogramme für deine Mitarbeitenden, um sicherzustellen, dass alle die neuen gesetzlichen Anforderungen und die Bedeutung von IT-Sicherheit verstehen. Führe regelmäßige Kampagnen zur Sensibilisierung durch, um das Bewusstsein für IT-Sicherheitsrisiken und -maßnahmen zu erhöhen.
 6. **Rechtliche Entwicklungen verfolgen:** Bleibe stets informiert über Änderungen und neue Anforderungen der NIS2-Richtlinie durch regelmäßige Überprüfung von BSI-Veröffentlichungen und anderen relevanten Quellen.
 
-Indem du diese Maßnahmen ergreifen, kannst du dich frühzeitig auf die neuen Anforderungen der NIS2-Richtlinie vorbereiten und sicherstellen, dass dein Unternehmen den kommenden gesetzlichen Vorgaben entspricht.
+Indem du diese Maßnahmen ergreifst, kannst du dich frühzeitig auf die neuen Anforderungen der NIS2-Richtlinie vorbereiten und sicherstellen, dass dein Unternehmen den kommenden gesetzlichen Vorgaben entspricht.
+
+Einen praktischen Plan mit Schulung der Mitarbeitenden, clientseitiger Verschlüsselung, Zugriffsrechten und regelmäßigen Prüfungen findest du in unserem kostenlosen Whitepaper [5 Schritte zu mehr IT-Sicherheit in deinem Unternehmen](/de/white-papers/five-steps-to-it-security/).
 
 ## Fazit
 

@@ -86,6 +86,9 @@ key_features:
       - "Sichere Zusammenarbeit mit lokalen Partner:innen"
       - "Klare Trennung von Einsatz-, Verwaltungs- und Berichtsdaten"
 
+# White Paper Section
+white_paper: "data-protection-in-ngos"
+
 # Success Stories Section
 success_stories_show: false
 success_stories_title: "Erfolgsgeschichten von NGOs"

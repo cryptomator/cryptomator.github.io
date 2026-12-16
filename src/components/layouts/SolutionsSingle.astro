@@ -3,7 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Faq from '@/components/Faq.astro';
 import HubWordmark from '@/components/HubWordmark.astro';
 import FaqSchema from '@/components/solutions/FaqSchema.astro';
-import type { Entry } from '@/lib/content';
+import WhitePaperCover from '@/components/WhitePaperCover.astro';
+import { pageEntry, permalink, type Entry } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { languagePrefix, t } from '@/lib/i18n';
 import { markdownify } from '@/lib/markdown';
@@ -18,6 +19,10 @@ const page = await pageOf(entry);
 const { lang, params } = page;
 const faq = params.faq_key ? langData(lang, params.faq_key) : undefined;
 const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answer, entry))) : [];
+const whitePaper = params.white_paper ? pageEntry(`white-papers/${params.white_paper}.${lang}`) : undefined;
+if (whitePaper && whitePaper.data.cardtext === undefined) {
+  throw new Error(`Content entry "${whitePaper.id}" has no cardtext for the white paper teaser on "${entry.id}"`);
+}
 ---
 
 <BaseLayout page={page}>
@@ -110,6 +115,22 @@ const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answe
       </div>)}
     </Fragment>}
   </section>
+
+  {whitePaper && <section class="container pb-16">
+    <div class="white-box mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 p-8 md:grid-cols-3 md:p-12">
+      <WhitePaperCover entry={whitePaper} class="mx-auto w-1/2 max-w-xs drop-shadow-xl md:w-full" />
+      <div class="md:col-span-2">
+        <div class="mb-4">
+          <span class="rounded-full bg-hub/10 px-3 py-1 text-sm font-medium tracking-wide text-hub uppercase">{t(lang, 'white_paper_eyebrow')}</span>
+        </div>
+        <h2 class="font-h2 mb-4">{whitePaper.data.title}</h2>
+        <p class="lead mb-8">{whitePaper.data.cardtext}</p>
+        <a href={permalink(whitePaper)} role="button" class="btn btn-outline-hub px-8" data-umami-event="solutions-white-paper"
+          >{t(lang, 'white_paper_teaser_button')}</a
+        >
+      </div>
+    </div>
+  </section>}
 
   {params.success_stories_show && <section class="container py-16">
     <header class="mb-12 text-center">

@@ -5,9 +5,10 @@ import { t } from '@/lib/i18n';
 interface Props {
   entry: Entry;
   class?: string;
+  loading?: 'lazy' | 'eager';
 }
 
-const { entry, class: className } = Astro.props;
+const { entry, class: className, loading = 'lazy' } = Astro.props;
 const { title } = entry.data;
 if (title === undefined) {
   throw new Error(`Content entry "${entry.id}" has no title for its cover`);
@@ -21,7 +22,7 @@ if (title === undefined) {
     <div class="absolute inset-y-0 left-[2cqw] w-px bg-black/20"></div>
     <div class="absolute inset-y-0 left-[calc(2cqw+1px)] w-px bg-white/30"></div>
     <div class="relative mb-[10.4cqw] flex items-center gap-[2cqw]">
-      <img src="/img/logo.svg" class="aspect-1110/942 h-[6.25cqw]" alt="" decoding="async" />
+      <img src="/img/logo.svg" class="aspect-1110/942 h-[6.25cqw]" alt="" {loading} decoding="async" />
       <span class="pb-px font-headline text-[3.65cqw] font-bold text-white">CRYPTOMATOR</span>
     </div>
     <p class="relative mb-[3.1cqw] text-[3.125cqw] tracking-widest text-white/70 uppercase">{t(langOf(entry), 'white_paper_eyebrow')}</p>

@@ -86,6 +86,9 @@ key_features:
       - "Vendor-independent cloud storage support"
       - "Compliant with GDPR and education regulations"
 
+# White Paper
+white_paper: "protecting-research-data"
+
 # Success Stories
 success_stories_show: false
 success_stories_title: "Success Stories"
