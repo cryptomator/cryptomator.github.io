@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AltchaScripts from '@/components/altcha/AltchaScripts.astro';
+import AltchaStylesheet from '@/components/altcha/AltchaStylesheet.astro';
+import WhitePaperCover from '@/components/WhitePaperCover.astro';
+import WhitePaperForm from '@/islands/forms/WhitePaperForm.vue';
+import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
+import { byDefaultOrder, isListed, pageEntry, permalink, regularPages, type Entry } from '@/lib/content';
+import { messages, t } from '@/lib/i18n';
+import { pageOf } from '@/lib/page';
+import { params } from '@/lib/params';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const page = await pageOf(entry);
+const { lang } = page;
+const { whitePaperId } = page.params;
+if (whitePaperId === undefined) {
+  throw new Error(`Content entry "${entry.id}" has no whitePaperId (EspoCRM CWhitePaper record)`);
+}
+const section = pageEntry(`white-paper/_index.${lang}`);
+const others = regularPages('white-paper', lang)
+  .filter((paper) => paper.id !== entry.id && isListed(paper))
+  .sort(byDefaultOrder);
+const m = messages(lang, [
+  'accept_hub_newsletter_optional',
+  'accept_privacy',
+  'success_inbox_hint',
+  'white_paper_company',
+  'white_paper_email',
+  'white_paper_first_name',
+  'white_paper_last_name',
+  'white_paper_submit',
+  'white_paper_success_message',
+  'white_paper_success_title',
+]);
+---
+
+<BaseLayout page={page}>
+  <AltchaStylesheet slot="preloads" />
+  <section class="container py-12 md:py-16">
+    <div class="grid grid-cols-1 items-center gap-12 md:grid-cols-2 lg:gap-16">
+      <div>
+        <div class="mb-4">
+          <span class="rounded-full bg-primary px-3 py-1 text-sm font-medium tracking-wide text-white uppercase">{t(lang, 'white_paper_eyebrow')}</span>
+        </div>
+        <h1 class="font-h1 mb-6">{page.title}</h1>
+        <p class="lead mb-10">{page.params.hero_description}</p>
+        <WhitePaperForm client:load apiBaseUrl={params.apiBaseUrl} whitePaperId={whitePaperId} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} />
+      </div>
+
+      <WhitePaperCover entry={entry} class="mx-auto w-full max-w-sm drop-shadow-xl" />
+    </div>
+  </section>
+
+  {others.length > 0 && <section class="container pt-4 pb-24">
+    <h2 class="font-h2 mb-8">
+      <a class="text-link" href={permalink(section)}>{t(lang, 'white_paper_more')} <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
+    </h2>
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+      {others.map((paper) => <a href={permalink(paper)} class="group block" aria-label={paper.data.cardtitle}>
+        <WhitePaperCover entry={paper} class="transition duration-300 ease-out group-hover:-translate-y-1.5 group-hover:drop-shadow-lg" />
+      </a>)}
+    </div>
+  </section>}
+  <AltchaScripts slot="script" />
+</BaseLayout>

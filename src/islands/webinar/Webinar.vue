@@ -163,7 +163,9 @@ onMounted(() => {
                   <p class="font-p mb-2 text-sm"><Checkbox v-model="submitData.acceptNewsletter" :label="m.accept_hub_newsletter_optional" /></p>
                 </div>
                 <div class="col-span-2">
-                  <p :class="{ hidden: !feedback.errorMessage }" class="mb-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
+                  <div role="alert">
+                    <p v-if="feedback.errorMessage" class="mb-2 text-sm text-red-600">{{ feedback.errorMessage }}</p>
+                  </div>
                   <button
                     :disabled="!captcha?.ready || feedback.inProgress || !acceptTerms || captchaState === 'verifying'"
                     type="submit"
@@ -251,16 +253,18 @@ onMounted(() => {
           </aside>
         </div>
 
-        <section v-show="feedback.success" class="white-box">
-          <div class="flex flex-col items-center justify-center gap-4 px-4 py-5 text-center md:min-h-110 md:p-6">
-            <i class="fa-solid fa-check-circle text-7xl text-secondary" aria-hidden="true"></i>
-            <h3 class="font-h3">{{ m.webinar_success_title }}</h3>
-            <p class="font-p max-w-md text-gray-600">{{ m.webinar_success_message }}</p>
-            <p class="inline-flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.webinar_success_inbox_hint }}
-            </p>
-          </div>
-        </section>
+        <div role="status">
+          <section v-if="feedback.success" class="white-box">
+            <div class="flex flex-col items-center justify-center gap-4 px-4 py-5 text-center md:min-h-110 md:p-6">
+              <i class="fa-solid fa-check-circle text-7xl text-secondary" aria-hidden="true"></i>
+              <h3 class="font-h3">{{ m.webinar_success_title }}</h3>
+              <p class="font-p max-w-md text-gray-600">{{ m.webinar_success_message }}</p>
+              <p class="inline-flex items-center gap-2 text-sm text-gray-500">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ m.success_inbox_hint }}
+              </p>
+            </div>
+          </section>
+        </div>
       </form>
     </section>
 
