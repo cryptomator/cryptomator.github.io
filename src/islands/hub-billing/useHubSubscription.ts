@@ -72,6 +72,14 @@ interface InvoicePreview {
   tax_rate?: number | string | null;
 }
 
+interface BillingSession {
+  hubId: string;
+  email: string;
+  returnUrl: string;
+  tokenTransfer: string;
+  billingId: string | null;
+}
+
 interface CaptchaWidget {
   reset(): void;
   verify(): void;
@@ -82,10 +90,12 @@ const DUPLICATE_RECORD_ERROR = 'We already hold a record for these billing detai
 
 const MANUAL_PURCHASE_ERROR = 'We cannot complete this purchase automatically. Please contact us and we will finish it for you.';
 
-// Paddle's checkout completes before its payment webhook links the session to the new billing, so the license
-// answers 404 for a few seconds.
-export const LICENSE_POLL_ATTEMPTS = 20;
-export const LICENSE_POLL_DELAY_MS = 3000;
+// Paddle completes a checkout or seat change before its payment webhook links the session to the billing that records
+// it. Until then the license endpoint still answers for the earlier billing, if any, so the page polls the session's
+// link instead of the license. An invoice-billed purchase or seat change is linked before its request answers, so it is
+// checked once.
+export const BILLING_LINK_POLL_ATTEMPTS = 20;
+export const BILLING_LINK_POLL_DELAY_MS = 3000;
 
 /** How long the seat stepper waits for quiet before it asks for the invoice price. */
 export const INVOICE_PRICE_DEBOUNCE_MS = 250;
@@ -157,14 +167,22 @@ export function useHubSubscription(
     checkoutContext: null as CheckoutContext | null,
     invoice: { account_name: '', vat_id: '', address_street: '', address_postal_code: '', address_city: '', address_country: '', invoice_email: '' },
     needsTokenRefresh: false,
+    /** A purchase or seat change went through, but the page stopped waiting before its billing was linked. */
+    billingLinkMissing: false,
     shouldTransferToHub: false,
   });
 
   let invoicePriceRequestId = 0;
   let invoicePriceTimer: ReturnType<typeof setTimeout> | undefined;
   let awaitingInvoiceCaptcha = false;
+  /** The billing the session was linked to when last read; a purchase or seat change links it to a new one. */
+  let linkedBillingId: string | null = null;
+  /** How a purchase or seat change continues once its billing is linked, kept for a retry while the link is missing. */
+  let afterBillingLinked: (() => void) | null = null;
 
   const authHeaders = () => ({ Authorization: `Bearer ${data.session}` });
+
+  const getBillingSession = () => get<BillingSession>(`${billingSessionUrl}/${encodeURIComponent(data.session!)}`);
 
   function onRequestFailed(error: string) {
     data.errorMessage = error;
@@ -187,7 +205,7 @@ export function useHubSubscription(
       sandbox: config.paddleSandbox,
       eventCallback: (event) => {
         if (event.name === 'checkout.completed') {
-          onCheckoutSucceeded(LICENSE_POLL_ATTEMPTS);
+          onCheckoutSucceeded(false);
         } else if (event.name === 'checkout.closed' && data.state !== 'CHECKOUT_SUCCESS') {
           data.inProgress = false;
         }
@@ -303,14 +321,13 @@ export function useHubSubscription(
   function loadBillingSession() {
     data.inProgress = true;
     data.errorMessage = '';
-    get<{ hubId: string; email: string; returnUrl: string; tokenTransfer: string; billingId?: string | null }>(
-      `${billingSessionUrl}/${encodeURIComponent(data.session!)}`,
-    ).then(
+    getBillingSession().then(
       (session) => {
         data.hubId = session.hubId;
         data.email = session.email;
         data.returnUrl = session.returnUrl;
         data.tokenTransfer = session.tokenTransfer;
+        linkedBillingId = session.billingId;
         data.errorMessage = '';
         // The session is verified; a session already linked to a billing manages it (the manage endpoints
         // only accept linked sessions), an unlinked one belongs to a new customer heading into checkout.
@@ -676,7 +693,7 @@ export function useHubSubscription(
       address_country: invoice.address_country,
       invoice_email: invoice.invoice_email,
     }).then(
-      () => onCheckoutSucceeded(),
+      () => onCheckoutSucceeded(true),
       (error) => onRequestFailed(invoiceCheckoutError(statusOf(error))),
     );
   }
@@ -693,13 +710,72 @@ export function useHubSubscription(
     return 'Creating subscription failed.';
   }
 
-  function onCheckoutSucceeded(licenseAttempts = 1) {
+  function onCheckoutSucceeded(linkedInline: boolean) {
     data.state = 'CHECKOUT_SUCCESS';
     data.invoiceCheckoutModal.open = false;
-    data.errorMessage = '';
-    data.inProgress = false;
+    afterBillingChange(linkedInline, refreshToken);
+  }
+
+  /**
+   * Continues a purchase or seat change once the session is linked to the billing that records it, then returns to the
+   * Hub. Until then the page holds no license, so neither it nor the Hub receives the one the change replaces.
+   */
+  function afterBillingChange(linkedInline: boolean, continueHandler: () => void) {
     data.shouldTransferToHub = !!data.returnUrl;
-    refreshToken(licenseAttempts);
+    afterBillingLinked = continueHandler;
+    data.token = null;
+    awaitBillingLink(linkedInline ? 1 : BILLING_LINK_POLL_ATTEMPTS);
+  }
+
+  function awaitBillingLink(attempts: number) {
+    data.billingLinkMissing = false;
+    data.needsTokenRefresh = true;
+    data.inProgress = true;
+    data.errorMessage = '';
+    pollBillingLink(attempts);
+  }
+
+  function pollBillingLink(attempts: number) {
+    const pollAgainOrFail = () => {
+      if (attempts > 1) {
+        setTimeout(() => pollBillingLink(attempts - 1), BILLING_LINK_POLL_DELAY_MS);
+      } else {
+        onBillingLinkMissing();
+      }
+    };
+    getBillingSession().then(
+      ({ billingId }) => {
+        if (billingId && billingId !== linkedBillingId) {
+          linkedBillingId = billingId;
+          const continueHandler = afterBillingLinked!;
+          afterBillingLinked = null;
+          continueHandler();
+        } else {
+          pollAgainOrFail();
+        }
+      },
+      // an expired session never links, any other failure may pass
+      (error) => (statusOf(error) === 404 ? onBillingLinkMissing() : pollAgainOrFail()),
+    );
+  }
+
+  function onBillingLinkMissing() {
+    data.billingLinkMissing = true;
+    onLicenseFailed();
+  }
+
+  function onLicenseFailed() {
+    data.needsTokenRefresh = false;
+    onRequestFailed('Refreshing license failed.');
+  }
+
+  /** A purchase or seat change still missing its billing link checks the link once more instead of fetching the license. */
+  function retryLicense() {
+    if (afterBillingLinked) {
+      awaitBillingLink(1);
+    } else {
+      refreshToken();
+    }
   }
 
   function onManageRequestFailed(error: unknown, message: string) {
@@ -824,17 +900,26 @@ export function useHubSubscription(
   function changeQuantity() {
     data.inProgress = true;
     data.errorMessage = '';
-    postForm(`${manageSubscriptionUrl}/${data.hubId}/seats`, { quantity: data.quantity }, { headers: authHeaders() }).then(
-      () => {
-        data.changeSeatsModal.open = false;
-        data.shouldTransferToHub = !!data.returnUrl;
-        loadManageSubscription();
-      },
-      (error) => onManageRequestFailed(error, 'Updating subscription failed.'),
-    );
+    // closing the dialog resets the field before the request below goes out
+    const quantity = data.quantity;
+    // an earlier change the page stopped waiting for may have been linked since, which moves the billing to compare with
+    const baseline = afterBillingLinked
+      ? getBillingSession().then(({ billingId }) => {
+          linkedBillingId = billingId;
+        })
+      : Promise.resolve();
+    baseline
+      .then(() => postForm(`${manageSubscriptionUrl}/${data.hubId}/seats`, { quantity }, { headers: authHeaders() }))
+      .then(
+        () => {
+          data.changeSeatsModal.open = false;
+          afterBillingChange(data.details!.processor === 'ESPOCRM', loadManageSubscriptionDetails);
+        },
+        (error) => onManageRequestFailed(error, 'Updating subscription failed.'),
+      );
   }
 
-  function refreshToken(attempts = 1) {
+  function refreshToken() {
     data.needsTokenRefresh = true;
     data.inProgress = true;
     data.errorMessage = '';
@@ -843,26 +928,15 @@ export function useHubSubscription(
       url: getLicenseUrl,
       query: { session: data.session, legacy: data.tokenTransfer === 'queryParam' },
       response: 'text',
-    }).then(
-      (token) => {
-        data.token = token;
-        data.needsTokenRefresh = false;
-        data.errorMessage = '';
-        data.inProgress = false;
-        if (data.shouldTransferToHub) {
-          transferTokenToHub();
-        }
-      },
-      (error) => {
-        if (statusOf(error) === 404 && attempts > 1) {
-          setTimeout(() => refreshToken(attempts - 1), LICENSE_POLL_DELAY_MS);
-          return;
-        }
-        data.errorMessage = 'Refreshing license failed.';
-        data.needsTokenRefresh = false;
-        data.inProgress = false;
-      },
-    );
+    }).then((token) => {
+      data.token = token;
+      data.needsTokenRefresh = false;
+      data.errorMessage = '';
+      data.inProgress = false;
+      if (data.shouldTransferToHub) {
+        transferTokenToHub();
+      }
+    }, onLicenseFailed);
   }
 
   function transferTokenToHub() {
@@ -907,7 +981,7 @@ export function useHubSubscription(
     cancelChangeSeats,
     askForChangeSeatsConfirmation,
     changeQuantity,
-    refreshToken,
+    retryLicense,
     transferTokenToHub,
   };
 }

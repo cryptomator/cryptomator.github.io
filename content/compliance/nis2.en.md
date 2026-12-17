@@ -1,8 +1,8 @@
 ---
 weight: 2
 
-title: "NIS2 Directive: Higher Standards for Cybersecurity From October 2024"
-description: "The NIS2 Directive raises the standards of cybersecurity within the EU. Cryptomator helps companies meet the new requirements with end-to-end encryption."
+title: "NIS2 Directive: Higher Standards for Cybersecurity in the EU"
+description: "Cryptomator helps companies implement encryption and access control, two of the security measures listed in the NIS2 Directive."
 aliases: ["/nis-2-guideline"]
 
 ctatitle: "You want to encrypt your cloud storage with Cryptomator?"
@@ -11,16 +11,16 @@ ctalink: /#get-started
 ctabutton: "Encrypt Your Cloud Storage Now"
 
 cardtitle: "NIS2 Directive"
-cardtext: "Meet the strict requirements of the NIS2 Directive for cybersecurity with Cryptomator's end-to-end encryption."
+cardtext: "Cryptomator helps you implement encryption and access control, two security measures listed in the NIS2 Directive."
 ---
 
-# NIS2 Directive: Higher Standards for Cybersecurity From October 2024
+# NIS2 Directive: Higher Standards for Cybersecurity in the EU
 
-<p class="lead">In the wake of the new <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/en">NIS2 Directive</a>, which comes into force in October 2024, companies will have to pay more attention to cybersecurity. Tools such as Cryptomator, which offers the highest security standards through end-to-end encryption and as <a href="/open-source/">open-source software</a>, can help to meet the new requirements.</p>
+<p class="lead">The <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/en">NIS2 Directive</a> entered into force on January 16, 2023, and EU member states had to transpose it into national law by October 17, 2024. Companies in the affected sectors therefore have to pay more attention to cybersecurity. Tools such as Cryptomator, which offers the highest security standards through end-to-end encryption and as <a href="/open-source/">open-source software</a>, can help implement security measures such as encryption. No single tool achieves NIS2 compliance on its own, though.</p>
 
 ## What Is the NIS2 Directive?
 
-The NIS2 Directive (Network and Information Systems Directive) comes into force in October 2024. This is a new EU regulation that aims to raise the standards of cybersecurity within the European Union. This directive extends the scope and requirements of the original NIS Directive to improve the resilience and security of critical infrastructure against cyberattacks. It is aimed at a wide range of companies, including those in the energy, transportation, banking, healthcare and digital infrastructure sectors.
+The NIS2 Directive (Network and Information Systems Directive) aims to raise the standards of cybersecurity within the European Union. It extends the scope and requirements of the original NIS Directive to improve the resilience and security of critical infrastructure against cyberattacks. It is aimed at a wide range of companies, including those in the energy, transportation, banking, healthcare and digital infrastructure sectors.
 
 ### Who Is Affected by the NIS2 Directive?
 
@@ -40,11 +40,11 @@ Non-compliance with the NIS2 Directive can have serious consequences. Companies 
 
 ## How Cryptomator Can Help
 
-Cryptomator is an innovative solution that helps organizations meet the requirements of the NIS2 directive and improve their cybersecurity standards. Cryptomator protects data from unauthorized access by encrypting it in a simple and effective way.
+Cryptomator is an innovative solution that helps organizations implement security measures listed in the NIS2 Directive and improve their cybersecurity standards. Cryptomator protects data from unauthorized access by encrypting it in a simple and effective way.
 
-### Cryptomator Features for NIS2 Compliance
+### Cryptomator Features That Support NIS2 Security Measures
 
-Cryptomator offers a range of features that can help organizations meet the requirements of the NIS2 directive:
+Cryptomator offers a range of features that support these measures:
 
 - **End-To-End Encryption:** Reliably protects data from unauthorized access, both during transmission and storage. This encryption technology ensures that only authorized users can access the data.
 - **Zero-Knowledge Principle:** Only the users have access to their encrypted data; even the developers of Cryptomator do not have access. This guarantees maximum security and confidentiality.
@@ -61,13 +61,13 @@ Here are some of the benefits of Cryptomator Hub:
 
 - **Centralized management:** Manage access rights and encryption settings centrally for all team members. This simplifies administration and increases control over data security.
 - **Secure collaboration:** Share files securely within the team without compromising encryption. This enables efficient and secure collaboration, even in distributed teams.
-- **Compliance:** Ensure that your organization meets the requirements of the NIS2 directive and that your data is protected at all times. Cryptomator Hub helps you to implement and maintain the necessary security measures.
+- **Support for NIS2 measures:** Cryptomator Hub helps you implement and maintain encryption and access control for your data in the cloud, two security measures listed in the NIS2 Directive.
 
 ## What Can You Do Now?
 
-The NIS2 law passed the cabinet on July 24, 2024, but it has yet to be approved by the German Bundestag. Therefore, the Federal Office for Information Security (BSI) cannot currently provide detailed statements on the implementation of the law in Germany. The following information is therefore initially based on EU legislation. Once the law is finally adopted in Germany, appropriate adjustments and specific instructions will be published.
+In Germany, the law implementing the NIS2 Directive has been in force since December 6, 2025. The Federal Office for Information Security (BSI) publishes information for affected companies. The following steps offer general orientation and do not replace legal advice on whether and how the rules apply to your company.
 
-### Guide to Preparing for the NIS2 Law
+### Guide to Implementing the NIS2 Law
 
 1. **Conduct Impact Assessment:** Use the NIS2 impact assessment tool to determine if your company is affected by the NIS2 Directive. The information provided is for guidance only and does not replace the comprehensive self-identification assessment.
 2. **Registration and Proof Obligations:** Companies subject to the NIS2 Directive must register. Additionally, they must prepare evidence of their security measures.
@@ -76,10 +76,8 @@ The NIS2 law passed the cabinet on July 24, 2024, but it has yet to be approved 
 5. **Training and Awareness:** Develop comprehensive training programs for your employees to ensure that everyone understands the new legal requirements and the importance of IT security. Conduct regular awareness campaigns to increase awareness of IT security risks and measures.
 6. **Monitor Legal Developments:** Stay informed about changes and new requirements of the NIS2 Directive by regularly reviewing BSI publications and other relevant sources.
 
-By taking these steps, you can prepare early for the new requirements of the NIS2 Directive and ensure that your company complies with the upcoming legal requirements.
-
 For a practical plan covering employee training, client-side encryption, access rights, and regular audits, read our free white paper [5 Steps to Enhanced IT Security in Your Company](/white-papers/five-steps-to-it-security/).
 
 ## Conclusion
 
-The NIS2 directive presents companies with new cybersecurity challenges, but with the right tools you can successfully meet these requirements. Cryptomator, with its end-to-end encryption and user-friendly, cross-platform application, offers an effective solution to protect your sensitive data and meet the new security standards. Especially for companies that operate as providers of essential services and operators of critical infrastructure, Cryptomator is an indispensable tool to ensure compliance and ward off cyber threats. Cryptomator Hub also enables teams to collaborate securely and efficiently without compromising on security.
+The NIS2 Directive presents companies with new cybersecurity challenges, and the right tools can help with some of them. Cryptomator, with its end-to-end encryption and user-friendly, cross-platform application, offers an effective solution to protect your sensitive data. Especially for companies that operate as providers of essential services and operators of critical infrastructure, Cryptomator is a valuable building block of their NIS2 measures and helps ward off cyber threats. Cryptomator Hub also enables teams to collaborate securely and efficiently without compromising on security.

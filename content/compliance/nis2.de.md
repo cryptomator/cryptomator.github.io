@@ -1,8 +1,8 @@
 ---
 weight: 2
 
-title: "NIS2-Richtlinie: Höhere Standards für Cyber-Sicherheit ab Oktober 2024"
-description: "Die NIS2-Richtlinie erhöht die Standards der Cyber-Sicherheit innerhalb der EU. Cryptomator hilft Unternehmen, die neuen Anforderungen mit Ende-zu-Ende-Verschlüsselung zu erfüllen."
+title: "NIS2-Richtlinie: Höhere Standards für Cyber-Sicherheit in der EU"
+description: "Cryptomator hilft Unternehmen, Verschlüsselung und Zugriffskontrolle umzusetzen, zwei der Sicherheitsmaßnahmen aus der NIS2-Richtlinie."
 aliases: ["/nis-2-guideline"]
 
 ctatitle: "Du willst deinen Cloud-Speicher mit Cryptomator verschlüsseln?"
@@ -11,16 +11,16 @@ ctalink: /de/#get-started
 ctabutton: "Jetzt deinen Cloud-Speicher verschlüsseln"
 
 cardtitle: "NIS2-Richtlinie"
-cardtext: "Erfülle die strengen Vorgaben der NIS2-Richtlinie für Cyber-Sicherheit mit der Ende-zu-Ende-Verschlüsselung von Cryptomator."
+cardtext: "Mit Cryptomator setzt du Verschlüsselung und Zugriffskontrolle um, zwei Sicherheitsmaßnahmen aus der NIS2-Richtlinie."
 ---
 
-# NIS2-Richtlinie: Höhere Standards für Cyber-Sicherheit ab Oktober 2024
+# NIS2-Richtlinie: Höhere Standards für Cyber-Sicherheit in der EU
 
-<p class="lead">Im Zuge der neuen <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=de">NIS2-Richtlinie</a>, die im Oktober 2024 in Kraft tritt, müssen Unternehmen verstärkt auf Cyber-Sicherheit achten. Tools wie Cryptomator, das durch Ende-zu-Ende-Verschlüsselung und als <a href="/de/open-source/">Open-Source-Software</a> höchste Sicherheitsstandards bietet, können dabei helfen, den neuen Anforderungen gerecht zu werden.</p>
+<p class="lead">Die <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=de">NIS2-Richtlinie</a> ist am 16. Januar 2023 in Kraft getreten, und die EU-Mitgliedstaaten mussten sie bis zum 17. Oktober 2024 in nationales Recht umsetzen. Unternehmen in den betroffenen Sektoren müssen deshalb verstärkt auf Cyber-Sicherheit achten. Tools wie Cryptomator, das durch Ende-zu-Ende-Verschlüsselung und als <a href="/de/open-source/">Open-Source-Software</a> höchste Sicherheitsstandards bietet, können dabei helfen, Sicherheitsmaßnahmen wie Verschlüsselung umzusetzen. Kein einzelnes Tool stellt allerdings allein NIS2-Konformität her.</p>
 
 ## Was ist die NIS2-Richtlinie?
 
-Im Oktober 2024 tritt die NIS2-Richtlinie (Network and Information Systems Directive) in Kraft. Dabei handelt es sich um eine neue EU-Verordnung, die darauf abzielt, die Standards der Cyber-Sicherheit innerhalb der Europäischen Union zu erhöhen. Diese Richtlinie erweitert den Geltungsbereich und die Anforderungen der ursprünglichen NIS-Richtlinie, um die Widerstandsfähigkeit und Sicherheit kritischer Infrastrukturen gegen Cyberangriffe zu verbessern. Sie richtet sich an eine breite Palette von Unternehmen, einschließlich solcher aus den Sektoren Energie, Transport, Bankwesen, Gesundheitswesen und digitale Infrastruktur.
+Die NIS2-Richtlinie (Network and Information Systems Directive) zielt darauf ab, die Standards der Cyber-Sicherheit innerhalb der Europäischen Union zu erhöhen. Sie erweitert den Geltungsbereich und die Anforderungen der ursprünglichen NIS-Richtlinie, um die Widerstandsfähigkeit und Sicherheit kritischer Infrastrukturen gegen Cyberangriffe zu verbessern. Sie richtet sich an eine breite Palette von Unternehmen, einschließlich solcher aus den Sektoren Energie, Transport, Bankwesen, Gesundheitswesen und digitale Infrastruktur.
 
 ### Wer ist von der NIS2-Richtlinie betroffen?
 
@@ -40,11 +40,11 @@ Die Nicht-Einhaltung der NIS2-Richtlinie kann schwerwiegende Folgen haben. Unter
 
 ## Wie Cryptomator helfen kann
 
-Cryptomator ist eine innovative Lösung, die Unternehmen dabei unterstützt, den Anforderungen der NIS2-Richtlinie gerecht zu werden und ihre Standards in der Cyber-Sicherheit zu verbessern. Cryptomator schützt Daten vor unbefugtem Zugriff durch die Verschlüsselung auf einfache und effektive Weise.
+Cryptomator ist eine innovative Lösung, die Unternehmen dabei unterstützt, Sicherheitsmaßnahmen aus der NIS2-Richtlinie umzusetzen und ihre Standards in der Cyber-Sicherheit zu verbessern. Cryptomator schützt Daten vor unbefugtem Zugriff durch die Verschlüsselung auf einfache und effektive Weise.
 
-### Funktionen von Cryptomator zur Erfüllung der NIS2-Richtlinie
+### Funktionen von Cryptomator für NIS2-Sicherheitsmaßnahmen
 
-Cryptomator bietet eine Reihe von Funktionen, die Unternehmen helfen kann, den Anforderungen der NIS2-Richtlinie gerecht zu werden:
+Cryptomator bietet eine Reihe von Funktionen, die diese Maßnahmen unterstützen:
 
 - **Ende-zu-Ende-Verschlüsselung:** Schützt Daten zuverlässig vor unbefugtem Zugriff, sowohl während der Übertragung als auch bei der Speicherung. Diese Verschlüsselungstechnologie stellt sicher, dass nur autorisierte Benutzer:innen auf die Daten zugreifen können.
 - **Zero-Knowledge-Prinzip:** Nur die Benutzenden haben Zugriff auf ihre verschlüsselten Daten; selbst die Entwickler von Cryptomator haben keinen Zugriff. Dies garantiert maximale Sicherheit und Vertraulichkeit.
@@ -61,13 +61,13 @@ Hier sind einige Vorteile von Cryptomator Hub:
 
 - **Zentrale Verwaltung:** Verwalte die Zugriffsrechte und Verschlüsselungseinstellungen zentral für alle Teammitglieder. Dies erleichtert die Administration und erhöht die Kontrolle über die Datensicherheit.
 - **Sichere Zusammenarbeit:** Teile Dateien sicher innerhalb des Teams, ohne dass die Verschlüsselung gefährdet wird. Dies ermöglicht eine effiziente und sichere Zusammenarbeit, auch in verteilten Teams.
-- **Compliance:** Stelle sicher, dass dein Unternehmen die Anforderungen der NIS2-Richtlinie erfüllt und deine Daten jederzeit geschützt sind. Cryptomator Hub hilft dir, die notwendigen Sicherheitsmaßnahmen zu implementieren und aufrechtzuerhalten.
+- **Unterstützung bei NIS2-Maßnahmen:** Cryptomator Hub hilft dir, Verschlüsselung und Zugriffskontrolle für deine Daten in der Cloud umzusetzen und aufrechtzuerhalten, zwei Sicherheitsmaßnahmen aus der NIS2-Richtlinie.
 
-## Was kannst du jetzt schon tun?
+## Was kannst du jetzt tun?
 
-Das NIS2-Gesetz hat am 24. Juli 2024 das Kabinett passiert, jedoch steht der Beschluss des Deutschen Bundestages noch aus. Daher kann das Bundesamt für Sicherheit in der Informationstechnik (BSI) derzeit keine detaillierten Aussagen zur Umsetzung des Gesetzes in Deutschland machen. Die folgenden Informationen beziehen sich deshalb zunächst auf die EU-Gesetzgebung. Sobald das Gesetz auch in Deutschland endgültig verabschiedet ist, werden entsprechende Anpassungen und spezifische Anweisungen veröffentlicht.
+In Deutschland gilt das Gesetz zur Umsetzung der NIS2-Richtlinie seit dem 6. Dezember 2025. Das Bundesamt für Sicherheit in der Informationstechnik (BSI) veröffentlicht Informationen für betroffene Unternehmen. Die folgenden Schritte dienen der allgemeinen Orientierung und ersetzen keine Rechtsberatung dazu, ob und wie die Vorgaben für dein Unternehmen gelten.
 
-### Leitfaden zur Vorbereitung auf das NIS2-Gesetz
+### Leitfaden zur Umsetzung des NIS2-Gesetzes
 
 1. **Betroffenheitsprüfung durchführen:** Nutze das NIS2-Tool zur Betroffenheitsprüfung, um festzustellen, ob dein Unternehmen von der NIS2-Richtlinie betroffen ist. Die Angaben dienen nur zur Orientierung und ersetzt nicht die umfangreiche Prüfung zur Selbst-Identifizierung. 
 2. Registrierungs- und Nachweispflichten: Unternehmen, die unter die NIS2-Richtlinie fallen, müssen sich registrieren. Außerdem müssen Nachweise über die Sicherheitsmaßnahmen des Unternehmens vorbereitet werden.
@@ -76,10 +76,8 @@ Das NIS2-Gesetz hat am 24. Juli 2024 das Kabinett passiert, jedoch steht der Bes
 5. **Schulungen und Sensibilisierung:** Entwickele umfassende Schulungsprogramme für deine Mitarbeitenden, um sicherzustellen, dass alle die neuen gesetzlichen Anforderungen und die Bedeutung von IT-Sicherheit verstehen. Führe regelmäßige Kampagnen zur Sensibilisierung durch, um das Bewusstsein für IT-Sicherheitsrisiken und -maßnahmen zu erhöhen.
 6. **Rechtliche Entwicklungen verfolgen:** Bleibe stets informiert über Änderungen und neue Anforderungen der NIS2-Richtlinie durch regelmäßige Überprüfung von BSI-Veröffentlichungen und anderen relevanten Quellen.
 
-Indem du diese Maßnahmen ergreifst, kannst du dich frühzeitig auf die neuen Anforderungen der NIS2-Richtlinie vorbereiten und sicherstellen, dass dein Unternehmen den kommenden gesetzlichen Vorgaben entspricht.
-
 Einen praktischen Plan mit Schulung der Mitarbeitenden, clientseitiger Verschlüsselung, Zugriffsrechten und regelmäßigen Prüfungen findest du in unserem kostenlosen Whitepaper [5 Schritte zu mehr IT-Sicherheit in deinem Unternehmen](/de/white-papers/five-steps-to-it-security/).
 
 ## Fazit
 
-Die NIS2-Richtlinie stellt Unternehmen vor neue Herausforderungen in der Cyber-Sicherheit, doch mit den richtigen Tools kannst du diese Anforderungen erfolgreich bewältigen. Cryptomator bietet mit seiner Ende-zu-Ende-Verschlüsselung und der benutzerfreundlichen, plattformübergreifenden Anwendung eine effektive Lösung, um deine sensiblen Daten zu schützen und den neuen Sicherheitsstandards gerecht zu werden. Besonders für Unternehmen, die als Anbieter wesentlicher Dienste und Betreiber kritischer Infrastrukturen tätig sind, ist Cryptomator ein unverzichtbares Tool, um Compliance zu gewährleisten und Cyberbedrohungen abzuwehren. Mit Cryptomator Hub können auch Teams sicher und effizient zusammenarbeiten, ohne Kompromisse bei der Sicherheit einzugehen.
+Die NIS2-Richtlinie stellt Unternehmen vor neue Herausforderungen in der Cyber-Sicherheit, und die richtigen Tools können bei einigen davon helfen. Cryptomator bietet mit seiner Ende-zu-Ende-Verschlüsselung und der benutzerfreundlichen, plattformübergreifenden Anwendung eine effektive Lösung, um deine sensiblen Daten zu schützen. Besonders für Unternehmen, die als Anbieter wesentlicher Dienste und Betreiber kritischer Infrastrukturen tätig sind, ist Cryptomator ein wertvoller Baustein ihrer NIS2-Maßnahmen und hilft, Cyberbedrohungen abzuwehren. Mit Cryptomator Hub können auch Teams sicher und effizient zusammenarbeiten, ohne Kompromisse bei der Sicherheit einzugehen.
