@@ -83,11 +83,6 @@ function toggleBillingInterval() {
   }
 }
 
-function retryLicense() {
-  data.errorMessage = '';
-  hub.refreshToken();
-}
-
 /** Shows a dialog modally while its flag is set; the flag may flip before the dialog renders. */
 function syncDialog(dialog: Readonly<Ref<HTMLDialogElement | null>>, isOpen: () => boolean) {
   watch(
@@ -357,9 +352,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         :needs-token-refresh="data.needsTokenRefresh"
         :in-progress="data.inProgress"
         :m="m"
-        @retry="retryLicense"
+        @retry="hub.retryLicense()"
         @transfer="hub.transferTokenToHub()"
       />
+      <p v-if="data.billingLinkMissing" class="font-p mt-4 mb-4">
+        <i class="fa-solid fa-info-circle"></i>
+        {{ m.hub_billing_manage_license_key_seats_delayed_description }}
+      </p>
 
       <dialog
         ref="restartDialog"
@@ -1025,7 +1024,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
         :needs-token-refresh="data.needsTokenRefresh"
         :in-progress="data.inProgress"
         :m="m"
-        @retry="retryLicense"
+        @retry="hub.retryLicense()"
         @transfer="hub.transferTokenToHub()"
       />
       <p v-if="data.paymentMethod === 'card' && !data.token && !data.needsTokenRefresh" class="font-p mt-4 mb-4">

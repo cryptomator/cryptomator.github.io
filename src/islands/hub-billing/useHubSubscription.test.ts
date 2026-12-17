@@ -10,7 +10,7 @@ vi.mock('@/client/paddle', async (importOriginal) => ({
 }));
 
 const { loadPaddleBilling } = await import('@/client/paddle');
-const { useHubSubscription, INVOICE_PRICE_DEBOUNCE_MS, LICENSE_POLL_DELAY_MS } = await import('./useHubSubscription');
+const { useHubSubscription, BILLING_LINK_POLL_ATTEMPTS, BILLING_LINK_POLL_DELAY_MS, INVOICE_PRICE_DEBOUNCE_MS } = await import('./useHubSubscription');
 
 const TERMS = 'GET /billing/hub-terms';
 const CONTEXT = 'GET /billing/espocrm/checkout/context';
@@ -21,6 +21,11 @@ const PRICE = 'GET /billing/espocrm/checkout/price';
 
 const context = { quantity_min: 3, quantity_max: 100, billing_details: null };
 const subscription = { processor: 'PADDLE', status: 'ACTIVE', seats: 7, current_period_end: '2030-01-01T00:00:00Z' };
+
+/** The verified session s1, linked to the given billing (null: unlinked). */
+const session = (billingId: string | null) => ({
+  body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId },
+});
 
 function setup() {
   const form = document.createElement('form');
@@ -38,7 +43,7 @@ async function start(query: string) {
 
 /** A customer on the invoice dialog with a quote for the clamped quantity. */
 async function onInvoiceDialog(api: ReturnType<typeof fakeApi>) {
-  api.routes[SESSION] = { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } };
+  api.routes[SESSION] = session(null);
   api.routes[TERMS] = { body: { self_service: true, managed: false, seats: null } };
   api.routes[CONTEXT] = { body: context };
   api.routes[PRICE] = ({ url }) => ({
@@ -49,6 +54,23 @@ async function onInvoiceDialog(api: ReturnType<typeof fakeApi>) {
   subject.hub.openInvoiceCheckoutModal();
   await settle();
   return subject;
+}
+
+/** Pays a card checkout through to Paddle's checkout.completed event. */
+async function payByCard(api: ReturnType<typeof fakeApi>) {
+  api.routes[TERMS] = { body: { self_service: true, managed: false } };
+  api.routes[CONTEXT] = { body: context };
+  api.routes['POST /billing/paddle/checkout'] = { body: { transaction_id: 'txn_1' } };
+  const subject = await start('session=s1');
+  expect(subject.data.state).toBe('NEW_CUSTOMER');
+  subject.data.cardCaptcha = 'card-solution';
+  subject.hub.checkout('en');
+  await settle();
+  const { eventCallback } = vi.mocked(loadPaddleBilling).mock.calls.at(-1)![0];
+  const emit = (name: string) => eventCallback!({ name } as Parameters<NonNullable<typeof eventCallback>>[0]);
+  emit('checkout.completed');
+  await settle();
+  return { ...subject, emit };
 }
 
 describe('useHubSubscription', () => {
@@ -93,7 +115,7 @@ describe('useHubSubscription', () => {
 
     it('manages a session linked to a billing', async () => {
       const api = fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        [SESSION]: session('b1'),
         [TERMS]: { body: { self_service: true, managed: true } },
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { body: subscription },
@@ -108,7 +130,7 @@ describe('useHubSubscription', () => {
 
     it('sends an unlinked session to checkout', async () => {
       fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } },
+        [SESSION]: session(null),
         [TERMS]: { body: { self_service: true, managed: false } },
         [CONTEXT]: { body: context },
       });
@@ -168,7 +190,7 @@ describe('useHubSubscription', () => {
       [500, 'LOAD_FAILED', 'Loading subscription failed.'],
     ])('answers a subscription %i with %s', async (status, state, errorMessage) => {
       fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        [SESSION]: session('b1'),
         [TERMS]: { body: { self_service: true } },
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { status },
@@ -179,7 +201,7 @@ describe('useHubSubscription', () => {
 
     it('falls back to checkout when the subscription is gone and the Hub can take a license', async () => {
       const api = fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        [SESSION]: session('b1'),
         [TERMS]: { body: { self_service: true } },
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { status: 404 },
@@ -201,7 +223,7 @@ describe('useHubSubscription', () => {
 
     it('sends a manage request answered 401 to request a new link', async () => {
       const api = fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        [SESSION]: session('b1'),
         [TERMS]: { body: { self_service: true } },
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { body: subscription },
@@ -215,18 +237,46 @@ describe('useHubSubscription', () => {
       expect(api.callsTo('POST', '/billing/manage/subscription/hub1/pause')[0]).toBeDefined();
     });
 
-    it('polls the license again while it is not issued yet', async () => {
+    it('stays on the page when a paid checkout is not linked to a new billing in time, and checks the link again on retry', async () => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-      let licenseAnswers = 0;
-      fakeApi({ [LICENSE]: () => (++licenseAnswers < 3 ? { status: 404 } : { body: 'eyJ.license' }) });
-      const { hub, data } = setup();
-      data.session = 's1';
-      hub.refreshToken(20);
+      const api = fakeApi({ [SESSION]: session(null), [LICENSE]: { body: 'eyJ.license' } });
+      const sessionReads = () => api.callsTo('GET', '/billing/session/s1').length;
+      const { hub, data } = await payByCard(api);
+      const readsBeforePayment = sessionReads() - 1;
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS * BILLING_LINK_POLL_ATTEMPTS);
       await settle();
-      expect(data).toMatchObject({ inProgress: true, needsTokenRefresh: true, errorMessage: '' });
-      await vi.advanceTimersByTimeAsync(LICENSE_POLL_DELAY_MS * 2);
+      expect(sessionReads()).toBe(readsBeforePayment + BILLING_LINK_POLL_ATTEMPTS);
+      expect(data).toMatchObject({
+        state: 'CHECKOUT_SUCCESS',
+        token: null,
+        needsTokenRefresh: false,
+        inProgress: false,
+        errorMessage: 'Refreshing license failed.',
+      });
+      expect(api.callsTo('GET', '/licenses/hub')).toHaveLength(0);
+      expect(href).toBe('');
+      hub.retryLicense();
       await settle();
-      expect(data).toMatchObject({ token: 'eyJ.license', inProgress: false, needsTokenRefresh: false });
+      expect(sessionReads()).toBe(readsBeforePayment + BILLING_LINK_POLL_ATTEMPTS + 1);
+      expect(api.callsTo('GET', '/licenses/hub')).toHaveLength(0);
+      expect(href).toBe('');
+      api.routes[SESSION] = session('b1');
+      hub.retryLicense();
+      await settle();
+      expect(data).toMatchObject({ token: 'eyJ.license', errorMessage: '', billingLinkMissing: false });
+      expect(href).toBe('https://hub.test/app?session=s1');
+    });
+
+    it('keeps waiting for the new billing through a failed session read', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const api = fakeApi({ [SESSION]: session(null), [LICENSE]: { body: 'eyJ.license' } });
+      await payByCard(api);
+      api.routes[SESSION] = { status: 503 };
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS);
+      api.routes[SESSION] = session('b1');
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS);
+      await settle();
+      expect(href).toBe('https://hub.test/app?session=s1');
     });
 
     it('clears the invoice quote when the price fails', async () => {
@@ -259,7 +309,7 @@ describe('useHubSubscription', () => {
 
     it('links the card checkout and opens Paddle with its transaction', async () => {
       const api = fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } },
+        [SESSION]: session(null),
         [TERMS]: { body: { self_service: true, managed: true } },
         [CONTEXT]: { body: context },
         'POST /billing/paddle/checkout': { body: { transaction_id: 'txn_1' } },
@@ -279,29 +329,34 @@ describe('useHubSubscription', () => {
       });
     });
 
-    it("returns a paid card checkout's license to the Hub once it is issued", async () => {
+    it("returns a paid card checkout's license to the Hub once the session is linked to its billing", async () => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-      let licenseAnswers = 0;
-      fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: null } },
-        [TERMS]: { body: { self_service: true, managed: false } },
-        [CONTEXT]: { body: context },
-        'POST /billing/paddle/checkout': { body: { transaction_id: 'txn_1' } },
-        [LICENSE]: () => (++licenseAnswers < 3 ? { status: 404 } : { body: 'eyJ.license' }),
-      });
-      const { hub, data } = await start('session=s1');
-      data.cardCaptcha = 'card-solution';
-      hub.checkout('en');
-      await settle();
-      const { eventCallback } = vi.mocked(loadPaddleBilling).mock.calls.at(-1)![0];
-      eventCallback!({ name: 'checkout.completed' } as Parameters<NonNullable<typeof eventCallback>>[0]);
-      await settle();
+      let sessionReads = 0;
+      const api = fakeApi({ [SESSION]: () => session(++sessionReads < 4 ? null : 'b1'), [LICENSE]: { body: 'eyJ.license' } });
+      const { data, emit } = await payByCard(api);
       expect(data).toMatchObject({ state: 'CHECKOUT_SUCCESS', needsTokenRefresh: true });
-      eventCallback!({ name: 'checkout.closed' } as Parameters<NonNullable<typeof eventCallback>>[0]);
+      emit('checkout.closed');
       expect(data.inProgress).toBe(true);
-      await vi.advanceTimersByTimeAsync(LICENSE_POLL_DELAY_MS * 2);
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS * 2);
       await settle();
-      expect(licenseAnswers).toBe(3);
+      expect(sessionReads).toBe(4);
+      expect(api.callsTo('GET', '/licenses/hub')).toHaveLength(1);
+      expect(href).toBe('https://hub.test/app?session=s1');
+    });
+
+    it("waits for a returning customer's new license while the earlier billing still answers, as in its grace period or on Community Edition", async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      let linked = false;
+      const api = fakeApi({
+        [SESSION]: () => session(linked ? 'b-new' : 'b-old'),
+        [LICENSE]: () => ({ body: linked ? 'eyJ.new' : 'eyJ.old' }),
+      });
+      await payByCard(api);
+      expect(href).toBe('');
+      linked = true;
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS);
+      await settle();
+      expect(api.callsTo('GET', '/licenses/hub')).toHaveLength(1);
       expect(href).toBe('https://hub.test/app?session=s1');
     });
   });
@@ -488,7 +543,7 @@ describe('useHubSubscription', () => {
   describe('seats', () => {
     async function manage(terms: object, processor = 'PADDLE', status = 'ACTIVE') {
       const api = fakeApi({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+        [SESSION]: session('b1'),
         [TERMS]: { body: { self_service: true, ...terms } },
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { body: { ...subscription, processor, status } },
@@ -509,12 +564,68 @@ describe('useHubSubscription', () => {
       expect(new URLSearchParams(api.callsTo('POST', '/billing/manage/subscription/hub1/seats/preview')[0].body).get('quantity')).toBe('9');
       expect(data.changeSeatsModal).toMatchObject({ quoted: true, nextPayment: { date: '2030-01-01' }, invoicePreview: null });
       api.routes[SUBSCRIPTION] = { body: { ...subscription, seats: 9 } };
+      api.routes[SESSION] = session('b2');
       hub.changeQuantity();
       // closing the dialog resets the edit, as the component's close handler does
       hub.cancelChangeSeats();
       await settle();
       expect(new URLSearchParams(api.callsTo('POST', '/billing/manage/subscription/hub1/seats')[0].body).get('quantity')).toBe('9');
       expect(data.details!.seats).toBe(9);
+      expect(href).toBe('https://hub.test/app?session=s1');
+    });
+
+    it('waits for the payment webhook to record a card seat change before it returns to the Hub', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const { api, hub, data } = await manage({});
+      let recorded = false;
+      api.routes[SESSION] = () => session(recorded ? 'b2' : 'b1');
+      api.routes[SUBSCRIPTION] = () => ({ body: { ...subscription, seats: recorded ? 9 : 7 } });
+      api.routes[LICENSE] = () => ({ body: recorded ? 'eyJ.9seats' : 'eyJ.7seats' });
+      api.routes['POST /billing/manage/subscription/hub1/seats'] = { status: 204 };
+      const licenseCalls = api.callsTo('GET', '/licenses/hub').length;
+      data.quantity = 9;
+      hub.changeQuantity();
+      await settle();
+      expect(data).toMatchObject({ token: null, needsTokenRefresh: true, inProgress: true });
+      expect(href).toBe('');
+      recorded = true;
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS);
+      await settle();
+      expect(api.callsTo('GET', '/licenses/hub')).toHaveLength(licenseCalls + 1);
+      expect(data).toMatchObject({ token: 'eyJ.9seats', details: { seats: 9 } });
+      expect(href).toBe('https://hub.test/app?session=s1');
+    });
+
+    it('checks an invoice-billed seat change for its new billing once, and stays on the page when it is missing', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const { api, hub, data } = await manage({}, 'ESPOCRM');
+      api.routes['POST /billing/manage/subscription/hub1/seats'] = { status: 204 };
+      const sessionReads = api.callsTo('GET', '/billing/session/s1').length;
+      data.quantity = 9;
+      hub.changeQuantity();
+      await settle();
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS * BILLING_LINK_POLL_ATTEMPTS);
+      expect(api.callsTo('GET', '/billing/session/s1')).toHaveLength(sessionReads + 1);
+      expect(data).toMatchObject({ token: null, errorMessage: 'Refreshing license failed.', inProgress: false, billingLinkMissing: true });
+      expect(href).toBe('');
+    });
+
+    it('compares a seat change with the billing an earlier change was linked to after the page stopped waiting', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      const { api, hub, data } = await manage({});
+      api.routes['POST /billing/manage/subscription/hub1/seats'] = { status: 204 };
+      data.quantity = 9;
+      hub.changeQuantity();
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS * BILLING_LINK_POLL_ATTEMPTS);
+      expect(data.errorMessage).toBe('Refreshing license failed.');
+      api.routes[SESSION] = session('b2');
+      data.quantity = 11;
+      hub.changeQuantity();
+      await settle();
+      expect(data).toMatchObject({ needsTokenRefresh: true, inProgress: true });
+      api.routes[SESSION] = session('b3');
+      await vi.advanceTimersByTimeAsync(BILLING_LINK_POLL_DELAY_MS);
+      await settle();
       expect(href).toBe('https://hub.test/app?session=s1');
     });
 
