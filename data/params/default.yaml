@@ -23,46 +23,46 @@ salePromotion:
       - /hub/billing/
 releases:
   exe:
-    version: 1.19.7
-    filename: Cryptomator-1.19.7-x64.exe
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.exe
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.exe.asc
-    checksum: a36bc15b88429d67f6b9ef8c30101ebd9d01a506d72997d500201aa92e474ca3
+    version: 1.20.0
+    filename: Cryptomator-1.20.0-x64.exe
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.exe
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.exe.asc
+    checksum: d41ef9f4ef2c80c4b8caf99c5661f67cb60d37c5a7f0861e18ec478f817ebfa2
     requiredOS: Windows 10, Version 1803
   msi:
-    version: 1.19.7
-    filename: Cryptomator-1.19.7-x64.msi
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.msi
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.msi.asc
-    checksum: e8079987c521549ed32ca37db2480417f31824ef847771428590f01c9e2442f5
+    version: 1.20.0
+    filename: Cryptomator-1.20.0-x64.msi
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.msi
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.msi.asc
+    checksum: ba16356a130b16308febcb1cc359a9715bd75259dd9d6d1555f30ab1b0c6686b
     requiredOS: Windows 10, Version 1803
   dmg:
-    version: 1.19.7
-    filename: Cryptomator-1.19.7.dmg
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.dmg
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.dmg.asc
-    checksum: 5c575fcebf7e092e4bd7b9bdda99d4d9721128db8ab9bdbeeb21c89db1faa91b
+    version: 1.20.0
+    filename: Cryptomator-1.20.0.dmg
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.dmg
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.dmg.asc
+    checksum: 917267e011e951cb3d546e14aa2aa605ec5150fde4f77c4fbc4a2dd5cbb29e5c
     requiredOS: macOS 11
   dmg-arm64:
-    version: 1.19.7
-    filename: Cryptomator-1.19.7-arm64.dmg
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-arm64.dmg.asc
-    checksum: c4818d38cb3f9919bfe276c812714596cc50da4d01a82ac2f22bf2e64b441677
+    version: 1.20.0
+    filename: Cryptomator-1.20.0-arm64.dmg
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-arm64.dmg.asc
+    checksum: 64a264f4b3f313f793170e655bcc28309664eff1005ba81f6baeac1fb113ed4b
     requiredOS: macOS 11
   appimage:
-    version: 1.19.7
-    filename: cryptomator-1.19.7-x86_64.AppImage
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7-x86_64.AppImage
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7-x86_64.AppImage.asc
-    checksum: 7f0367d8b83fcda665016e1a907683a9037e61589f2493c4206ea850d55fef4e
+    version: 1.20.0
+    filename: cryptomator-1.20.0-x86_64.AppImage
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0-x86_64.AppImage
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0-x86_64.AppImage.asc
+    checksum: a36995f81234a2748b0636285cf726ae0fa2d8c07f34fe06ad4fb89d0b25db86
     requiredOS: ""
   appimage-aarch64:
-    version: 1.19.7
-    filename: cryptomator-1.19.7-aarch64.AppImage
-    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7-aarch64.AppImage
-    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7-aarch64.AppImage.asc
-    checksum: 92a9a2d461b227e7a9e09a155630fb36776ab9da9e780b0ec3c061b5a57a5139
+    version: 1.20.0
+    filename: cryptomator-1.20.0-aarch64.AppImage
+    downloadUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0-aarch64.AppImage
+    signatureUrl: https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0-aarch64.AppImage.asc
+    checksum: ba1292f18711774f9c64541707448146272e05b8e3a6316f7a6d1672bf220fbf
     requiredOS: ""
   android:
     version: 3.1.0
