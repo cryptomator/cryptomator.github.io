@@ -90,7 +90,7 @@ describe('license checkouts', () => {
     expect(android.data).toMatchObject({ errorMessage: 'Email addresses do not match.', inProgress: false });
   });
 
-  it('shows the purchase as complete once Paddle reports it', () => {
+  it('shows the purchase as complete once Paddle reports it, with umami blocked', () => {
     vi.stubGlobal('location', { search: '' });
     const android = useAndroidLicense({ ...paddleConfig, priceId: 'pri_android' }, validForm());
     android.start();
@@ -99,8 +99,24 @@ describe('license checkouts', () => {
     eventCallback({ name: 'checkout.closed' });
     expect(android.data).toMatchObject({ inProgress: false, success: false });
     android.data.inProgress = true;
-    eventCallback({ name: 'checkout.completed' });
+    eventCallback({ name: 'checkout.completed', data: { currency_code: 'EUR', totals: { tax: 3.99, total: 24.99 } } });
     expect(android.data).toMatchObject({ inProgress: false, success: true });
+  });
+
+  it.each([
+    ['android-getkey-checkout-success', () => useAndroidLicense({ ...paddleConfig, priceId: 'pri_android' }, validForm())],
+    ['supporter-cert-funder-checkout-success', () => useDesktopLicense({ ...paddleConfig, priceIds: ['pri_a', 'pri_b', 'pri_c'] }, validForm())],
+  ])('reports a completed purchase to umami as %s, net of tax', (umamiEvent, useLicense) => {
+    const track = vi.fn();
+    vi.stubGlobal('umami', { track });
+    vi.stubGlobal('location', { search: '' });
+    useLicense().start();
+    const eventCallback = vi.mocked(loadPaddleBilling).mock.calls.at(-1)![0].eventCallback!;
+    const data = { currency_code: 'USD', totals: { tax: 3.19, total: 19.99 } };
+    eventCallback({ name: 'checkout.closed', data });
+    expect(track).not.toHaveBeenCalled();
+    eventCallback({ name: 'checkout.completed', data });
+    expect(track.mock.calls).toEqual([[umamiEvent, { revenue: 16.8, currency: 'USD' }]]);
   });
 
   it('reports a Paddle that fails to load instead of spinning, and loads it again on the next attempt', async () => {
