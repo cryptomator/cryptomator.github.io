@@ -1,7 +1,13 @@
 import { reactive, ref, type Ref } from 'vue';
-import { loadPaddleBilling, type PaddleBilling, type PricePreviewLineItem } from '@/client/paddle';
+import { loadPaddleBilling, type PaddleBilling, type PaddleEvent, type PricePreviewLineItem } from '@/client/paddle';
 import { subscribeToNewsletter } from '@/client/newsletter';
 import { formValid } from '@/islands/shared/form-validity';
+
+declare global {
+  interface Window {
+    umami?: { track(event: string, data: Record<string, unknown>): void };
+  }
+}
 
 export interface PaddleConfig {
   paddleToken: string;
@@ -34,15 +40,24 @@ const priceOf = (item: PricePreviewLineItem, currencyCode?: string): Price => ({
   formattedAmount: item.formattedTotals.total,
 });
 
+/** An ad blocker may keep umami from loading, so a completed checkout can go unreported. */
+function trackRevenue(umamiEvent: string, data: PaddleEvent['data']) {
+  if (data) {
+    window.umami?.track(umamiEvent, { revenue: Number((data.totals.total - data.totals.tax).toFixed(2)), currency: data.currency_code });
+  }
+}
+
 /**
  * The state and Paddle wiring both license checkouts share: Paddle owned by the page's checkout, validation, a coupon
- * from the URL, and one quote of the regular prices (`quoteRegular`) and the sale price.
+ * from the URL, one quote of the regular prices (`quoteRegular`) and the sale price, and the revenue of a completed
+ * checkout reported to umami as `umamiEvent`.
  */
 function useLicenseCheckout(
   config: LicenseConfig,
   form: Readonly<Ref<HTMLFormElement | null>>,
   quoteRegular: (paddle: PaddleBilling) => Promise<void>,
   quoteFailedMessage: string,
+  umamiEvent: string,
 ) {
   const data = reactive({
     email: '',
@@ -68,6 +83,7 @@ function useLicenseCheckout(
           data.success = true;
           data.errorMessage = '';
           data.inProgress = false;
+          trackRevenue(umamiEvent, event.data);
         } else if (event.name === 'checkout.closed') {
           data.inProgress = false;
         }
@@ -171,6 +187,7 @@ export function useAndroidLicense(config: LicenseConfig & { priceId: string }, f
         price.value = priceOf(result.data.details.lineItems[0], result.data.currencyCode);
       }),
     'Retrieving price failed. Please try again later.',
+    'android-getkey-checkout-success',
   );
 
   function buy(locale: string) {
@@ -192,6 +209,7 @@ export function useDesktopLicense(config: LicenseConfig & { priceIds: string[] }
         order.prices = result.data.details.lineItems.map((item) => priceOf(item, result.data.currencyCode));
       }),
     'Retrieving prices failed. Please try again later.',
+    'supporter-cert-funder-checkout-success',
   );
 
   function buy(locale: string) {

@@ -5,6 +5,8 @@ const CLASSIC_URL = 'https://cdn.paddle.com/paddle/paddle.js';
 
 export interface PaddleEvent {
   name?: string;
+  /** The checkout's amounts, unlike a price preview's, are numbers in the currency's main unit. */
+  data?: { currency_code: string; totals: { tax: number; total: number } };
 }
 
 interface Money {
@@ -103,7 +105,7 @@ export function loadPaddleClassic({ vendor, sandbox }: { vendor: number; sandbox
   return classic;
 }
 
-/** Paddle Billing answers amounts as strings in the currency's smallest unit, e.g. cents for EUR. */
+/** A Paddle Billing price preview answers amounts as strings in the currency's smallest unit, e.g. cents for EUR. */
 export function parsePaddleAmount(amount: string, currencyCode: string): number {
   const fractionDigits = new Intl.NumberFormat('en', { style: 'currency', currency: currencyCode }).resolvedOptions().maximumFractionDigits ?? 2;
   return Number(amount) / 10 ** fractionDigits;
