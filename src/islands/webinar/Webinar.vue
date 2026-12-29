@@ -39,6 +39,7 @@ const submitData = reactive({
   company: '',
   captcha: null as string | null,
   acceptNewsletter: false,
+  language: props.lang,
 });
 const { feedback, request } = useApiForm(form, `${props.apiBaseUrl}/connect/contact/register-webinar`, submitData);
 const webinar = reactive({

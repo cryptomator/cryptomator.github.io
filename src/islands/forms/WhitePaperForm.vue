@@ -9,6 +9,7 @@ import { markInvalid } from '@/islands/shared/form-validity';
 const props = defineProps<{
   apiBaseUrl: string;
   whitePaperId: string;
+  lang: string;
   m: Record<string, string>;
   altchaStrings: AltchaMessages;
 }>();
@@ -23,6 +24,7 @@ const submitData = reactive({
   company: '',
   captcha: null as string | null,
   acceptNewsletter: false,
+  language: props.lang,
 });
 const { feedback, request } = useApiForm(form, `${props.apiBaseUrl}/connect/contact/request-white-paper`, submitData);
 const acceptTerms = ref(false);
