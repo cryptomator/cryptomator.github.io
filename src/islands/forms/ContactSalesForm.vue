@@ -8,6 +8,7 @@ import { markInvalid } from '@/islands/shared/form-validity';
 
 const props = defineProps<{
   apiBaseUrl: string;
+  lang: string;
   m: Record<string, string>;
   altchaStrings: AltchaMessages;
 }>();
@@ -24,6 +25,7 @@ const submitData = reactive({
   message: '',
   captcha: null as string | null,
   acceptNewsletter: false,
+  language: props.lang,
   formType: 'contact-sales',
 });
 const { feedback, request } = useApiForm(form, `${props.apiBaseUrl}/connect/contact/request-contact`, submitData);

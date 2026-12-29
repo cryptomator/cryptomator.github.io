@@ -50,7 +50,7 @@ const m = messages(lang, [
         </div>
         <h1 class="font-h1 mb-6">{page.title}</h1>
         <p class="lead mb-10">{page.params.hero_description}</p>
-        <WhitePaperForm client:load apiBaseUrl={params.apiBaseUrl} whitePaperId={whitePaperId} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} />
+        <WhitePaperForm client:load apiBaseUrl={params.apiBaseUrl} whitePaperId={whitePaperId} lang={lang} m={m} altchaStrings={messages(lang, ALTCHA_KEYS)} />
       </div>
 
       <WhitePaperCover entry={entry} class="mx-auto w-full max-w-sm drop-shadow-xl" loading="eager" />
