@@ -9,7 +9,7 @@ import { ALTCHA_KEYS } from '@/islands/shared/altcha-strings';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { messages, t } from '@/lib/i18n';
-import { emojify, markdownify } from '@/lib/markdown';
+import { emojify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
 
@@ -42,12 +42,6 @@ const tabs = regularPages('supporter-cert', lang)
     }
     return { tab, form, tabHash };
   });
-const faq = await Promise.all(
-  langData(lang, 'pricing_individuals_faq').map(async (item) => ({
-    question: item.Question,
-    answer: await markdownify(item.Answer, entry),
-  })),
-);
 const altchaStrings = messages(lang, ALTCHA_KEYS);
 const funderConfig = {
   paddleToken: params.paddleToken,
@@ -167,7 +161,7 @@ const formMessages = messages(lang, [
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq} class="mx-auto max-w-3xl" />
+    <Faq faq={langData(lang, 'pricing_individuals_faq')} entry={entry} class="mx-auto max-w-3xl" />
   </section>
   <Fragment slot="script">
     <AltchaScripts />

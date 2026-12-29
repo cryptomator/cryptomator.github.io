@@ -8,7 +8,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Entry } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { languagePrefix, messages } from '@/lib/i18n';
-import { markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
 
@@ -19,12 +18,6 @@ interface Props {
 const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang } = page;
-const faq = await Promise.all(
-  langData(lang, 'pricing_teams_faq').map(async (item) => ({
-    question: item.Question,
-    answer: await markdownify(item.Answer, entry),
-  })),
-);
 const config = {
   apiBaseUrl: params.apiBaseUrl,
   paddleToken: params.paddleToken,
@@ -180,7 +173,7 @@ const m = messages(lang, [
       euCountries={langData(lang, 'eu_countries')}
       contactSalesUrl={`${languagePrefix(lang)}/contact-sales/`}
     >
-      <Faq slot="faq" items={faq} />
+      <Faq slot="faq" faq={langData(lang, 'pricing_teams_faq')} entry={entry} />
     </HubBilling>
   </div>
   <AltchaScripts slot="script" />

@@ -40,10 +40,8 @@ export function detectLinuxArchitecture(): LinuxArchitecture {
   return 'x86_64';
 }
 
-export function guessDownloadTab(locationHash: string): string {
-  if (['#win', '#mac', '#linux', '#android', '#ios'].includes(locationHash)) {
-    return locationHash;
-  } else if (navigator.appVersion.indexOf('iPhone') !== -1 || navigator.appVersion.indexOf('iPad') !== -1 || navigator.appVersion.indexOf('iPod') !== -1) {
+export function guessDownloadTab(): string {
+  if (navigator.appVersion.indexOf('iPhone') !== -1 || navigator.appVersion.indexOf('iPad') !== -1 || navigator.appVersion.indexOf('iPod') !== -1) {
     return '#ios';
   } else if (navigator.appVersion.indexOf('Android') !== -1) {
     return '#android';

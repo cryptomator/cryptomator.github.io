@@ -15,7 +15,7 @@ import { activeBanners, bannerPadding } from '@/lib/banners';
 import { getPage, permalink, type Entry } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { languagePrefix, messages, t } from '@/lib/i18n';
-import { emojify, markdownify } from '@/lib/markdown';
+import { emojify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 import { params } from '@/lib/params';
 
@@ -28,12 +28,6 @@ const page = await pageOf(entry);
 const { lang } = page;
 const prefix = languagePrefix(lang);
 const walbuschPage = getPage('/success-stories/walbusch', lang);
-const faq = await Promise.all(
-  langData(lang, 'pricing_teams_faq').map(async ({ Question, Answer }) => ({
-    question: Question,
-    answer: await markdownify(Answer, entry),
-  })),
-);
 ---
 
 <BaseLayout page={page}>
@@ -503,7 +497,7 @@ const faq = await Promise.all(
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq} class="mx-auto max-w-3xl" />
+    <Faq faq={langData(lang, 'pricing_teams_faq')} entry={entry} class="mx-auto max-w-3xl" />
   </section>
 
   <section class="container py-12 text-center">
