@@ -8,7 +8,6 @@ import PlatformSection from '@/components/downloads/PlatformSection.astro';
 import { byDefaultOrder, isListed, pageEntry, regularPages, type Lang } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { languagePrefix, t } from '@/lib/i18n';
-import { markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 
 interface Props {
@@ -19,8 +18,6 @@ const { lang } = Astro.props;
 const entry = pageEntry(`downloads/_index.${lang}`);
 const page = await pageOf(entry);
 const platforms = regularPages('downloads', lang).filter(isListed).sort(byDefaultOrder);
-const faq = langData(lang, 'pricing_individuals_faq');
-const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, entry)));
 ---
 
 <BaseLayout page={page}>
@@ -91,14 +88,14 @@ const answers = await Promise.all(faq.map((item) => markdownify(item.Answer, ent
       <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
     </header>
 
-    <Faq items={faq.map((item, index) => ({ question: item.Question, answer: answers[index] }))} class="mx-auto max-w-3xl" />
+    <Faq faq={langData(lang, 'pricing_individuals_faq')} entry={entry} class="mx-auto max-w-3xl" />
   </section>
   <Fragment slot="script">
     <script>
       import { guessDownloadTab } from '@/client/download';
       import { initTabs } from '@/client/tabs';
 
-      initTabs(document.querySelector('[data-download-tabs]')!, guessDownloadTab);
+      initTabs(document.querySelector('[data-download-tabs]')!, guessDownloadTab());
     </script>
   </Fragment>
 </BaseLayout>

@@ -47,7 +47,9 @@ const comparisons = z.array(
     Features: z.array(z.strictObject({ Key: z.string(), Content: z.string(), Explanation: z.string().optional() })),
   }),
 );
-const faq = z.array(z.strictObject({ Question: z.string(), Answer: z.string() }));
+const faq = z
+  .array(z.strictObject({ Id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), Question: z.string(), Answer: z.string() }))
+  .refine((entries) => new Set(entries.map(({ Id }) => Id)).size === entries.length, 'Each Id must be unique');
 const euCountries = z.array(z.strictObject({ code: z.string(), name: z.string() }));
 const reception = z.strictObject({ URL: z.string(), LogoURL: z.string(), LogoAlt: z.string(), Quote: z.string() });
 
@@ -86,6 +88,7 @@ const values = new Map(
   }),
 );
 
+export type FaqEntry = z.infer<typeof faq>[number];
 export type ComparisonRow = z.infer<typeof pricingComparison>[number]['Rows'][number];
 
 interface SharedData {

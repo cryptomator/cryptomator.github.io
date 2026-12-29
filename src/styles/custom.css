@@ -338,12 +338,18 @@ textarea:read-only {
 /* Offsets anchor targets for the fixed navbar; the :has() rule below grows the offset
    with the nav banner strip. Tooltips and table rows are left out: their ids serve only
    ARIA references, and a pseudo-element in a row would become a table cell. */
-[id]:not([role='tooltip'], tr)::before {
+[id]:not([role='tooltip'], tr, details)::before {
   content: '';
   display: block;
   height: var(--anchor-offset, 96px);
   margin-top: calc(-1 * var(--anchor-offset, 96px));
   visibility: hidden;
+}
+
+/* FAQ entries are left out above: the pseudo-element's negative margin would collapse
+   through the first entry and stretch the white box up behind the heading. */
+details[id] {
+  scroll-margin-top: var(--anchor-offset, 96px);
 }
 
 /* The webinar strip stays in the DOM when the site script hides it, so the marker

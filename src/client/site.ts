@@ -76,6 +76,16 @@ function keepSearchOnLanguageLinks() {
   }
 }
 
+/** Opens the FAQ entry the hash names; the browser only scrolls to a closed `<details>`. */
+function openLinkedFaq() {
+  const linked = document.getElementById(location.hash.slice(1));
+  if (linked instanceof HTMLDetailsElement) {
+    linked.open = true;
+    // The tab script may have shown or hidden panels above the entry since the browser scrolled.
+    linked.scrollIntoView();
+  }
+}
+
 function fillGlobalData() {
   const fill = (key: string, count: number) => {
     for (const element of document.querySelectorAll(`[data-global="${key}"]`)) {
@@ -141,6 +151,8 @@ removeUtmParams();
 initDropdowns();
 initMobileNav();
 keepSearchOnLanguageLinks();
+openLinkedFaq();
+window.addEventListener('hashchange', openLinkedFaq);
 fillGlobalData();
 if (webinarId) {
   loadWebinarBanner(webinarId);

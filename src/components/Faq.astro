@@ -1,15 +1,28 @@
 ---
+import type { Entry } from '@/lib/content';
+import type { FaqEntry } from '@/lib/data';
+import { markdownify } from '@/lib/markdown';
+
 interface Props {
-  /** The answers as HTML. */
-  items: { question: string; answer: string }[];
+  faq: FaqEntry[];
+  /** The page the FAQ belongs to. */
+  entry: Entry;
   class?: string;
 }
 
-const { items, class: className } = Astro.props;
+const { faq, entry, class: className } = Astro.props;
+// The `faq-` prefix keeps an entry's anchor apart from the page's own ids, such as `how-it-works`.
+const items = await Promise.all(
+  faq.map(async ({ Id, Question, Answer }) => ({
+    id: `faq-${Id}`,
+    question: Question,
+    answer: await markdownify(Answer, entry),
+  })),
+);
 ---
 
 <div class:list={['white-box divide-y divide-gray-200', className]}>
-  {items.map(({ question, answer }) => <details class="group">
+  {items.map(({ id, question, answer }) => <details id={id} class="group">
     <summary class="font-p flex cursor-pointer list-none items-center p-4 [&::-webkit-details-marker]:hidden">
       <i class="fa-solid fa-chevron-circle-right mr-2 shrink-0 text-gray-600 group-open:hidden"></i>
       <i class="fa-solid fa-chevron-circle-down mr-2 hidden shrink-0 text-gray-600 group-open:inline-block"></i>

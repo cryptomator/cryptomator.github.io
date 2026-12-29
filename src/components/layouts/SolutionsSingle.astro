@@ -7,7 +7,6 @@ import WhitePaperCover from '@/components/WhitePaperCover.astro';
 import { pageEntry, permalink, type Entry } from '@/lib/content';
 import { langData } from '@/lib/data';
 import { languagePrefix, t } from '@/lib/i18n';
-import { markdownify } from '@/lib/markdown';
 import { pageOf } from '@/lib/page';
 
 interface Props {
@@ -18,7 +17,6 @@ const { entry } = Astro.props;
 const page = await pageOf(entry);
 const { lang, params } = page;
 const faq = params.faq_key ? langData(lang, params.faq_key) : undefined;
-const answers = faq ? await Promise.all(faq.map((item) => markdownify(item.Answer, entry))) : [];
 const whitePaper = params.white_paper ? pageEntry(`white-papers/${params.white_paper}.${lang}`) : undefined;
 if (whitePaper && whitePaper.data.cardtext === undefined) {
   throw new Error(`Content entry "${whitePaper.id}" has no cardtext for the white paper teaser on "${entry.id}"`);
@@ -177,7 +175,7 @@ if (whitePaper && whitePaper.data.cardtext === undefined) {
         <h2 id="faq" class="font-h2 mb-4">{t(lang, 'faq_title')}</h2>
       </header>
 
-      <Faq items={faq.map((item, index) => ({ question: item.Question, answer: answers[index] }))} class="mx-auto max-w-3xl" />
+      <Faq faq={faq} entry={entry} class="mx-auto max-w-3xl" />
     </section>
     <FaqSchema faq={faq} entry={entry} />
   </Fragment>}
