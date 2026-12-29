@@ -644,8 +644,8 @@
   translation: "Paused"
 - id: hub_billing_manage_status_pause_scheduled
   translation: "Pause Scheduled"
-- id: hub_billing_manage_status_deleted
-  translation: "Deleted"
+- id: hub_billing_manage_status_cancelled
+  translation: "Canceled"
 - id: hub_billing_manage_status_quantity_description
   translation: "Number of Seats"
 - id: hub_billing_manage_status_quantity_action
@@ -657,12 +657,19 @@
   translation: "Due Date"
 - id: hub_billing_manage_next_payment_pause_date_description
   translation: "Pauses On"
-- id: hub_billing_manage_next_payment_pause_action
-  translation: "Pause Subscription"
 - id: hub_billing_manage_next_payment_restart_action
   translation: "Resume Subscription"
+- id: hub_billing_manage_next_payment_cancel_action
+  translation: "Cancel Subscription"
 - id: hub_billing_manage_next_payment_paused_description
   translation: "This subscription is paused. To resume it, please contact us."
+
+- id: hub_billing_manage_access_ends_title
+  translation: "Access Ends"
+- id: hub_billing_manage_access_ends_data_deletion_description
+  translation: "Your Hub's data will be deleted 30 days later."
+- id: hub_billing_manage_access_ends_no_renewal_description
+  translation: "Your subscription won't renew."
 
 - id: hub_billing_manage_payment_info_title
   translation: "Payment Information"
@@ -697,6 +704,19 @@
   translation: "You are about to resume the subscription, which is currently inactive. By confirming, you will be charged within the day."
 - id: hub_billing_manage_restart_subscription_scheduled_pause_description
   translation: "You are about to cancel the scheduled pause. By confirming, your subscription continues as before and nothing is charged now."
+
+- id: hub_billing_manage_cancel_subscription_title
+  translation: "Cancel Subscription"
+- id: hub_billing_manage_cancel_subscription_access_end_description
+  translation: "Your subscription won't renew, and your access to Cryptomator Hub ends on {date}."
+- id: hub_billing_manage_cancel_subscription_data_deletion_description
+  translation: "Your Hub and all its data will be deleted 30 days later. To keep access to your vaults, make sure you have their recovery keys."
+- id: hub_billing_manage_cancel_subscription_final_warning
+  translation: "The cancellation can't be undone."
+- id: hub_billing_manage_cancel_subscription_confirmation_mail_description
+  translation: "Paddle, our payment provider, will send you a confirmation by email."
+- id: hub_billing_manage_cancel_subscription_keep_action
+  translation: "Keep Subscription"
 
 - id: hub_billing_manage_change_quantity_title
   translation: "Change Seats"

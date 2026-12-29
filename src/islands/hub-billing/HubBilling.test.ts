@@ -91,6 +91,19 @@ async function onInvoiceDialog() {
   return api;
 }
 
+/** A customer managing the subscription the session is linked to. */
+async function manage(subscription: object, terms: object = {}) {
+  return mount({
+    [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
+    'GET /billing/hub-terms': { body: { self_service: true, ...terms } },
+    'GET /billing/espocrm/checkout/context': { body: context },
+    'GET /billing/manage/subscription/hub1': {
+      body: { processor: 'PADDLE', status: 'ACTIVE', seats: 7, current_period_end: '2030-01-01T12:00:00Z', ...subscription },
+    },
+    'GET /licenses/hub': { body: 'eyJ.license' },
+  });
+}
+
 const buy = () => byText('hub_billing_checkout_invoice_submit');
 
 describe('HubBilling', () => {
@@ -195,13 +208,7 @@ describe('HubBilling', () => {
     });
 
     async function onChangeSeats() {
-      await mount({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
-        'GET /billing/hub-terms': { body: { self_service: true } },
-        'GET /billing/espocrm/checkout/context': { body: context },
-        'GET /billing/manage/subscription/hub1': { body: { processor: 'PADDLE', status: 'ACTIVE', seats: 7, current_period_end: null } },
-        'GET /licenses/hub': { body: 'eyJ.license' },
-      });
+      await manage({});
       byText('hub_billing_manage_status_quantity_action').click();
       await nextTick();
       const input = $<HTMLInputElement>('dialog[aria-labelledby=change-seats-modal-title] input[type=number]');
@@ -223,13 +230,7 @@ describe('HubBilling', () => {
       ['PADDLE_CLASSIC', true],
       ['PADDLE', false],
     ])('disables the seat change of a %s subscription with a scheduled pause: %s', async (processor, disabled) => {
-      await mount({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
-        'GET /billing/hub-terms': { body: { self_service: true } },
-        'GET /billing/espocrm/checkout/context': { body: context },
-        'GET /billing/manage/subscription/hub1': { body: { processor, status: 'PAUSED', seats: 7, current_period_end: '2030-01-01T00:00:00Z' } },
-        'GET /licenses/hub': { body: 'eyJ.license' },
-      });
+      await manage({ processor, status: 'PAUSED' });
       expect(byText('hub_billing_manage_status_quantity_action').disabled).toBe(disabled);
     });
 
@@ -240,23 +241,79 @@ describe('HubBilling', () => {
       expect(input.value).toBe('7');
     });
 
-    it('clears the restart dialog flag when the dialog closes natively', async () => {
-      await mount({
-        [SESSION]: { body: { hubId: 'hub1', email: 'a@b.c', returnUrl: 'https://hub.test/app', tokenTransfer: 'session', billingId: 'b1' } },
-        'GET /billing/hub-terms': { body: { self_service: true } },
-        'GET /billing/espocrm/checkout/context': { body: context },
-        'GET /billing/manage/subscription/hub1': { body: { processor: 'PADDLE_CLASSIC', status: 'PAUSED', seats: 7, current_period_end: null } },
-        'GET /licenses/hub': { body: 'eyJ.license' },
-      });
-      const dialog = $<HTMLDialogElement>('dialog[aria-labelledby=restart-modal-title]');
-      byText('hub_billing_manage_next_payment_restart_action').click();
+    it.each(['restart', 'cancel'])('clears the %s dialog flag when the dialog closes natively', async (name) => {
+      await manage({ status: 'PAUSED' });
+      const dialog = $<HTMLDialogElement>(`dialog[aria-labelledby=${name}-modal-title]`);
+      const action = byText(`hub_billing_manage_next_payment_${name}_action`);
+      action.click();
       await nextTick();
       expect(dialog.open).toBe(true);
       dialog.close();
       await nextTick();
-      byText('hub_billing_manage_next_payment_restart_action').click();
+      action.click();
       await nextTick();
       expect(dialog.open).toBe(true);
+    });
+
+    it("opens a dialog without an earlier action's error", async () => {
+      const api = await manage({ status: 'PAUSED' });
+      api.routes['POST /billing/manage/subscription/hub1/cancel'] = { status: 502 };
+      byText('hub_billing_manage_next_payment_cancel_action').click();
+      await nextTick();
+      const cancelDialog = $<HTMLDialogElement>('dialog[aria-labelledby=cancel-modal-title]');
+      cancelDialog.querySelector<HTMLButtonElement>('.btn-hub')!.click();
+      await settle();
+      await nextTick();
+      expect(cancelDialog.textContent).toContain('Canceling subscription failed.');
+      byText('hub_billing_manage_cancel_subscription_keep_action').click();
+      await nextTick();
+      byText('hub_billing_manage_next_payment_restart_action').click();
+      await nextTick();
+      await nextTick();
+      expect($('dialog[aria-labelledby=restart-modal-title]').textContent).not.toContain('Canceling subscription failed.');
+    });
+  });
+
+  describe('cancellation', () => {
+    const DIALOG = 'dialog[aria-labelledby=cancel-modal-title]';
+
+    it.each([
+      ['PADDLE_CLASSIC', true, ['data_deletion_description', 'final_warning']],
+      ['PADDLE_CLASSIC', false, ['final_warning']],
+      ['PADDLE', true, ['data_deletion_description']],
+      ['PADDLE', false, []],
+    ])('tells a %s customer with managed: %s what the cancellation does', async (processor, managed, lines) => {
+      await manage({ processor }, { managed });
+      byText('hub_billing_manage_next_payment_cancel_action').click();
+      await nextTick();
+      expect($<HTMLDialogElement>(DIALOG).open).toBe(true);
+      expect([...document.querySelectorAll(`${DIALOG} .font-p`)].map((line) => line.textContent!.trim())).toEqual(
+        ['access_end_description', ...lines, 'confirmation_mail_description'].map((key) => `hub_billing_manage_cancel_subscription_${key}`),
+      );
+    });
+
+    it('offers to resume or to cancel a subscription with a scheduled pause', async () => {
+      await manage({ status: 'PAUSED' });
+      expect(byText('hub_billing_manage_next_payment_restart_action')).toBeDefined();
+      expect(byText('hub_billing_manage_next_payment_cancel_action')).toBeDefined();
+    });
+
+    it('offers no cancellation of an invoice-billed subscription', async () => {
+      await manage({ processor: 'ESPOCRM' });
+      expect($('dl').textContent).not.toContain('hub_billing_manage_next_payment_cancel_action');
+    });
+
+    it.each([
+      [true, 'hub_billing_manage_access_ends_data_deletion_description'],
+      [false, 'hub_billing_manage_access_ends_no_renewal_description'],
+    ])('shows when access to a cancelled Hub with managed: %s ends, and no action', async (managed, description) => {
+      await manage({ status: 'CANCELLED' }, { managed });
+      const cards = $('dl');
+      for (const text of ['hub_billing_manage_status_cancelled', 'hub_billing_manage_access_ends_title', '1/1/2030', description]) {
+        expect(cards.textContent).toContain(text);
+      }
+      expect(cards.textContent).not.toContain('hub_billing_manage_next_payment');
+      expect(cards.querySelectorAll('button')).toHaveLength(0);
     });
   });
 

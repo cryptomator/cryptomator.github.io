@@ -228,13 +228,13 @@ describe('useHubSubscription', () => {
         [CONTEXT]: { body: context },
         [SUBSCRIPTION]: { body: subscription },
         [LICENSE]: { body: 'eyJ.license' },
-        'POST /billing/manage/subscription/hub1/pause': { status: 401 },
+        'POST /billing/manage/subscription/hub1/resume': { status: 401 },
       });
       const { hub, data } = await start('session=s1');
-      hub.pause();
+      hub.restart();
       await settle();
       expect(data).toMatchObject({ state: 'CREATE_SESSION', errorMessage: 'Updating subscription failed.', inProgress: false });
-      expect(api.callsTo('POST', '/billing/manage/subscription/hub1/pause')[0]).toBeDefined();
+      expect(api.callsTo('POST', '/billing/manage/subscription/hub1/resume')[0]).toBeDefined();
     });
 
     it('stays on the page when a paid checkout is not linked to a new billing in time, and checks the link again on retry', async () => {
@@ -645,6 +645,60 @@ describe('useHubSubscription', () => {
       expect(api.callsTo('POST', '/billing/manage/subscription/hub1/resume')).toHaveLength(1);
       expect(data).toMatchObject({ restartModal: { open: false }, details: { status: 'ACTIVE' } });
       expect(href).toBe('https://hub.test/app?session=s1');
+    });
+
+    it('cancels a subscription and stays on the page, even after an earlier transfer to the Hub', async () => {
+      const { api, hub, data } = await manage({});
+      api.routes['POST /billing/manage/subscription/hub1/cancel'] = { status: 204 };
+      api.routes[SUBSCRIPTION] = { body: { ...subscription, status: 'CANCELLED' } };
+      data.shouldTransferToHub = true;
+      data.cancelModal.open = true;
+      hub.cancel();
+      await settle();
+      expect(api.callsTo('POST', '/billing/manage/subscription/hub1/cancel')).toHaveLength(1);
+      expect(data).toMatchObject({ cancelModal: { open: false }, details: { status: 'CANCELLED' }, errorMessage: '', inProgress: false });
+      expect(href).toBe('');
+    });
+
+    it.each([409, 502])('shows a subscription as cancelled when the request answers %i but it is', async (status) => {
+      const { api, hub, data } = await manage({});
+      api.routes['POST /billing/manage/subscription/hub1/cancel'] = { status };
+      api.routes[SUBSCRIPTION] = { body: { ...subscription, status: 'CANCELLED' } };
+      data.cancelModal.open = true;
+      hub.cancel();
+      await settle();
+      expect(data).toMatchObject({ cancelModal: { open: false }, details: { status: 'CANCELLED' }, errorMessage: '', inProgress: false });
+    });
+
+    it.each([
+      ['still runs', { body: subscription }],
+      ['cannot be read either', { status: 500 }],
+    ])('keeps the dialog open with the error when the cancellation fails and the subscription %s', async (_, answer) => {
+      const { api, hub, data } = await manage({});
+      api.routes['POST /billing/manage/subscription/hub1/cancel'] = { status: 502 };
+      api.routes[SUBSCRIPTION] = answer;
+      data.cancelModal.open = true;
+      hub.cancel();
+      await settle();
+      expect(data).toMatchObject({
+        state: 'EXISTING_CUSTOMER',
+        cancelModal: { open: true },
+        details: { status: 'ACTIVE' },
+        errorMessage: 'Canceling subscription failed.',
+        inProgress: false,
+      });
+    });
+
+    it.each([
+      [401, 'CREATE_SESSION'],
+      [404, 'NEW_CUSTOMER'],
+    ])('answers a cancellation %i with %s', async (status, state) => {
+      const { api, hub, data } = await manage({});
+      api.routes['POST /billing/manage/subscription/hub1/cancel'] = { status };
+      api.routes[SUBSCRIPTION] = { status };
+      hub.cancel();
+      await settle();
+      expect(data).toMatchObject({ state, errorMessage: '', inProgress: false });
     });
 
     it("restores the subscription's seats when a seat edit is cancelled", async () => {

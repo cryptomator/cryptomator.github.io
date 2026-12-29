@@ -45,9 +45,11 @@ interface SubscriptionDetails {
   processor: string;
   status: string;
   seats: number;
-  current_period_end: string | null;
+  current_period_end: string;
   pauseScheduled: boolean;
 }
+
+type SubscriptionView = Omit<SubscriptionDetails, 'pauseScheduled'>;
 
 interface PlanPrice {
   netAmount: number;
@@ -143,6 +145,7 @@ export function useHubSubscription(
     errorMessage: '',
     inProgress: false,
     restartModal: { open: false },
+    cancelModal: { open: false },
     invoiceCheckoutModal: { open: false },
     changeSeatsModal: {
       open: false,
@@ -183,6 +186,8 @@ export function useHubSubscription(
   const authHeaders = () => ({ Authorization: `Bearer ${data.session}` });
 
   const getBillingSession = () => get<BillingSession>(`${billingSessionUrl}/${encodeURIComponent(data.session!)}`);
+
+  const getSubscription = () => get<SubscriptionView>(`${manageSubscriptionUrl}/${data.hubId}`, undefined, authHeaders());
 
   function onRequestFailed(error: string) {
     data.errorMessage = error;
@@ -276,29 +281,28 @@ export function useHubSubscription(
   function loadManageSubscriptionDetails() {
     data.inProgress = true;
     data.errorMessage = '';
-    get<Omit<SubscriptionDetails, 'pauseScheduled'>>(`${manageSubscriptionUrl}/${data.hubId}`, undefined, authHeaders()).then(
-      onLoadSubscriptionSucceeded,
-      (error) => {
-        const status = statusOf(error);
-        if (status === 401) {
-          data.state = 'CREATE_SESSION';
-          data.errorMessage = '';
-          data.inProgress = false;
-        } else if (status === 404 && data.returnUrl) {
-          loadCheckoutPrerequisites();
-        } else if (status === 404) {
-          data.state = 'MISSING_PARAMS';
-          data.errorMessage = '';
-          data.inProgress = false;
-        } else {
-          // A transient fault leaves the session valid, so another confirmation link would change nothing.
-          onLoadFailed('Loading subscription failed.');
-        }
-      },
-    );
+    getSubscription().then(onLoadSubscriptionSucceeded, (error) => onLoadSubscriptionFailed(error, 'Loading subscription failed.'));
   }
 
-  function onLoadSubscriptionSucceeded(subscription: Omit<SubscriptionDetails, 'pauseScheduled'>) {
+  function onLoadSubscriptionFailed(error: unknown, message: string) {
+    const status = statusOf(error);
+    if (status === 401) {
+      data.state = 'CREATE_SESSION';
+      data.errorMessage = '';
+      data.inProgress = false;
+    } else if (status === 404 && data.returnUrl) {
+      loadCheckoutPrerequisites();
+    } else if (status === 404) {
+      data.state = 'MISSING_PARAMS';
+      data.errorMessage = '';
+      data.inProgress = false;
+    } else {
+      // A transient fault leaves the session valid, so another confirmation link would change nothing.
+      onLoadFailed(message);
+    }
+  }
+
+  function setDetails(subscription: SubscriptionView) {
     data.details = {
       processor: subscription.processor,
       status: subscription.status,
@@ -309,9 +313,13 @@ export function useHubSubscription(
       pauseScheduled:
         (subscription.processor === 'PADDLE' || subscription.processor === 'PADDLE_CLASSIC') &&
         subscription.status === 'PAUSED' &&
-        new Date(subscription.current_period_end!) > new Date(),
+        new Date(subscription.current_period_end) > new Date(),
     };
     data.quantity = subscription.seats;
+  }
+
+  function onLoadSubscriptionSucceeded(subscription: SubscriptionView) {
+    setDetails(subscription);
     data.state = 'EXISTING_CUSTOMER';
     data.errorMessage = '';
     data.inProgress = false;
@@ -833,17 +841,6 @@ export function useHubSubscription(
     );
   }
 
-  function pause() {
-    data.inProgress = true;
-    data.errorMessage = '';
-    // a stale transfer intent from an earlier action must not redirect after this refresh
-    data.shouldTransferToHub = false;
-    postForm(`${manageSubscriptionUrl}/${data.hubId}/pause`, {}, { headers: authHeaders() }).then(
-      () => loadManageSubscription(),
-      (error) => onManageRequestFailed(error, 'Updating subscription failed.'),
-    );
-  }
-
   function restart() {
     data.inProgress = true;
     data.errorMessage = '';
@@ -854,6 +851,34 @@ export function useHubSubscription(
         loadManageSubscription();
       },
       (error) => onManageRequestFailed(error, 'Updating subscription failed.'),
+    );
+  }
+
+  function cancel() {
+    data.inProgress = true;
+    data.errorMessage = '';
+    // a stale transfer intent from an earlier action must not redirect after this refresh
+    data.shouldTransferToHub = false;
+    postForm(`${manageSubscriptionUrl}/${data.hubId}/cancel`, {}, { headers: authHeaders() }).then(() => {
+      data.cancelModal.open = false;
+      loadManageSubscriptionDetails();
+    }, onCancelFailed);
+  }
+
+  /** Reads the subscription again, because a request that failed or timed out can still have cancelled it. */
+  function onCancelFailed() {
+    const message = 'Canceling subscription failed.';
+    getSubscription().then(
+      (subscription) => {
+        if (subscription.status === 'CANCELLED') {
+          data.cancelModal.open = false;
+          onLoadSubscriptionSucceeded(subscription);
+        } else {
+          setDetails(subscription);
+          onRequestFailed(message);
+        }
+      },
+      (error) => onLoadSubscriptionFailed(error, message),
     );
   }
 
@@ -975,8 +1000,8 @@ export function useHubSubscription(
     onInvoiceCaptchaVerified,
     onInvoiceCaptchaFailed,
     updatePaymentMethod,
-    pause,
     restart,
+    cancel,
     openChangeSeatsModal,
     cancelChangeSeats,
     askForChangeSeatsConfirmation,
