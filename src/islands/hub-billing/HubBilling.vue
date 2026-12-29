@@ -22,6 +22,7 @@ const sessionCaptcha = useTemplateRef<InstanceType<typeof Captcha>>('sessionCapt
 const cardCaptcha = useTemplateRef<InstanceType<typeof Captcha>>('cardCaptcha');
 const invoiceCaptcha = useTemplateRef<InstanceType<typeof Captcha>>('invoiceCaptcha');
 const restartDialog = useTemplateRef<HTMLDialogElement>('restartDialog');
+const cancelDialog = useTemplateRef<HTMLDialogElement>('cancelDialog');
 const changeSeatsDialog = useTemplateRef<HTMLDialogElement>('changeSeatsDialog');
 const invoiceDialog = useTemplateRef<HTMLDialogElement>('invoiceDialog');
 const invoiceBuyButton = useTemplateRef<HTMLButtonElement>('invoiceBuyButton');
@@ -83,12 +84,13 @@ function toggleBillingInterval() {
   }
 }
 
-/** Shows a dialog modally while its flag is set; the flag may flip before the dialog renders. */
+/** Shows a dialog modally while its flag is set, without an earlier action's error; the flag may flip before the dialog renders. */
 function syncDialog(dialog: Readonly<Ref<HTMLDialogElement | null>>, isOpen: () => boolean) {
   watch(
     [isOpen, dialog],
     ([open, element]) => {
       if (element && open && !element.open) {
+        data.errorMessage = '';
         element.showModal();
       } else if (element && !open && element.open) {
         element.close();
@@ -98,6 +100,7 @@ function syncDialog(dialog: Readonly<Ref<HTMLDialogElement | null>>, isOpen: () 
   );
 }
 syncDialog(restartDialog, () => data.restartModal.open);
+syncDialog(cancelDialog, () => data.cancelModal.open);
 syncDialog(changeSeatsDialog, () => data.changeSeatsModal.open);
 syncDialog(invoiceDialog, () => data.invoiceCheckoutModal.open);
 
@@ -257,18 +260,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
               {{ m.hub_billing_manage_status_pause_scheduled }}
               <i class="fa-solid fa-pause text-yellow-500"></i>
             </p>
-            <p v-if="data.details.status === 'CANCELLED'" class="text-2xl font-bold text-red-600 md:text-3xl lg:text-4xl">
-              {{ m.hub_billing_manage_status_deleted }}
+            <p v-if="data.details.status === 'CANCELLED'" class="text-2xl font-bold md:text-3xl lg:text-4xl">
+              {{ m.hub_billing_manage_status_cancelled }}
               <i class="fa-solid fa-times text-red-600"></i>
             </p>
             <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_status_quantity_description }}: {{ data.details.seats }}</p>
-            <p v-if="data.terms?.self_service !== false" class="mt-2">
+            <p v-if="data.terms?.self_service !== false && data.details.status !== 'CANCELLED'" class="mt-2">
               <!-- Paddle Classic refuses every seat change while a pause is scheduled -->
               <button
                 type="button"
-                :disabled="
-                  data.details.status === 'CANCELLED' || (data.details.processor === 'PADDLE_CLASSIC' && data.details.pauseScheduled) || data.inProgress
-                "
+                :disabled="(data.details.processor === 'PADDLE_CLASSIC' && data.details.pauseScheduled) || data.inProgress"
                 class="text-btn text-xs text-hub"
                 @click="hub.openChangeSeatsModal()"
               >
@@ -276,35 +277,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 {{ m.hub_billing_manage_status_quantity_action }}
               </button>
             </p>
-            <p v-else class="mt-2 text-xs text-gray-600">
+            <p v-else-if="data.terms?.self_service === false" class="mt-2 text-xs text-gray-600">
               {{ m.hub_billing_contractbilling_description }}
               <a href="mailto:hub@cryptomator.org" class="text-link-hub"><i class="fa-solid fa-envelope"></i> {{ m.hub_contact_us_button }}</a>
             </p>
           </dd>
         </div>
         <div class="white-box p-4">
-          <dt class="label-uppercase mb-2">{{ m.hub_billing_manage_next_payment_title }}</dt>
+          <dt class="label-uppercase mb-2">
+            {{ data.details.status === 'CANCELLED' ? m.hub_billing_manage_access_ends_title : m.hub_billing_manage_next_payment_title }}
+          </dt>
           <dd>
-            <div v-if="data.details.current_period_end">
-              <p class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ day(data.details.current_period_end) }}</p>
-              <p v-if="!data.details.pauseScheduled" class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_date_description }}</p>
-              <p v-else class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_pause_date_description }}</p>
-            </div>
-            <div v-else>
-              <p class="text-2xl font-bold md:text-3xl lg:text-4xl">–</p>
-              <p class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_date_description }}</p>
-            </div>
-            <p v-if="data.details.processor !== 'ESPOCRM'" class="mt-2">
-              <button
-                v-if="data.details.status === 'ACTIVE' || data.details.status === 'TRIAL'"
-                type="button"
-                :disabled="data.inProgress"
-                class="text-btn text-xs text-hub"
-                @click="hub.pause()"
-              >
-                <i class="fa-solid fa-pause"></i>
-                {{ m.hub_billing_manage_next_payment_pause_action }}
-              </button>
+            <p class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ day(data.details.current_period_end) }}</p>
+            <p v-if="data.details.status === 'CANCELLED'" class="mt-1 text-xs text-gray-600">
+              {{ data.terms?.managed ? m.hub_billing_manage_access_ends_data_deletion_description : m.hub_billing_manage_access_ends_no_renewal_description }}
+            </p>
+            <p v-else-if="!data.details.pauseScheduled" class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_date_description }}</p>
+            <p v-else class="mt-1 text-xs text-gray-600">{{ m.hub_billing_manage_next_payment_pause_date_description }}</p>
+            <p v-if="data.details.processor !== 'ESPOCRM' && data.details.status !== 'CANCELLED'" class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
               <button
                 v-if="data.details.status === 'PAUSED' && (data.details.processor === 'PADDLE_CLASSIC' || data.details.pauseScheduled)"
                 type="button"
@@ -314,6 +304,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
               >
                 <i class="fa-solid fa-play"></i>
                 {{ m.hub_billing_manage_next_payment_restart_action }}
+              </button>
+              <button type="button" :disabled="data.inProgress" class="text-btn text-xs text-hub" @click="data.cancelModal.open = true">
+                <i class="fa-solid fa-times"></i>
+                {{ m.hub_billing_manage_next_payment_cancel_action }}
               </button>
             </p>
             <p
@@ -330,13 +324,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
           <dd>
             <p v-if="data.details.processor !== 'ESPOCRM'" class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_card }}</p>
             <p v-else class="text-2xl font-bold md:text-3xl lg:text-4xl">{{ m.hub_billing_manage_payment_info_invoice }}</p>
-            <p v-if="data.details.processor !== 'ESPOCRM'" class="mt-2">
-              <button
-                type="button"
-                :disabled="data.inProgress || data.details.status === 'CANCELLED'"
-                class="text-btn text-xs text-hub"
-                @click="hub.updatePaymentMethod(lang)"
-              >
+            <p v-if="data.details.processor !== 'ESPOCRM' && data.details.status !== 'CANCELLED'" class="mt-2">
+              <button type="button" :disabled="data.inProgress" class="text-btn text-xs text-hub" @click="hub.updatePaymentMethod(lang)">
                 <i class="fa-solid fa-external-link"></i>
                 {{ m.hub_billing_manage_payment_info_update_action }}
               </button>
@@ -406,6 +395,67 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 {{ m.modal_cancel }}
               </button>
               <p v-if="data.errorMessage" class="mt-4 text-center text-sm text-red-600 md:mt-0 md:mr-3 md:text-left">{{ data.errorMessage }}</p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog
+        ref="cancelDialog"
+        class="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-gray-500/75"
+        aria-labelledby="cancel-modal-title"
+        @cancel="holdDialogWhileInProgress"
+        @close="data.cancelModal.open = false"
+      >
+        <div class="flex min-h-full items-end justify-center p-4 text-center md:items-center md:p-0">
+          <div class="white-box relative overflow-hidden text-left md:my-8 md:w-full md:max-w-lg">
+            <div class="p-4">
+              <div class="md:flex md:items-start">
+                <div class="shrink-0 text-center">
+                  <div class="fa-stack text-2xl text-hub/15 md:text-xl">
+                    <i class="fa-solid fa-circle fa-stack-2x"></i>
+                    <i class="fa-solid fa-times fa-stack-1x text-hub"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-center md:mt-0 md:ml-4 md:text-left">
+                  <h3 id="cancel-modal-title" class="mb-4 font-headline text-xl leading-relaxed md:text-2xl">
+                    {{ m.hub_billing_manage_cancel_subscription_title }}
+                  </h3>
+                  <p class="font-p mb-4">
+                    <i class="fa-solid fa-calendar text-hub"></i>
+                    {{ m.hub_billing_manage_cancel_subscription_access_end_description.replace('{date}', day(data.details.current_period_end)) }}
+                  </p>
+                  <p v-if="data.terms?.managed" class="font-p mb-4">
+                    <i class="fa-solid fa-trash text-hub"></i>
+                    {{ m.hub_billing_manage_cancel_subscription_data_deletion_description }}
+                  </p>
+                  <p v-if="data.details.processor === 'PADDLE_CLASSIC'" class="font-p mb-4">
+                    <i class="fa-solid fa-exclamation-triangle text-yellow-500"></i>
+                    {{ m.hub_billing_manage_cancel_subscription_final_warning }}
+                  </p>
+                  <p class="font-p mb-4">
+                    <i class="fa-solid fa-envelope text-hub"></i>
+                    {{ m.hub_billing_manage_cancel_subscription_confirmation_mail_description }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-hub p-4 md:flex md:flex-row-reverse md:flex-wrap md:items-center">
+              <button :disabled="data.inProgress" type="button" class="btn btn-hub mb-4 w-full shrink-0 md:mb-0 md:ml-3 md:w-auto" @click="hub.cancel()">
+                <i :class="data.inProgress ? 'fa-spinner fa-spin' : 'fa-check'" class="fa-solid" aria-hidden="true"></i>
+                {{ m.hub_billing_manage_next_payment_cancel_action }}
+              </button>
+              <button
+                :disabled="data.inProgress"
+                type="button"
+                class="btn btn-outline-gray-500 w-full shrink-0 md:w-auto"
+                @click="data.cancelModal.open = false"
+              >
+                {{ m.hub_billing_manage_cancel_subscription_keep_action }}
+              </button>
+              <div role="alert" class="md:basis-full">
+                <p v-if="data.errorMessage" class="mt-4 text-center text-sm text-red-600 md:text-right">{{ data.errorMessage }}</p>
+              </div>
             </div>
           </div>
         </div>

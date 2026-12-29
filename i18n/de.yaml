@@ -644,8 +644,8 @@
   translation: "Pausiert"
 - id: hub_billing_manage_status_pause_scheduled
   translation: "Pause geplant"
-- id: hub_billing_manage_status_deleted
-  translation: "Gelöscht"
+- id: hub_billing_manage_status_cancelled
+  translation: "Gekündigt"
 - id: hub_billing_manage_status_quantity_description
   translation: "Anzahl der Sitze"
 - id: hub_billing_manage_status_quantity_action
@@ -657,12 +657,19 @@
   translation: "Fälligkeitsdatum"
 - id: hub_billing_manage_next_payment_pause_date_description
   translation: "Pausiert ab"
-- id: hub_billing_manage_next_payment_pause_action
-  translation: "Abonnement pausieren"
 - id: hub_billing_manage_next_payment_restart_action
   translation: "Abonnement fortsetzen"
+- id: hub_billing_manage_next_payment_cancel_action
+  translation: "Abonnement kündigen"
 - id: hub_billing_manage_next_payment_paused_description
   translation: "Dieses Abonnement ist pausiert. Kontaktiere uns bitte, um es fortzusetzen."
+
+- id: hub_billing_manage_access_ends_title
+  translation: "Zugriff endet"
+- id: hub_billing_manage_access_ends_data_deletion_description
+  translation: "Die Daten deines Hubs werden 30 Tage später gelöscht."
+- id: hub_billing_manage_access_ends_no_renewal_description
+  translation: "Dein Abonnement verlängert sich nicht mehr."
 
 - id: hub_billing_manage_payment_info_title
   translation: "Zahlungsinformationen"
@@ -697,6 +704,19 @@
   translation: "Du bist dabei, dein derzeit inaktives Abonnement wieder aufzunehmen. Wenn du dies bestätigst, wird der Betrag im Laufe des Tages in Rechnung gestellt."
 - id: hub_billing_manage_restart_subscription_scheduled_pause_description
   translation: "Du bist dabei, die geplante Pause aufzuheben. Wenn du dies bestätigst, läuft dein Abonnement wie bisher weiter und es wird jetzt nichts in Rechnung gestellt."
+
+- id: hub_billing_manage_cancel_subscription_title
+  translation: "Abonnement kündigen"
+- id: hub_billing_manage_cancel_subscription_access_end_description
+  translation: "Dein Abonnement verlängert sich nicht mehr und dein Zugriff auf Cryptomator Hub endet am {date}."
+- id: hub_billing_manage_cancel_subscription_data_deletion_description
+  translation: "Dein Hub und alle seine Daten werden 30 Tage später gelöscht. Damit du weiterhin auf deine Tresore zugreifen kannst, stell sicher, dass du ihre Wiederherstellungsschlüssel hast."
+- id: hub_billing_manage_cancel_subscription_final_warning
+  translation: "Die Kündigung lässt sich nicht rückgängig machen."
+- id: hub_billing_manage_cancel_subscription_confirmation_mail_description
+  translation: "Paddle, unser Zahlungsdienstleister, schickt dir eine Bestätigung per E-Mail."
+- id: hub_billing_manage_cancel_subscription_keep_action
+  translation: "Abonnement behalten"
 
 - id: hub_billing_manage_change_quantity_title
   translation: "Sitze ändern"
