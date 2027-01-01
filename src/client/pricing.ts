@@ -1,4 +1,4 @@
-import { loadPaddleBilling, parsePaddleAmount } from './paddle';
+import { loadPaddleBilling, monthsFree, parsePaddleAmount } from './paddle';
 
 // Paddle refuses a quantity below the Hub prices' minimum, so the page quotes that and reads the unit totals.
 const HUB_MIN_SEATS = 3;
@@ -50,9 +50,9 @@ loadPaddleBilling({ token: paddleToken, sandbox: paddleSandbox === 'true' })
     }
     const yearly = unitPrice(managedYearly);
     const monthly = unitPrice(managedMonthly);
-    const savingsPercent = yearly !== undefined && monthly !== undefined ? Math.max(0, Math.round((1 - yearly / (monthly * 12)) * 100)) : 0;
-    if (savingsPercent > 0) {
-      root.querySelector('[data-savings-percent]')!.textContent = String(savingsPercent);
+    const savedMonths = yearly !== undefined && monthly !== undefined ? monthsFree(yearly, monthly) : 0;
+    if (savedMonths > 0) {
+      root.querySelector('[data-savings-months]')!.textContent = String(savedMonths);
       root.querySelector<HTMLElement>('[data-savings]')!.hidden = false;
     }
     showPrice();
