@@ -137,7 +137,7 @@ describe('useHubSubscription', () => {
       const { data } = await start('session=s1');
       expect(data.state).toBe('NEW_CUSTOMER');
       expect(data.yearlyPlanPrice).toEqual({ netAmount: 10, grossAmount: expect.closeTo(11.9), currency: 'EUR' });
-      expect(data.savingsPercent).toBe(17);
+      expect(data.monthsFree).toBe(2);
     });
   });
 

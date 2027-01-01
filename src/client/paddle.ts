@@ -110,3 +110,10 @@ export function parsePaddleAmount(amount: string, currencyCode: string): number 
   const fractionDigits = new Intl.NumberFormat('en', { style: 'currency', currency: currencyCode }).resolvedOptions().maximumFractionDigits ?? 2;
   return Number(amount) / 10 ** fractionDigits;
 }
+
+/** The whole months of monthly billing that a year of yearly billing saves. Fewer than two count as 0, because the badge text is plural-only. */
+export function monthsFree(yearly: number, monthly: number): number {
+  // The tolerance absorbs prices rounded to cents and floating-point division.
+  const months = Math.floor(12 - yearly / monthly + 0.01);
+  return months > 1 ? months : 0;
+}

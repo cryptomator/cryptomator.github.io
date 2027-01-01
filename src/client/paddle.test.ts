@@ -88,4 +88,17 @@ describe('paddle', () => {
     expect(await loadPaddleBilling({ token: 't', sandbox: false })).toBe(stub);
     expect(stub.Initialize).toHaveBeenCalledTimes(2);
   });
+
+  it.each([
+    [180, 18, 2],
+    [144, 15, 2],
+    [179.9, 17.99, 2],
+    [211.27, 21.12, 2],
+    [110, 10, 0],
+    [120, 10, 0],
+    [150, 10, 0],
+  ])('counts the months %s a year saves over %s a month as %s', async (yearly, monthly, months) => {
+    const { monthsFree } = await import('./paddle');
+    expect(monthsFree(yearly, monthly)).toBe(months);
+  });
 });

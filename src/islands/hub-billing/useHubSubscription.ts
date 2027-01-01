@@ -1,6 +1,6 @@
 import { reactive, type Ref } from 'vue';
 import { ApiError, get, postForm, postJson, request } from '@/client/api';
-import { loadPaddleBilling, loadPaddleClassic, parsePaddleAmount, type PricePreviewLineItem } from '@/client/paddle';
+import { loadPaddleBilling, loadPaddleClassic, monthsFree, parsePaddleAmount, type PricePreviewLineItem } from '@/client/paddle';
 import { formValid, showInvalidFields as showFormInvalid } from '@/islands/shared/form-validity';
 
 export interface HubBillingConfig {
@@ -139,7 +139,7 @@ export function useHubSubscription(
     returnUrl: null as string | null,
     terms: null as Terms | null,
     billingInterval: 'yearly' as 'yearly' | 'monthly',
-    savingsPercent: null as number | null,
+    monthsFree: 0,
     yearlyPlanPrice: null as PlanPrice | null,
     monthlyPlanPrice: null as PlanPrice | null,
     errorMessage: '',
@@ -458,7 +458,7 @@ export function useHubSubscription(
         const yearlyNet = (data.terms!.unit_price ?? yearlyPrice.net) / 12;
         data.yearlyPlanPrice = { netAmount: yearlyNet, grossAmount: yearlyNet * taxRate, currency };
         data.monthlyPlanPrice = { netAmount: monthlyPrice.net, grossAmount: monthlyPrice.gross, currency };
-        data.savingsPercent = Math.round((1 - yearlyPrice.net / (monthlyPrice.net * 12)) * 100);
+        data.monthsFree = monthsFree(yearlyPrice.net, monthlyPrice.net);
         data.errorMessage = '';
         data.inProgress = false;
         continueHandler();

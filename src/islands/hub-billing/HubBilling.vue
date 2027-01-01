@@ -913,8 +913,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', holdEscapeWhileInP
                 @click="data.billingInterval = 'yearly'"
                 >{{ m.hub_billing_yearly }}</span
               >
-              <span v-if="(data.savingsPercent ?? 0) > 0" class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white"
-                >{{ m.hub_billing_save }} {{ data.savingsPercent }}%</span
+              <span v-if="data.monthsFree > 0" class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white"
+                >{{ data.monthsFree }} {{ m.pricing_billing_months_free }}</span
               >
             </div>
             <p class="flex items-baseline gap-2">

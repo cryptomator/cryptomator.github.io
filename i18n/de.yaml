@@ -766,8 +766,6 @@
   translation: "Monatlich"
 - id: hub_billing_yearly
   translation: "Jährlich"
-- id: hub_billing_save
-  translation: "Spare"
 
 - id: hub_billing_checkout_standard_hubid
   translation: "Hub-ID"
@@ -1061,8 +1059,8 @@
   translation: "Monatlich"
 - id: pricing_billing_yearly
   translation: "Jährlich"
-- id: pricing_billing_save
-  translation: "Spare"
+- id: pricing_billing_months_free
+  translation: "Monate gratis"
 - id: pricing_vat_excluded
   translation: "zzgl. USt."
 - id: pricing_vat_included
@@ -1155,7 +1153,7 @@
 - id: pricing_hub_enterprise_price_prefix
   translation: "ab"
 - id: pricing_hub_enterprise_price
-  translation: "10.000 €"
+  translation: "15.000 €"
 - id: pricing_hub_enterprise_price_period
   translation: "/Jahr"
 - id: pricing_hub_enterprise_price_description
