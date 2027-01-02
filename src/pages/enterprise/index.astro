@@ -7,36 +7,44 @@ const entry = pageEntry('enterprise.en');
 
 {/* Body ported from content/enterprise.en.html */}
 <Enterprise entry={entry}>
-  <section class="mb-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
-    <div class="white-box">
-      <div class="border-b border-primary px-4 py-2">
-        <h3 class="font-h3"><i class="fa-solid fa-adjust text-primary"></i> White Labeling</h3>
+  <section class="mb-12">
+    <div class="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div class="white-box">
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3"><i class="fa-solid fa-book text-primary"></i> Crypto Libraries</h3>
+        </div>
+        <div class="p-4">
+          <p class="font-p">
+            Secure your server applications, synchronization clients, and other systems with Cryptomator technology: Our libraries can be integrated into many
+            applications.
+          </p>
+        </div>
       </div>
-      <div class="p-4">
-        <p class="font-p">Client-side encryption with your branding: We develop individualized versions of the Cryptomator apps for you.</p>
-      </div>
-    </div>
 
-    <div class="white-box">
-      <div class="border-b border-primary px-4 py-2">
-        <h3 class="font-h3"><i class="fa-solid fa-book text-primary"></i> Crypto Libraries</h3>
+      <div class="white-box">
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3"><i class="fa-solid fa-hands-helping text-primary"></i> Integration Help</h3>
+        </div>
+        <div class="p-4">
+          <p class="font-p">Are you building our libraries into your product? We help you with the integration as part of a commercial license.</p>
+        </div>
       </div>
-      <div class="p-4">
-        <p class="font-p">
-          Secure your server applications, synchronization clients, and other systems with Cryptomator technology: Our libraries can be integrated into many
-          applications.
-        </p>
-      </div>
-    </div>
 
-    <div class="white-box">
-      <div class="border-b border-primary px-4 py-2">
-        <h3 class="font-h3"><i class="fa-solid fa-edit text-primary"></i> Custom Development</h3>
-      </div>
-      <div class="p-4">
-        <p class="font-p">Based on Cryptomator's encryption scheme, we develop custom applications and systems for you.</p>
+      <div class="white-box">
+        <div class="border-b border-primary px-4 py-2">
+          <h3 class="font-h3"><i class="fa-solid fa-code-merge text-primary"></i> Sponsored Features</h3>
+        </div>
+        <div class="p-4">
+          <p class="font-p">
+            Does your company need a feature in our open-source software? You fund the development, and we prioritize it. Everyone gets the result, so we only
+            accept features that fit the goals of the project.
+          </p>
+        </div>
       </div>
     </div>
+    <p class="font-p">
+      We don't offer white-label or rebranded versions of our apps, standalone custom applications or systems, or custom NAS and Docker setups.
+    </p>
   </section>
 
   <section>
@@ -94,8 +102,8 @@ const entry = pageEntry('enterprise.en');
           <p class="font-p mb-4 text-sm">Add a WebDAV server to your Java application.</p>
           <ul class="list-primary list-primary-sm">
             <li>Make the contents of a local directory (any <code class="font-code text-xs">java.nio.file.Path</code>) available via WebDAV</li>
-            <li>Provides a JEE servlet</li>
-            <li>Java 11+ compatible</li>
+            <li>Provides a Jakarta EE servlet</li>
+            <li>Java 25+ compatible</li>
           </ul>
         </div>
       </div>
@@ -111,7 +119,7 @@ const entry = pageEntry('enterprise.en');
           <ul class="list-primary list-primary-sm">
             <li>Mounting support for Windows, macOS, and Linux</li>
             <li>Based on WebDAV-NIO-Adapter-Servlet</li>
-            <li>Java 21+ compatible</li>
+            <li>Java 26+ compatible</li>
           </ul>
         </div>
       </div>
@@ -134,28 +142,16 @@ const entry = pageEntry('enterprise.en');
 
       <div class="white-box">
         <div class="border-b border-primary px-4 py-2">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/jfuse" target="_blank" rel="noopener">jFUSE</a></h3>
+          <h3 class="font-h3 text-lg">
+            <a class="text-link" href="https://github.com/cryptomator/fskit-nio-adapter" target="_blank" rel="noopener">FSKit-NIO-Adapter</a>
+          </h3>
         </div>
         <div class="p-4">
-          <p class="font-p mb-4 text-sm">Zero-dependency Java bindings for FUSE using the Foreign Function &amp; Memory API.</p>
+          <p class="font-p mb-4 text-sm">Mount a volume on macOS from within your Java application, without third-party drivers.</p>
           <ul class="list-primary list-primary-sm">
-            <li>Supports macOS (macFUSE), Linux (libfuse3), and Windows (WinFsp)</li>
-            <li>Uses JEP 454 (Foreign Function &amp; Memory API), no JNI required</li>
-            <li>JDK 25+ compatible</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="white-box">
-        <div class="border-b border-primary px-4 py-2">
-          <h3 class="font-h3 text-lg"><a class="text-link" href="https://github.com/cryptomator/siv-mode" target="_blank" rel="noopener">SIV-Mode</a></h3>
-        </div>
-        <div class="p-4">
-          <p class="font-p mb-4 text-sm">RFC 5297 SIV Authenticated Encryption for Java.</p>
-          <ul class="list-primary list-primary-sm">
-            <li>No dependencies, passes official RFC 5297 test vectors</li>
-            <li>Constant-time authentication, audited by Cure53</li>
-            <li>Java 8+ compatible</li>
+            <li>Make the contents of a local directory (any <code class="font-code text-xs">java.nio.file.Path</code>) available via Apple's FSKit</li>
+            <li>Experimental, requires macOS 27+ on Apple silicon</li>
+            <li>Java 25+ compatible</li>
           </ul>
         </div>
       </div>
@@ -175,7 +171,7 @@ const entry = pageEntry('enterprise.en');
           <ul class="list-primary list-primary-sm">
             <li>Swift counterpart to CryptoLib for iOS and macOS apps</li>
             <li>Available as Swift Package</li>
-            <li>iOS 13+, macOS 10.15+</li>
+            <li>iOS 15+, macOS 12+</li>
           </ul>
         </div>
       </div>
@@ -191,7 +187,7 @@ const entry = pageEntry('enterprise.en');
           <ul class="list-primary list-primary-sm">
             <li>Defines cloud access API used by Cryptomator for iOS</li>
             <li>Foundation for vault format decoration layers</li>
-            <li>iOS 14+</li>
+            <li>iOS 17+</li>
           </ul>
         </div>
       </div>

@@ -1,4 +1,4 @@
 ---
 title: "Enterprise"
-description: "Setze Cryptomator und unsere Technologien in deinem Unternehmen ein. Wir sind offen für Kooperationen und bieten eine Vielzahl von B2B-Dienstleistungen an, darunter auch White-Labeling."
+description: "Integriere die Verschlüsselung von Cryptomator in deine eigenen Produkte oder finanziere eine Funktion, die dein Unternehmen braucht. Wir sind auch offen für Kooperationen."
 ---

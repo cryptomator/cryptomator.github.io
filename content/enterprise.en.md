@@ -1,4 +1,4 @@
 ---
 title: "Enterprise"
-description: "Customize Cryptomator and our technologies for your organization. We’re open to cooperations and offer a variety of B2B services, including white labeling."
+description: "Build Cryptomator’s encryption into your own products, or fund a feature your company needs. We’re also open to cooperations."
 ---
